@@ -1,0 +1,35 @@
+﻿@model TKDRegistrationApp.Models.Entities.Competition
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Szczegóły :</h1>
+
+<div>
+    <h4>@Model.CompetitionName</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CompetitionName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CompetitionName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.PosterUrl)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.PosterUrl)
+        </dd>
+    </dl>
+</div>
+<div>
+    <form class="form-inline" asp-area="" asp-controller="Competitions" asp-action="SendCurrentCompetitionDataToEmail" asp-route-competitionId="@Model.Id">
+        <button type="submit" class="btn btn-outline-info">Wyślij listę zawodników na maila</button>
+    </form>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Wróć do Listy</a>
+</div>

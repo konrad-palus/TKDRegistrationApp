@@ -1,0 +1,50 @@
+﻿@model IEnumerable<TKDRegistrationApp.Models.Entities.Competition>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Zawody :</h1>
+
+<p>
+    <a asp-action="Create">Dodaj nowe Zawody</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CompetitionName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PosterUrl)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CompetitionName)
+            </td>
+            <td>
+                @{
+                    if(item.PosterUrl.Length <= 80)
+                    {
+                        @Html.DisplayFor(modelItem => item.PosterUrl)
+                    }
+                    else
+                    {
+                         <p>@item.PosterUrl.Substring(1,80)...</p>   
+                    }
+                 }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edytuj</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Szczegóły</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Usuń</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,16 @@
+﻿@using TKDRegistrationApp.Models.ViewModels;
+@model RegistrationIndexPageViewModel
+
+@foreach(var competition in Model.CompetitionViewModels)
+{
+    <h2>
+        @competition.CompetitionName
+    </h2>
+    <div style="min-height:18rem;max-height:22rem;min-width:12rem; max-width:14rem; background-image:url('@competition.CompetitionPosterUrl'); background-position:center; background-size:cover">
+    </div>
+    <button class="btn btn-primary mt-3">
+    <a class="form-inline" style="text-decoration: none; color:white" asp-controller="Registration" asp-action="Register" asp-route-competitionId="@competition.CompetitionId">
+        Zapisz się
+    </a>
+    </button>
+}
