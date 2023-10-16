@@ -167,7 +167,7 @@ namespace TKDRegistrationApp.Controllers
                 .ToList();
             var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition);
             await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Zapisy na turniej {competition.CompetitionName}", "Plik zawierający zapisy jest w załączniku", filePath);
-            return RedirectToAction(nameof(Details), new { competitionId = competitionId });
+            return RedirectToAction(nameof(Details), new { id = competitionId } );
         }
 
         private bool CompetitionExists(int id)
