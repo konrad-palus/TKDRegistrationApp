@@ -30,7 +30,7 @@ namespace TKDRegistrationApp.Implementations
             using var smtpClient = new SmtpClient();
             try
             {
-                await smtpClient.ConnectAsync(_configuration["Email:SmtpHost"], int.Parse(_configuration["Email:SmtpPort"]), SecureSocketOptions.StartTls);
+                await smtpClient.ConnectAsync(_configuration["Email:SmtpHost"], int.Parse(_configuration["Email:SmtpPort"]!), SecureSocketOptions.StartTls);
                 await smtpClient.AuthenticateAsync(_configuration["Email:From"], _configuration["Email:Password"]);
                 await smtpClient.SendAsync(message);
                 await smtpClient.DisconnectAsync(true, default);
@@ -57,7 +57,7 @@ namespace TKDRegistrationApp.Implementations
             using var smtpClient = new SmtpClient();
             try
             {
-                await smtpClient.ConnectAsync(_configuration["Email:SmtpHost"], int.Parse(_configuration["Email:SmtpPort"]), SecureSocketOptions.StartTls);
+                await smtpClient.ConnectAsync(_configuration["Email:SmtpHost"], int.Parse(_configuration["Email:SmtpPort"]!), SecureSocketOptions.StartTls);
                 await smtpClient.AuthenticateAsync(_configuration["Email:From"], _configuration["Email:Password"]);
                 await smtpClient.SendAsync(message);
                 await smtpClient.DisconnectAsync(true, default);

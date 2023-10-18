@@ -1,0 +1,33 @@
+﻿@model TKDRegistrationApp.Models.Entities.Competition
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Usuń zawody</h1>
+
+<h3>Czy jesteś pewien, że chcesz całkowicie usunąć zawody "@Model.CompetitionName"?</h3>
+<div>
+    <h4>Competition</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CompetitionName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CompetitionName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.PosterUrl)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.PosterUrl)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Usuń Zawody" class="btn btn-danger" /> |
+        <a asp-action="Index">Wróć do Listy</a>
+    </form>
+</div>
