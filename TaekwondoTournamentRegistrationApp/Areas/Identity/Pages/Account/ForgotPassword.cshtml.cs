@@ -72,8 +72,8 @@ namespace TaekwondoTournamentRegistrationApp.Areas.Identity.Pages.Account
 
                 await _emailSender.SendEmailAsync(
                     Input.Email,
-                    "Reset Password",
-                    $"Please reset your password by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                    "Reset Hasła",
+                    $"Możesz zresetować swoje hasło <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>klikając w ten link</a>.");
 
                 return RedirectToPage("./ForgotPasswordConfirmation");
             }

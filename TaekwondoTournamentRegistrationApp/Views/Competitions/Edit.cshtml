@@ -19,6 +19,11 @@
                 <span asp-validation-for="CompetitionName" class="text-danger"></span>
             </div>
             <div class="form-group">
+                <label asp-for="CompetitionDate" class="control-label"></label>
+                <input asp-for="CompetitionDate" class="form-control" type="date" typeof="date" />
+                <span asp-validation-for="CompetitionDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
                 <label asp-for="PosterUrl" class="control-label"></label>
                 <input asp-for="PosterUrl" class="form-control" />
                 <span asp-validation-for="PosterUrl" class="text-danger"></span>

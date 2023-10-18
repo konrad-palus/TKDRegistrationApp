@@ -11,6 +11,10 @@ namespace TKDRegistrationApp.Models.Entities
         [DisplayName("Nazwa zawodów")]
         public string CompetitionName { get; set; } = string.Empty;
 
+        [Required]
+        [DisplayName("Data rozpoczęcia")]
+        public DateTime CompetitionDate { get; set; }
+
         [DisplayName("Link URL do plakatu")]
         public string PosterUrl { get; set; }
         public ICollection<Registration> Registrations { get; set; } = new List<Registration>();

@@ -7,6 +7,7 @@ namespace TKDRegistrationApp.Models.ViewModels
     public class RegistrationViewModel
     {
         public string CompetitionName { get; set; } = string.Empty;
+        public DateTime CompetitionDate { get; set; }
         public int CompetitionId { get; set; }
         [Required]
         [DisplayName("Imię")]

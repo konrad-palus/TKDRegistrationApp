@@ -78,10 +78,10 @@ namespace TaekwondoTournamentRegistrationApp.Areas.Identity.Pages.Account
                 protocol: Request.Scheme);
             await _emailSender.SendEmailAsync(
                 Input.Email,
-                "Confirm your email",
-                $"Please confirm your account by <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>clicking here</a>.");
+                "Potwierdź swój email",
+                $"Aktywuj swoje konto  <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>klikając w ten link</a>.");
 
-            ModelState.AddModelError(string.Empty, "Verification email sent. Please check your email.");
+            ModelState.AddModelError(string.Empty, "Email weryfikacyjny został wysłany. Sprawdź swoją skrzynkę email.");
             return Page();
         }
     }

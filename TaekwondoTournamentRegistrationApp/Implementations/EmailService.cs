@@ -1,11 +1,12 @@
 ﻿using MailKit.Net.Smtp;
 using MailKit.Security;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using MimeKit;
 using TKDRegistrationApp.Interfaces;
 
 namespace TKDRegistrationApp.Implementations
 {
-    public class EmailService : IEmailService
+    public class EmailService : IEmailService, IEmailSender
     {
         private readonly IConfiguration _configuration;
         public EmailService(IConfiguration configuration)
@@ -47,6 +48,34 @@ namespace TKDRegistrationApp.Implementations
 
             message.From.Add(new MailboxAddress(_configuration["Email:AppName"], _configuration["Email:From"]));
             message.To.AddRange(emailRecipients.ConvertAll(x => MailboxAddress.Parse(x)));
+            message.Subject = subject;
+            var builder = new BodyBuilder
+            {
+                HtmlBody = htmlMessage
+            };
+            message.Body = builder.ToMessageBody();
+
+            using var smtpClient = new SmtpClient();
+            try
+            {
+                await smtpClient.ConnectAsync(_configuration["Email:SmtpHost"], int.Parse(_configuration["Email:SmtpPort"]!), SecureSocketOptions.StartTls);
+                await smtpClient.AuthenticateAsync(_configuration["Email:From"], _configuration["Email:Password"]);
+                await smtpClient.SendAsync(message);
+                await smtpClient.DisconnectAsync(true, default);
+
+            }
+            catch (Exception ex)
+            {
+                Console.Write(ex.ToString());
+            }
+        }
+
+        public async Task SendEmailAsync(string email, string subject, string htmlMessage)
+        {
+            var message = new MimeMessage();
+
+            message.From.Add(new MailboxAddress(_configuration["Email:AppName"], _configuration["Email:From"]));
+            message.To.Add( MailboxAddress.Parse(email));
             message.Subject = subject;
             var builder = new BodyBuilder
             {

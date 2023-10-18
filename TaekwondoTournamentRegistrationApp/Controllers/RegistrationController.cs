@@ -18,7 +18,6 @@ namespace TKDRegistrationApp.Controllers
 
         public ActionResult Index()
         {
-            var user = _context.Users.First();
             var viewModel = new RegistrationIndexPageViewModel() 
             {
                 CompetitionViewModels = _context.Competitions.ToList().ConvertAll(x => new CompetitionViewModel()
@@ -41,6 +40,7 @@ namespace TKDRegistrationApp.Controllers
                 CompetitionId = competitionId,
                 Categories = new SelectList(_context.Categories, "Id", "Name", "1"),
                 CompetitionName = competition.CompetitionName,
+                CompetitionDate = competition.CompetitionDate,
             };
             return View(viewModel);
         }
