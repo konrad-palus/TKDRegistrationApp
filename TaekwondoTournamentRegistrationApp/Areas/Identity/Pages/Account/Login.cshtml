@@ -5,12 +5,11 @@
     ViewData["Title"] = "Zaloguj się";
 }
 
-<h1>@ViewData["Title"]</h1>
-<div class="container" style="margin-left:auto; margin-right:auto;">
-    <div class="col-md-4">
+<div class="formContainer" style="margin-left:auto; margin-right:auto;">
+    <div class="col-md-4 loginForm">
         <section>
             <form id="account" method="post">
-                <h4>Użyj konta Administratora Systemu.</h4>
+                <h4 class="header-secondary">Zaloguj się jako Administrator Systemu.</h4>
                 <hr />
                 <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
                 <div class="form-floating mb-3">
@@ -24,7 +23,7 @@
                     <span asp-validation-for="Input.Password" class="text-danger"></span>
                 </div>
                 <div class="checkbox mb-3">
-                    <label asp-for="Input.RememberMe" class="form-label">
+                    <label asp-for="Input.RememberMe" class="form-label text-light">
                         <input class="form-check-input" asp-for="Input.RememberMe" />
                         @Html.DisplayNameFor(m => m.Input.RememberMe)
                     </label>

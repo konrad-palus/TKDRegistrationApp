@@ -38,7 +38,7 @@ namespace TKDRegistrationApp.Controllers
             var viewModel = new RegistrationViewModel()
             {
                 CompetitionId = competitionId,
-                Categories = new SelectList(_context.Categories, "Id", "Name", "1"),
+                Categories = new SelectList(_context.Categories, "Id", "FullName", "1"),
                 CompetitionName = competition.CompetitionName,
                 CompetitionDate = competition.CompetitionDate,
             };

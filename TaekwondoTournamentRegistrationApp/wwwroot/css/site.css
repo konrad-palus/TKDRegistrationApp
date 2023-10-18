@@ -19,4 +19,70 @@ html {
 
 body {
   margin-bottom: 60px;
+  background-color:lightcyan;
+}
+
+.lightHoverBtn {
+    margin-right:0.5rem;
+    border-radius:0.4rem;
+    transition: 300ms;
+}
+.lightHoverBtn:hover{
+    background-color: royalblue;
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+}
+
+.registrationForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    border-radius: 1rem;
+    background-image: url('https://img.freepik.com/free-photo/full-length-studio-shot-two-women-taekwondo-athletes-training-isolated-black-background_155003-45455.jpg');
+    /*background-size:cover;*/
+    background-position-y: 350px;
+    background-position-x: -70px;
+    background-repeat: no-repeat;
+    background-color: black;
+    padding: 1rem;
+    padding-bottom:23rem;
+}
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    border-radius: 1rem;
+    background-image: url('https://e0.pxfuel.com/wallpapers/246/497/desktop-wallpaper-badass-martial-art-forms-all-women-should-learn-to-break-bones-taekwondo-fighter.jpg');
+    /*background-size:cover;*/
+    background-size:contain;
+    background-position-y: 480px;
+    background-position-x: 0px;
+    background-repeat: no-repeat;
+    background-color: black;
+    padding: 2rem;
+    padding-bottom: 14rem;
+}
+
+.btnMain {
+    color: white;
+    background-color: dodgerblue;
+    border-radius: 0.4rem;
+    transition: 300ms;
+    margin-top: 0.4rem;
+    margin-bottom: 0.8rem;
+}
+.btnMain:hover{
+    color:white;
+    background-color:royalblue;
+}
+.header-secondary{
+    color:white;
+    padding:0.4rem;
 }
