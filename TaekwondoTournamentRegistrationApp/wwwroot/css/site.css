@@ -7,6 +7,35 @@ html {
     font-size: 16px;
   }
 }
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.preview-container {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.preview-thumbnail {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    border-color: aliceblue;
+    border-style: solid;
+    border-width: 1px;
+    opacity: 75%;
+}
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
@@ -18,17 +47,20 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
-  background-color:lightcyan;
+  margin-bottom: 2rem;
+  background-color:rgb(30 30 30);
 }
 
 .lightHoverBtn {
     margin-right:0.5rem;
-    border-radius:0.4rem;
+    border-radius:0.8rem;
     transition: 300ms;
+    padding:0.6rem;
+    color:white;
 }
 .lightHoverBtn:hover{
-    background-color: royalblue;
+    background-color: White;
+    color:black;
 }
 
 .formContainer {
@@ -85,4 +117,96 @@ body {
 .header-secondary{
     color:white;
     padding:0.4rem;
+}
+/*LAYOUT AND NAVBAR*/
+
+.tkdNavbarMain {
+    background-image: linear-gradient(to left, rgb(40, 40, 40), rgb(90, 90, 90));
+    color: white;
+    width: 80%;
+    border-radius: 2rem;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 1rem;
+    padding: 0.4rem;
+}
+/*LandingPage i lista nadchodz¹cych zawodów*/
+.CompetitionSection {
+    padding-left: 12rem;
+    padding-right: 12rem;
+    width: 100%;
+}
+.SectionTitleH1{
+    color:white;
+}
+.CompetitionNameHeader {
+   
+    color:white;
+}
+.CompetitionDateHeader{
+    color:white;
+    font-weight:400;
+    margin-bottom:0.6rem;
+}
+.CompetitionContainer {
+}
+.CompetitionCard {
+    padding-bottom: 3rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    padding-top: 2rem;
+    background-color: rgb(50, 50, 50);
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+.CompetitionCardInner {
+    display: flex;
+    flex-direction: row;
+}
+.PosterImgContainer {
+    min-width: 20rem;
+    min-height: 30rem;
+    max-width:22rem;
+    max-height:32rem;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: 0.6rem;
+    box-shadow: 2px,20px, 20px;
+}
+.DescriptionAndRegisterBtnContainer {
+    padding-left: 1rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-content: space-around;
+    align-items: stretch;
+}
+.CompetitionDescription{
+    
+}
+.RegisterToCompetitionButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    background-color: rgb(19, 168, 20);
+    color: white;
+    font: 600;
+    font-size:large;
+    font-family: Calibri;
+    transition: 300ms;
+}
+.RegisterToCompetitionButton:hover{
+    color:white;
+    background-color:rgb(31, 214, 32)
+}
+.OpenRegistrationPageForm{
+    width:100%;
+    align-self:stretch;
 }

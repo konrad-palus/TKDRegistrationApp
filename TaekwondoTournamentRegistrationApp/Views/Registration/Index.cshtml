@@ -1,16 +1,33 @@
-﻿@using TKDRegistrationApp.Models.ViewModels;
+﻿@using Ganss.Xss;
+@using TKDRegistrationApp.Models.ViewModels;
+@using TaekwondoTournamentRegistrationApp.Services.Static;
 @model RegistrationIndexPageViewModel
 
-@foreach(var competition in Model.CompetitionViewModels)
-{
-    <h2>
-        @competition.CompetitionName
-    </h2>
-    <div style="min-height:18rem;max-height:22rem;min-width:12rem; max-width:14rem; background-image:url('@competition.CompetitionPosterUrl'); background-position:center; background-size:cover">
-    </div>
-    <button class="btn btn-primary mt-3">
-    <a class="form-inline" style="text-decoration: none; color:white" asp-controller="Registration" asp-action="Register" asp-route-competitionId="@competition.CompetitionId">
-        Zapisz się
-    </a>
-    </button>
-}
+<section class="CompetitionSection">
+    <h1 class="SectionTitleH1">
+        Nadchodzące zawody :
+    </h1>
+    <container class="CompetitionContainer">
+        @foreach (var competition in Model.CompetitionViewModels)
+        {
+            <div class="CompetitionCard">
+                <h2 class="CompetitionNameHeader">@competition.CompetitionName</h2>
+                <h5 class="CompetitionDateHeader">@competition.CompetitionDate.ToShortDateString() - @competition.CompetitionAddress</h5>
+                <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
+                <div class="CompetitionCardInner">
+                    <div class="PosterImgContainer" style="background-image: url('@competition.CompetitionPosterUrl')"></div>
+                    <div class="DescriptionAndRegisterBtnContainer">
+                        <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</p>
+                        
+                            <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
+                            <button type="submit" class="RegisterToCompetitionButton">
+                                Zapisz się
+                            </button>
+                    </div>
+                </div>
+                </form>
+            </div>
+        }
+    </container>
+</section>
+

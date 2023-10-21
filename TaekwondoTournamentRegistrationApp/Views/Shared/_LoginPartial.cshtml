@@ -6,27 +6,27 @@
 @if (SignInManager.IsSignedIn(User))
 {
     <li class="nav-item">
-            <a class="nav-link text-light" asp-area="" asp-controller="Competitions" asp-action="Index" title="Manage">Zalogowany Administrator: @User.Identity?.Name</a>
+            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Witaj @User.Identity?.Name</a>
     </li>
     <li class="nav-item">
         <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button  type="submit" class="nav-link btn btn-link text-light lightHoverBtn">Wyloguj się</button>
+            <button  type="submit" class="nav-link btn btn-link lightHoverBtn">Wyloguj się</button>
         </form>
     </li>
     <li>
-        <a class="nav-link text-light lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zarządzaj Zawodami</a>
+        <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zarządzaj Zawodami</a>
     </li>
 }
 else if(UserManager.Users.Any())
 {
     <li class="nav-item">
-        <a class="nav-link text-light lightHoverBtn" asp-area="Identity" asp-page="/Account/Login">Login</a>
+        <a class="nav-link lightHoverBtn" asp-area="Identity" asp-page="/Account/Login">Login</a>
     </li>
 }
 else
 {
     <li class="nav-item">
-        <a class="nav-link text-light lightHoverBtn" asp-area="Identity" asp-page="/Account/Register">Załóż konto Administratora</a>
+        <a class="nav-link lightHoverBtn" asp-area="Identity" asp-page="/Account/Register">Załóż konto Administratora</a>
     </li>
 }
 </ul>

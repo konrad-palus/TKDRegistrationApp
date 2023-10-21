@@ -3,35 +3,66 @@
 @{
     ViewData["Title"] = "Utwórz zawody";
 }
-
-<h1>Dodaj nowe Zawody</h1>
-
+<head>
+     <script src="/js/tinymce/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.init({
+            selector: '#DescriptionTextarea',
+            themes: "modern",
+            menubar: false,
+            statusbar: false,
+            toolbar: "undo redo | bold italic",
+            skin: "oxide-dark",
+            content_css: "dark"
+        });
+    </script>
+</head>
+<section class="CompetitionSection">
+    <h1 class="SectionTitleH1">
+        Dodaj zawody :
+    </h1>
+    <container class="CompetitionContainer">
+        <div class="CompetitionCard">
+            <div class="row">
+                <div class="col-md-12">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group mt-2 mb-1">
+                            <label asp-for="CompetitionName" class="control-label text-white"></label>
+                            <input asp-for="CompetitionName" class="form-control" />
+                            <span asp-validation-for="CompetitionName" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-2 mb-1">
+                            <label asp-for="CompetitionPlaceAddress" class="control-label text-white"></label>
+                            <input asp-for="CompetitionPlaceAddress" class="form-control" />
+                            <span asp-validation-for="CompetitionPlaceAddress" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-2 mb-1">
+                            <label asp-for="Description" class="control-label text-white"></label>
+                            <textarea asp-for="Description" id="DescriptionTextarea" name="Description" class="textarea form-control-lg"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-2 mb-1">
+                            <label asp-for="CompetitionDate" class="control-label text-white"></label>
+                            <input asp-for="CompetitionDate" class="form-control" type="date" typeof="date" />
+                            <span asp-validation-for="CompetitionDate" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-2 mb-1">
+                            <label asp-for="PosterUrl" class="control-label text-white"></label>
+                            <input asp-for="PosterUrl" class="form-control" />
+                            <span asp-validation-for="PosterUrl" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mt-2 mb-1">
+                            <input type="submit" value="Dodaj zawody" class="btn btnMain" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+    </container>
+</section>
 <hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="CompetitionName" class="control-label"></label>
-                <input asp-for="CompetitionName" class="form-control" />
-                <span asp-validation-for="CompetitionName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CompetitionDate" class="control-label"></label>
-                <input asp-for="CompetitionDate" class="form-control" type="date" typeof="date" />
-                <span asp-validation-for="CompetitionDate" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="PosterUrl" class="control-label"></label>
-                <input asp-for="PosterUrl" class="form-control" />
-                <span asp-validation-for="PosterUrl" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
-</div>
 
 <div>
     <a asp-action="Index">Wróć do Listy</a>
@@ -40,3 +71,4 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
+ 

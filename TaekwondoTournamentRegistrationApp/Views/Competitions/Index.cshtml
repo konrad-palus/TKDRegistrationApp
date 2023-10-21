@@ -4,18 +4,22 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Zawody :</h1>
+<h1 class="SectionTitleH1">
+    Aktualnie dodane zawody :
+</h1>
 
 <p>
-    <a asp-action="Create">Dodaj nowe Zawody</a>
+    <form asp-action="Create" method="get" class="mt-2">
+        <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Dodaj nowe zawody</button>
+    </form>
 </p>
-<table class="table">
-    <thead>
+<table class="table-hover table border-dark table-striped">
+    <thead style="color:white; border-style:none;">
         <tr>
-            <th>
+            <th style ="color:white">
                 @Html.DisplayNameFor(model => model.CompetitionName)
             </th>
-            <th>
+            <th style="color:white">
                 @Html.DisplayNameFor(model => model.PosterUrl)
             </th>
             <th></th>
@@ -24,25 +28,31 @@
     <tbody>
 @foreach (var item in Model) {
         <tr>
-            <td>
+            <td style="color:white">
                 @Html.DisplayFor(modelItem => item.CompetitionName)
             </td>
-            <td>
+            <td style="color:white">
                 @{
-                    if(item.PosterUrl.Length <= 80)
+                    if(item.PosterUrl.Length <= 30)
                     {
                         @Html.DisplayFor(modelItem => item.PosterUrl)
                     }
                     else
                     {
-                         <p>@item.PosterUrl.Substring(1,80)...</p>   
+                         <p>@item.PosterUrl.Substring(1,30)...</p>   
                     }
                  }
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edytuj</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Szczegóły</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Usuń</a>
+                <form asp-action="Edit" method="get" class="mt-2" asp-route-id="@item.Id">
+                    <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:rgb(150,129,12);color:white;padding-top:0.4rem;padding-bottom:0.4rem">Edytuj</button>
+                </form>
+                <form asp-action="Details" method="get" class="mt-2" asp-route-id="@item.Id">
+                    <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Szczegóły</button>
+                </form>
+                <form asp-action="Delete" method="get" class="mt-2" asp-route-id="@item.Id">
+                    <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:darkred;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Usuń</button>
+                </form>
             </td>
         </tr>
 }

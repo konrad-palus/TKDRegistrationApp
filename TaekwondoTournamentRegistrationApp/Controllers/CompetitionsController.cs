@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TKDRegistrationApp.Data;
-using TKDRegistrationApp.Interfaces;
 using TKDRegistrationApp.Models.Entities;
 
 namespace TKDRegistrationApp.Controllers
@@ -56,7 +56,7 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,CompetitionName,PosterUrl,CompetitionDate")] Competition competition)
+        public async Task<IActionResult> Create([Bind("Id,CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,CompetitionDate")] Competition competition)
         {
             if (ModelState.IsValid)
             {
@@ -88,7 +88,7 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,CompetitionName,PosterUrl,CompetitionDate")] Competition competition)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,CompetitionDate")] Competition competition)
         {
             if (id != competition.Id)
             {

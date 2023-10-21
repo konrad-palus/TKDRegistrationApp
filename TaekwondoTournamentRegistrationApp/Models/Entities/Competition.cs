@@ -12,6 +12,16 @@ namespace TKDRegistrationApp.Models.Entities
         public string CompetitionName { get; set; } = string.Empty;
 
         [Required]
+        [DisplayName("Adres odbycia się zawodów")]
+        [StringLength(150)]
+        public string CompetitionPlaceAddress { get; set; }
+
+        [Required]
+        [DisplayName("Opis zawodów")]
+        [StringLength(1500)]
+        public string Description { get; set; }
+
+        [Required]
         [DisplayName("Data rozpoczęcia")]
         public DateTime CompetitionDate { get; set; }
 

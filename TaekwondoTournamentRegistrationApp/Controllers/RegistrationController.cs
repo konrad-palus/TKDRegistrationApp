@@ -24,6 +24,9 @@ namespace TKDRegistrationApp.Controllers
                 {
                     CompetitionId = x.Id,
                     CompetitionName = x.CompetitionName,
+                    CompetitionAddress = x.CompetitionPlaceAddress,
+                    CompetitionDate = x.CompetitionDate,
+                    Description = x.Description,
                     CompetitionPosterUrl = x.PosterUrl
                 })
             };
