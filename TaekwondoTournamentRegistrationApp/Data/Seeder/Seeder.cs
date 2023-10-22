@@ -1,4 +1,5 @@
-﻿using TKDRegistrationApp.Models.Entities;
+﻿using TaekwondoTournamentRegistrationApp.Models.Entities;
+using TKDRegistrationApp.Models.Entities;
 
 namespace TKDRegistrationApp.Data.Seeder
 {
@@ -37,8 +38,14 @@ namespace TKDRegistrationApp.Data.Seeder
                         Name = "Seniorzy"
                     },
                 });
-                context.SaveChanges();
+                
             }
+
+            if (!context.ApplicationSettings.Any())
+            {
+                context.ApplicationSettings.Add(new ApplicationSettings());
+            }
+            context.SaveChanges();
         }
     }
 }

@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using TaekwondoTournamentRegistrationApp.Models.Entities;
+using TaekwondoTournamentRegistrationApp.Models.RequestModels;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TKDRegistrationApp.Data;
 using TKDRegistrationApp.Models.Entities;
@@ -11,12 +13,19 @@ namespace TKDRegistrationApp.Controllers
         private readonly ApplicationDbContext _context;
         private readonly IEmailService _emailService;
         private readonly ICsvService _csvService;
+        private readonly ApplicationSettings _settings;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public CompetitionsController(ApplicationDbContext context, ICsvService csvService, IEmailService emailService)
+        public CompetitionsController(ApplicationDbContext context,
+            ICsvService csvService,
+            IEmailService emailService,
+            IWebHostEnvironment webHostEnvironment)
         {
             _context = context;
             _csvService = csvService;
             _emailService = emailService;
+            _settings = _context.ApplicationSettings.Single();
+            _webHostEnvironment = webHostEnvironment;
         }
 
         // GET: Competitions
@@ -56,11 +65,27 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,CompetitionDate")] Competition competition)
+        public async Task<IActionResult> Create([Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,CompetitionDate")] CreateCompetitionRequestModel competition)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(competition);
+                if (competition.PosterFile != null)
+                {
+                    var filename = Path.GetFileName(competition.PosterFile.FileName);
+                    var filePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", filename);
+                    using var stream = new FileStream(filePath,FileMode.Create);
+                    await competition.PosterFile.CopyToAsync(stream);
+                    competition.PosterLocalFile = filename;
+                }
+                _context.Add(new Competition()
+                {
+                    CompetitionPlaceAddress = competition.CompetitionPlaceAddress,
+                    CompetitionDate = competition.CompetitionDate,
+                    CompetitionName = competition.CompetitionName,
+                    Description = competition.Description,
+                    PosterUrl = competition.PosterUrl ??  string.Empty,
+                    PosterLocalFile = competition.PosterLocalFile
+                });
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
@@ -99,6 +124,24 @@ namespace TKDRegistrationApp.Controllers
             {
                 try
                 {
+                    var dbCompetition = await _context.Competitions.FindAsync(id);
+                    if (_settings.SendCompetitionDateChangedEmailNotification
+                        && dbCompetition.CompetitionDate != competition.CompetitionDate)
+                    {
+                        foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id))
+                        {
+                            await _emailService.SendEmailAsync(registeredParticipant.Email, $"Zmiana terminu zawodów {competition.CompetitionName}", $"Uprzejmie informujemy, że data odbycia się turnieju '{competition.CompetitionName}' uległa zmianie. Aktualny termin to : {competition.CompetitionDate.ToShortTimeString()}. Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.", null);
+                        }
+                    }
+                    if (_settings.SendCompetitionAddressChangedEmailNotification
+                        && dbCompetition.CompetitionPlaceAddress != competition.CompetitionPlaceAddress)
+                    {
+                        foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id))
+                        {
+                            await _emailService.SendEmailAsync(registeredParticipant.Email, $"Zmiana miejsca odbycia zawodów {competition.CompetitionName}", $"Uprzejmie informujemy, że miejsce odbycia się turnieju '{competition.CompetitionName}' uległo zmianie. Aktualny adres to : {competition.CompetitionPlaceAddress}. Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.", null);
+                        }
+                    }
+                  
                     _context.Update(competition);
                     await _context.SaveChangesAsync();
                 }
@@ -148,6 +191,23 @@ namespace TKDRegistrationApp.Controllers
             var competition = await _context.Competitions.FindAsync(id);
             if (competition != null)
             {
+                if (_settings.SendBackupRegistrationListUponCompetitionDeletion)
+                {
+                    var allRegistrationsForCompetition = _context.Registrations // LOGIKA wyciągnięcia listy zapisów do CSV powinna się odbywać przez osobny serwis - powtórzona logika zapycha kontrolery
+                    .Where(x => x.CompetitionId == id)
+                    .ToList();
+                    var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition);
+                    await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Kopia zapasowa wykonana podczas usunięcia zawodów - Zapisy na turniej {competition.CompetitionName}", "Podczas usuwania zawodów dostaniesz kopię zapasową ostatniej aktualnej wersji listy zapisanych zawodników. Aby zmienić to ustawienie udaj się do panelu Ustawienia na swoim koncie Administratora.Plik zawierający zapisy jest w załączniku", filePath);
+
+                }
+
+                if(_settings.SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate)
+                {
+                    foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id))
+                    {
+                        await _emailService.SendEmailAsync(registeredParticipant.Email, $"Informacja o odwołaniu zawodów {competition.CompetitionName}", $"Z przykrością informujemy, że wydarzenie '{competition.CompetitionName}' zostaje odwołane. Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.", null);
+                    }
+                }
                 _context.Competitions.Remove(competition);
             }
 
@@ -162,7 +222,7 @@ namespace TKDRegistrationApp.Controllers
             var competition = _context.Competitions.Find(competitionId)
                 ?? throw new Exception("Zawody nie znalezione");
             
-            var allRegistrationsForCompetition = _context.Registrations
+            var allRegistrationsForCompetition = _context.Registrations // LOGIKA wyciągnięcia listy zapisów do CSV powinna się odbywać przez osobny serwis - powtórzona logika zapycha kontrolery
                 .Where(x => x.CompetitionId == competitionId)
                 .ToList();
             var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition);

@@ -26,7 +26,10 @@ namespace TKDRegistrationApp.Models.Entities
         public DateTime CompetitionDate { get; set; }
 
         [DisplayName("Link URL do plakatu")]
-        public string PosterUrl { get; set; }
+        public string PosterUrl { get; set; } = string.Empty;
+
+        [DisplayName("Lokalny adres pliku załączonego plakatu")]
+        public string PosterLocalFile { get; set; } = string.Empty;
         public ICollection<Registration> Registrations { get; set; } = new List<Registration>();
     }
 }

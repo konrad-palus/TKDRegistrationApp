@@ -1,0 +1,49 @@
+﻿@model TaekwondoTournamentRegistrationApp.Models.Entities.ApplicationSettings
+
+
+<h4 class="text-white">Ustawienia aplikacji</h4>
+@if(TempData["Message"] != null)
+{
+    <h5 style="color:green">@TempData["Message"]</h5>
+}
+<hr />
+<div class="row text-white">
+    <div class="col-md-4 text-white">
+        <form method="post" asp-controller="Settings" asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="SendCompetitionSuccessfulRegisterEmailConfirmation" /> @Html.DisplayNameFor(model => model.SendCompetitionSuccessfulRegisterEmailConfirmation)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="SendCompetitionDateChangedEmailNotification" /> @Html.DisplayNameFor(model => model.SendCompetitionDateChangedEmailNotification)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="SendCompetitionAddressChangedEmailNotification" /> @Html.DisplayNameFor(model => model.SendCompetitionAddressChangedEmailNotification)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="SendBackupRegistrationListUponCompetitionDeletion" /> @Html.DisplayNameFor(model => model.SendBackupRegistrationListUponCompetitionDeletion)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate" /> @Html.DisplayNameFor(model => model.SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Zapisz ustawienia" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

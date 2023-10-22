@@ -15,8 +15,17 @@
                 <h5 class="CompetitionDateHeader">@competition.CompetitionDate.ToShortDateString() - @competition.CompetitionAddress</h5>
                 <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
                 <div class="CompetitionCardInner">
-                    <div class="PosterImgContainer" style="background-image: url('@competition.CompetitionPosterUrl')"></div>
-                    <div class="DescriptionAndRegisterBtnContainer">
+                        @if (competition.CompetitionPosterUrl != string.Empty)
+                        {
+                            <div class="PosterImgContainer" style="background-image: url('@competition.CompetitionPosterUrl')"></div>
+                        }
+                        else
+                        {
+                            <div class="PosterImgContainer" style="background-image: src('~\wwwroot\CompetitionPosters\@competition.CompetitionLocalPosterFile')"></div>
+                            <img src="~\wwwroot\CompetitionPosters\@competition.CompetitionLocalPosterFile" />
+                            <img src=".../wwwroot/"/>
+                        }
+                        <div class="DescriptionAndRegisterBtnContainer">
                         <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</p>
                         
                             <input type="hidden" value="@competition.CompetitionId" name="competitionId" />

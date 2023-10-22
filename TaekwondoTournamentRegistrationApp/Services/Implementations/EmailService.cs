@@ -1,6 +1,7 @@
 ﻿using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.IdentityModel.Tokens;
 using MimeKit;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 
@@ -25,7 +26,10 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
             {
                 HtmlBody = htmlMessage
             };
-            builder.Attachments.Add(attachmentFilePath).ContentId = $"Lista Zawodników {DateTime.Now.ToShortDateString()}.csv";
+            if (!attachmentFilePath.IsNullOrEmpty())
+            {
+                builder.Attachments.Add(attachmentFilePath).ContentId = $"Lista Zawodników {DateTime.Now.ToShortDateString()}.csv";
+            }
             message.Body = builder.ToMessageBody();
 
             using var smtpClient = new SmtpClient();

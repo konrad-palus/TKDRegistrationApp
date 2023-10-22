@@ -27,7 +27,8 @@ namespace TKDRegistrationApp.Controllers
                     CompetitionAddress = x.CompetitionPlaceAddress,
                     CompetitionDate = x.CompetitionDate,
                     Description = x.Description,
-                    CompetitionPosterUrl = x.PosterUrl
+                    CompetitionPosterUrl = x.PosterUrl,
+                    CompetitionLocalPosterFile = x.PosterLocalFile
                 })
             };
 
@@ -71,7 +72,7 @@ namespace TKDRegistrationApp.Controllers
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = true,
-                        Message = $"Zawodnik {requestModel.FirstName} {requestModel.LastName} został pomyślnie zarejestrowany na turniej {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}."
+                        Message = $"Zawodnik {requestModel.FirstName} {requestModel.LastName} został pomyślnie zarejestrowany na turniej {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}. Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji."
                     });
                 }
                 else
@@ -79,7 +80,7 @@ namespace TKDRegistrationApp.Controllers
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = false,
-                        Message = "Zawodnik jest już zarejestrowany na podane Zawody w danej kategorii."
+                        Message = "Zawodnik jest już zarejestrowany na podane zawody w danej kategorii."
                     });
                 }
             }

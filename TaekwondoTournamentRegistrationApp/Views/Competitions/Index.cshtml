@@ -33,13 +33,13 @@
             </td>
             <td style="color:white">
                 @{
-                    if(item.PosterUrl.Length <= 30)
+                    if(item.PosterUrl?.Length <= 30)
                     {
                         @Html.DisplayFor(modelItem => item.PosterUrl)
                     }
                     else
                     {
-                         <p>@item.PosterUrl.Substring(1,30)...</p>   
+                         <p>@item.PosterUrl?.Substring(1,30)...</p>   
                     }
                  }
             </td>

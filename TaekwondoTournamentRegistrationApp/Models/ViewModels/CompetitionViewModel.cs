@@ -8,5 +8,6 @@
         public DateTime CompetitionDate { get; set; }
         public string Description { get; set; }
         public string CompetitionPosterUrl { get; set; }
+        public string CompetitionLocalPosterFile { get; set; }
     }
 }
