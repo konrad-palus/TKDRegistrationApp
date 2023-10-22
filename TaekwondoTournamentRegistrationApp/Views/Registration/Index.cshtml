@@ -3,37 +3,43 @@
 @using TaekwondoTournamentRegistrationApp.Services.Static;
 @model RegistrationIndexPageViewModel
 
-<section class="CompetitionSection">
+<section class="CompetitionSection" style="min-height:45rem">
     <h1 class="SectionTitleH1">
         Nadchodzące zawody :
     </h1>
     <container class="CompetitionContainer">
-        @foreach (var competition in Model.CompetitionViewModels)
+        @if(Model.CompetitionViewModels.Any())
         {
-            <div class="CompetitionCard">
-                <h2 class="CompetitionNameHeader">@competition.CompetitionName</h2>
-                <h5 class="CompetitionDateHeader">@competition.CompetitionDate.ToShortDateString() - @competition.CompetitionAddress</h5>
-                <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
-                    <div class="CompetitionCardInner">
-                        @if (competition.CompetitionPosterUrl != string.Empty)
-                        {
-                            <div class="PosterImgContainer" style="background-image: url('@competition.CompetitionPosterUrl')"></div>
-                        }
-                        else
-                        {
-                            <img class="PosterImgContainer" src="/CompetitionPosters/@competition.CompetitionLocalPosterFile"/>
-                        }
-                        <div class="DescriptionAndRegisterBtnContainer">
-                            <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</p>
-                            <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
-                            <button type="submit" class="RegisterToCompetitionButton w-100" style="margin-top:auto">
-                                Zapisz się
-                            </button>
+            @foreach (var competition in Model.CompetitionViewModels)
+            {
+                <div class="CompetitionCard">
+                    <h2 class="CompetitionNameHeader">@competition.CompetitionName</h2>
+                    <h5 class="CompetitionDateHeader">@competition.CompetitionDate.ToShortDateString() - @competition.CompetitionAddress</h5>
+                    <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
+                        <div class="CompetitionCardInner">
+                            @if (competition.CompetitionPosterUrl != string.Empty)
+                            {
+                                <div class="PosterImgContainer" style="background-image: url('@competition.CompetitionPosterUrl')"></div>
+                            }
+                            else
+                            {
+                                <img class="PosterImgContainer" src="/CompetitionPosters/@competition.CompetitionLocalPosterFile" />
+                            }
+                            <div class="DescriptionAndRegisterBtnContainer">
+                                <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</p>
+                                <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
+                                <button type="submit" class="RegisterToCompetitionButton w-100" style="margin-top:auto">
+                                    Zapisz się
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                </form>
-            </div>
+                    </form>
+                </div>
+            }
         }
+        <div class="CompetitionCard">
+            <h5 class="CompetitionNameHeader text-center">Wróć tu wkrótce - zawody pojawią się już niebawem!</h5>
+        </div>
     </container>
 </section>
 
