@@ -6,7 +6,7 @@
 @if (SignInManager.IsSignedIn(User))
 {
     <li class="nav-item">
-            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Witaj @User.Identity?.Name</a>
+        <a class="nav-link  lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Witaj @User.Identity?.Name</a>
     </li>
     <li class="nav-item">
         <form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
@@ -17,13 +17,13 @@
         <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zarządzaj Zawodami</a>
     </li>
     <li>
-        <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Settings" asp-action="Index"><box-icon type='solid' color="white" name='cog'></box-icon></a>
+        <a class="nav-link" style="margin-left:1rem;margin-right:1rem;text-decoration:none;color:white;" asp-area="" asp-controller="Settings" asp-action="Index"><i color="white" style="font-size:2.4rem;margin-top:1.2rem" class='bx bxs-cog bx-spin-hover'></i></a>
     </li>
 }
 else if(UserManager.Users.Any())
 {
-    <li class="nav-item">
-        <a class="nav-link lightHoverBtn" asp-area="Identity" asp-page="/Account/Login">Login</a>
+    <li class="navbar-nav flex-grow-1">
+        <a class="nav-link lightHoverBtn" style=";margin-right:2rem" asp-area="Identity" asp-page="/Account/Login">Login</a>
     </li>
 }
 else

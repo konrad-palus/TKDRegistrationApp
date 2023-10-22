@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using TaekwondoTournamentRegistrationApp.Models.Entities;
 using TaekwondoTournamentRegistrationApp.Models.RequestModels;
+using TaekwondoTournamentRegistrationApp.Models.ViewModels;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TKDRegistrationApp.Data;
 using TKDRegistrationApp.Models.Entities;
@@ -45,13 +46,14 @@ namespace TKDRegistrationApp.Controllers
             }
 
             var competition = await _context.Competitions
+                .Include(x => x.Registrations)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (competition == null)
             {
                 return NotFound();
             }
 
-            return View(competition);
+            return View(new CompetitionManagementDetailsViewModel(competition));
         }
 
         // GET: Competitions/Create
@@ -214,7 +216,8 @@ namespace TKDRegistrationApp.Controllers
 
                 }
 
-                if(_settings.SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate)
+                if (_settings.SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate
+                    && DateTime.UtcNow < competition.CompetitionDate)
                 {
                     foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id))
                     {
@@ -238,6 +241,7 @@ namespace TKDRegistrationApp.Controllers
             var allRegistrationsForCompetition = _context.Registrations // LOGIKA wyciągnięcia listy zapisów do CSV powinna się odbywać przez osobny serwis - powtórzona logika zapycha kontrolery
                 .Where(x => x.CompetitionId == competitionId)
                 .ToList();
+
             var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition);
             await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Zapisy na turniej {competition.CompetitionName}", "Plik zawierający zapisy jest w załączniku", filePath);
             return RedirectToAction(nameof(Details), new { id = competitionId } );

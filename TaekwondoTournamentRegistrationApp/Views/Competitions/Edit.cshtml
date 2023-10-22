@@ -25,20 +25,18 @@
     
      <container class="CompetitionContainer">
         <div class="CompetitionCard">
-            @* @if (Model.PosterUrl != string.Empty)
+            @if (Model.PosterUrl != string.Empty)
             {
                 <div style="display:flex;flex-direction:column;margin-top:0.5rem;">
-                    <label  class="control-label text-white" style="margin:1rem;">Obecny plakat :</label>
-                    <div class="PosterImgContainer" style="background-image: url('@Model.PosterUrl')"></div>
+                    <div class="PosterImgContainerSmall" style="background-image: url('@Model.PosterUrl')"></div>
                 </div>
             }
             else
             {
                 <div style="display:flex;flex-direction:column;margin-top:0.5rem;">
-                    <label  class="control-label text-white" style="margin:1rem;">Obecny plakat :</label>
-                    <img class="PosterImgContainer" src="/CompetitionPosters/@Model.PosterLocalFile"/>
+                    <img class="PosterImgContainerSmall" src="/CompetitionPosters/@Model.PosterLocalFile"/>
                 </div>
-            } *@
+            }
             <div class="row">
                 <div class="col-md-12">
                     <form asp-action="Edit" method="post" enctype="multipart/form-data">
@@ -55,7 +53,7 @@
                         </div>
                         <div class="form-group mt-2 mb-1">
                             <label asp-for="Description" class="control-label text-white"></label>
-                            <textarea asp-for="Description" id="DescriptionTextarea" name="Description" class="textarea form-control-lg"></textarea>
+                            <textarea asp-for="Description" id="DescriptionTextarea" maxlength="2500" name="Description" class="textarea form-control-lg"></textarea>
                             <span asp-validation-for="Description" class="text-danger"></span>
                         </div>
                         <div class="form-group mt-2 mb-1">
@@ -76,17 +74,18 @@
                         
                         <div id="imagesContainer" class="preview-container"></div>
                         <div class="form-group mt-2 mb-1">
-                            <input type="submit" value="Zapisz zmiany" class="btn btnMain" />
+                            <button type="submit" value="Zapisz zmiany" class="btn SaveChangesButton">Zapisz zmiany</button>
                         </div>
                     </form>
                 </div>
             </div>
+            <div class="mt-4">
+                <a asp-action="Index" class="btn w-100 BackButton">Wróć do Listy</a>
+            </div>
         </div>
      </container>
 </section>
-<div>
-    <a asp-action="Index">Wróć do Listy</a>
-</div>
+
 <script src="/js/PreviewUpload.js"></script>
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

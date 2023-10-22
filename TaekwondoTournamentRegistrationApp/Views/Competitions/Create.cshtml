@@ -61,10 +61,13 @@
 
                         <div id="imagesContainer" class="preview-container"></div>
                         <div class="form-group mt-2 mb-1">
-                            <input type="submit" value="Dodaj zawody" class="btn btnMain" />
+                            <button type="submit" class="btn SaveChangesButton">Dodaj Zawody</button>
                         </div>
                     </form>
                 </div>
+            </div>
+            <div>
+                <a asp-action="Index" class="btn w-100 BackButton mt-4">Wróć do Listy</a>
             </div>
         </div>
         
@@ -72,9 +75,7 @@
 </section>
 <hr />
 
-<div>
-    <a asp-action="Index">Wróć do Listy</a>
-</div>
+
 <script src="/js/PreviewUpload.js"></script>
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

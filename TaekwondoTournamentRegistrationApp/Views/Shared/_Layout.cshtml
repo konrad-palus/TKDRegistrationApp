@@ -8,12 +8,13 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TKDRegistrationApp.styles.css" asp-append-version="true" />
     <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 <body>
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable tkdNavbarMain sticky-lg-top position-sticky box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand text-white" style="" asp-area="" asp-controller="Home" asp-action="Index">System Rejestracji Turniejowej</a>
+                <a class="navbar-brand text-white" style="" asp-area="" asp-controller="Home" asp-action="Index"><img class="LogoMain" src="/Logo_Main_Mistral.png" /></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -34,11 +35,23 @@
             @RenderBody()
         </main>
     </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2023 - TKDRegistrationApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
+    <footer class="border-top footer footerMain mb-0">
+        <section class="footerSection">
+            <container class="footerContainer" >
+                <div style="display:flex;flex-direction:column; align-content:center;justify-content:center;align-items:center;justify-items:center;">
+                    <a class="navbar-brand text-white" style="" asp-area="" asp-controller="Home" asp-action="Index"><img class="LogoMainBig" src="/Logo_Main_Mistral.png" /></a>
+                    <h6>zawody.ksmistral@gmail.com</h6>
+                </div>
+                <div style="padding:1rem;">
+                    <h4>System rejestracji zawodników Klubu Sportowego Mistral @DateTime.Now.Year</h4>
+                </div>
+                <div style="padding:1rem;">
+                    <h4>Tutaj jakiś adres kontakt nwm cokolwiek</h4>
+                    <p>Lorem ipsum lelum polelum</p>
+                    <p>Dalsza część promocji tekstu</p>
+                </div>
+            </container>
+        </section>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

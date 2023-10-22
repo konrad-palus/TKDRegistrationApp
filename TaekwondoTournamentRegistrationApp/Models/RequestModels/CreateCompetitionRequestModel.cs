@@ -16,7 +16,7 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
 
         [Required]
         [DisplayName("Opis zawodów")]
-        [StringLength(1500)]
+        [StringLength(2500)]
         public string Description { get; set; } = string.Empty;
 
         [Required]
@@ -29,6 +29,6 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
         [DisplayName("Lokalny adres pliku załączonego plakatu")]
         public string PosterLocalFile { get; set; } = string.Empty;
 
-        public IFormFile PosterFile { get; set; } 
+        public IFormFile PosterFile { get; set; }
     }
 }
