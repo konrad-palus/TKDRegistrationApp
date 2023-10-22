@@ -22,11 +22,26 @@
     <h1 class="SectionTitleH1">
         Edytuj zawody : @Model.CompetitionName
     </h1>
+    
      <container class="CompetitionContainer">
         <div class="CompetitionCard">
+            @* @if (Model.PosterUrl != string.Empty)
+            {
+                <div style="display:flex;flex-direction:column;margin-top:0.5rem;">
+                    <label  class="control-label text-white" style="margin:1rem;">Obecny plakat :</label>
+                    <div class="PosterImgContainer" style="background-image: url('@Model.PosterUrl')"></div>
+                </div>
+            }
+            else
+            {
+                <div style="display:flex;flex-direction:column;margin-top:0.5rem;">
+                    <label  class="control-label text-white" style="margin:1rem;">Obecny plakat :</label>
+                    <img class="PosterImgContainer" src="/CompetitionPosters/@Model.PosterLocalFile"/>
+                </div>
+            } *@
             <div class="row">
                 <div class="col-md-12">
-                    <form asp-action="Edit">
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data">
                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                         <div class="form-group mt-2 mb-1">
                             <label asp-for="CompetitionName" class="control-label text-white"></label>
@@ -53,6 +68,13 @@
                             <input asp-for="PosterUrl" class="form-control" />
                             <span asp-validation-for="PosterUrl" class="text-danger"></span>
                         </div>
+                          <div class="form-group mt-2 mb-1">
+                            <input type="hidden" name="PosterLocalFile" value="@Model.PosterLocalFile" />
+                            <label class="control-label text-white">Zmień plakat - dodaj z dysku</label>
+                            <input type="file" name="PosterFile" accept="image/*"  draggable="true" id="PosterFile" class="form-control" />
+                        </div>
+                        
+                        <div id="imagesContainer" class="preview-container"></div>
                         <div class="form-group mt-2 mb-1">
                             <input type="submit" value="Zapisz zmiany" class="btn btnMain" />
                         </div>
@@ -62,11 +84,10 @@
         </div>
      </container>
 </section>
-
 <div>
     <a asp-action="Index">Wróć do Listy</a>
 </div>
-
+<script src="/js/PreviewUpload.js"></script>
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }

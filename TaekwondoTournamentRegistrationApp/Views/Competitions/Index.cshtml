@@ -10,7 +10,10 @@
 
 <p>
     <form asp-action="Create" method="get" class="mt-2">
-        <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Dodaj nowe zawody</button>
+        <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem; display:flex;align-content:center;justify-items:center;align-items:center;padding-left:0.4rem;" >
+            <box-icon name='plus-circle' type='solid' color="white" size="md" style="margin-right:0.4rem;"></box-icon>
+            <h5 style="margin-bottom:0rem;">Dodaj nowe </h5>
+        </button>
     </form>
 </p>
 <table class="table-hover table border-dark table-striped">
@@ -20,7 +23,7 @@
                 @Html.DisplayNameFor(model => model.CompetitionName)
             </th>
             <th style="color:white">
-                @Html.DisplayNameFor(model => model.PosterUrl)
+                Plakat
             </th>
             <th></th>
         </tr>
@@ -32,26 +35,24 @@
                 @Html.DisplayFor(modelItem => item.CompetitionName)
             </td>
             <td style="color:white">
-                @{
-                    if(item.PosterUrl?.Length <= 30)
+                    @if (item.PosterUrl != string.Empty)
                     {
-                        @Html.DisplayFor(modelItem => item.PosterUrl)
+                        <div class="PosterImgContainerSmall" style="background-image: url('@item.PosterUrl')"></div>
                     }
                     else
                     {
-                         <p>@item.PosterUrl?.Substring(1,30)...</p>   
+                        <img class="PosterImgContainerSmall" src="/CompetitionPosters/@item.PosterLocalFile" />
                     }
-                 }
             </td>
             <td>
                 <form asp-action="Edit" method="get" class="mt-2" asp-route-id="@item.Id">
-                    <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:rgb(150,129,12);color:white;padding-top:0.4rem;padding-bottom:0.4rem">Edytuj</button>
+                    <button type="submit" class="btn w-100 RegisterToCompetitionButton" style="background-color:rgb(190,169,22);color:white;padding-top:0.4rem;padding-bottom:0.4rem">Edytuj</button>
                 </form>
                 <form asp-action="Details" method="get" class="mt-2" asp-route-id="@item.Id">
-                    <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Szczegóły</button>
+                    <button type="submit" class="btn w-100 RegisterToCompetitionButton" style="background-color:cornflowerblue;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Szczegóły</button>
                 </form>
                 <form asp-action="Delete" method="get" class="mt-2" asp-route-id="@item.Id">
-                    <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:darkred;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Usuń</button>
+                    <button type="submit" class="btn  w-100 RegisterToCompetitionButton" style="background-color:darkred;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Usuń</button>
                 </form>
             </td>
         </tr>

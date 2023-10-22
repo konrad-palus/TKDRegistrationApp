@@ -21,9 +21,7 @@
                         }
                         else
                         {
-                            <div class="PosterImgContainer" style="background-image: src('~\wwwroot\CompetitionPosters\@competition.CompetitionLocalPosterFile')"></div>
-                            <img src="~\wwwroot\CompetitionPosters\@competition.CompetitionLocalPosterFile" />
-                            <img src=".../wwwroot/"/>
+                            <img class="PosterImgContainer" src="/CompetitionPosters/@competition.CompetitionLocalPosterFile"/>
                         }
                         <div class="DescriptionAndRegisterBtnContainer">
                         <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</p>

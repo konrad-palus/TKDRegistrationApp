@@ -20,11 +20,11 @@ namespace TaekwondoTournamentRegistrationApp.Models.Entities
         public bool SendCompetitionAddressChangedEmailNotification { get; set; } = true;
 
         [Required]
-        [DisplayName("Wysyłka maila zawierającego kopię zapasową listy zawodników w momencie usuwania zawodów")]
+        [DisplayName("Wysyłka maila zawierającego kopię zapasową listy zawodników w podczas usuwania zawodów")]
         public bool SendBackupRegistrationListUponCompetitionDeletion { get; set; } = true;
 
         [Required]
-        [DisplayName("Wysyłka maila informującego o odwołaniu zawodów w momencie usuwania zawodów przed ich datą")]
+        [DisplayName("Wysyłka maila informującego o odwołaniu zawodów w przypadku usunięcia zawodów przed ich datą")]
         public bool SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate { get; set; } = true;
     }
 }

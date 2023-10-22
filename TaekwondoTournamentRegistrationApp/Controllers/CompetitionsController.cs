@@ -113,52 +113,59 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,CompetitionDate")] Competition competition)
+        public async Task<IActionResult> Edit(int id, [Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,PosterLocalFile,CompetitionDate")] CreateCompetitionRequestModel model)
         {
-            if (id != competition.Id)
-            {
-                return NotFound();
-            }
-
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var dbCompetition = await _context.Competitions.FindAsync(id);
+                    var dbCompetition = await _context.Competitions.FindAsync(id) ?? throw new Exception("Zawody nie odnalezione");
+                    if (model.PosterFile != null)
+                    {
+                        var oldLocalFilePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", dbCompetition.PosterLocalFile);
+                        if (System.IO.File.Exists(oldLocalFilePath))
+                        {
+                            System.IO.File.Delete(oldLocalFilePath);
+                        }
+                        var filename = Path.GetFileName(model.PosterFile.FileName);
+                        var filePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", filename);
+                        using var stream = new FileStream(filePath, FileMode.Create);
+                        await model.PosterFile.CopyToAsync(stream);
+                        model.PosterLocalFile = filename;
+                    }
+
+                   
                     if (_settings.SendCompetitionDateChangedEmailNotification
-                        && dbCompetition.CompetitionDate != competition.CompetitionDate)
+                        && dbCompetition.CompetitionDate != model.CompetitionDate)
                     {
                         foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id))
                         {
-                            await _emailService.SendEmailAsync(registeredParticipant.Email, $"Zmiana terminu zawodów {competition.CompetitionName}", $"Uprzejmie informujemy, że data odbycia się turnieju '{competition.CompetitionName}' uległa zmianie. Aktualny termin to : {competition.CompetitionDate.ToShortTimeString()}. Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.", null);
+                            await _emailService.SendEmailAsync(registeredParticipant.Email, $"Zmiana terminu zawodów {model.CompetitionName}", $"Uprzejmie informujemy, że data odbycia się turnieju '{model.CompetitionName}' uległa zmianie. Aktualny termin to : {model.CompetitionDate.ToShortTimeString()}. Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.", null);
                         }
                     }
                     if (_settings.SendCompetitionAddressChangedEmailNotification
-                        && dbCompetition.CompetitionPlaceAddress != competition.CompetitionPlaceAddress)
+                        && dbCompetition.CompetitionPlaceAddress != model.CompetitionPlaceAddress)
                     {
                         foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id))
                         {
-                            await _emailService.SendEmailAsync(registeredParticipant.Email, $"Zmiana miejsca odbycia zawodów {competition.CompetitionName}", $"Uprzejmie informujemy, że miejsce odbycia się turnieju '{competition.CompetitionName}' uległo zmianie. Aktualny adres to : {competition.CompetitionPlaceAddress}. Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.", null);
+                            await _emailService.SendEmailAsync(registeredParticipant.Email, $"Zmiana miejsca odbycia zawodów {model.CompetitionName}", $"Uprzejmie informujemy, że miejsce odbycia się turnieju '{model.CompetitionName}' uległo zmianie. Aktualny adres to : {model.CompetitionPlaceAddress}. Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.", null);
                         }
                     }
-                  
-                    _context.Update(competition);
+                    dbCompetition.PosterUrl = model.PosterUrl ?? string.Empty;
+                    dbCompetition.CompetitionPlaceAddress = model.CompetitionPlaceAddress;
+                    dbCompetition.CompetitionDate = model.CompetitionDate;
+                    dbCompetition.Description = model.Description;
+                    dbCompetition.CompetitionName = model.CompetitionName;
+                    dbCompetition.PosterLocalFile = model.PosterLocalFile;
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CompetitionExists(competition.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    throw;
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(competition);
+            return View(model);
         }
 
         // GET: Competitions/Delete/5
@@ -191,6 +198,12 @@ namespace TKDRegistrationApp.Controllers
             var competition = await _context.Competitions.FindAsync(id);
             if (competition != null)
             {
+                var oldLocalFilePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", competition.PosterLocalFile);
+                if (System.IO.File.Exists(oldLocalFilePath))
+                {
+                    System.IO.File.Delete(oldLocalFilePath);
+                }
+
                 if (_settings.SendBackupRegistrationListUponCompetitionDeletion)
                 {
                     var allRegistrationsForCompetition = _context.Registrations // LOGIKA wyciągnięcia listy zapisów do CSV powinna się odbywać przez osobny serwis - powtórzona logika zapycha kontrolery
