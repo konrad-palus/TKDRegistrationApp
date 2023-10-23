@@ -18,7 +18,7 @@ namespace TKDRegistrationApp.Controllers
 
         public async Task<IActionResult> Index()
         {
-            return View();
+            return RedirectToAction("Index","Registration");
         }
 
         public IActionResult Privacy()

@@ -1,60 +1,79 @@
-﻿@model IEnumerable<TKDRegistrationApp.Models.Entities.Competition>
+﻿@using TaekwondoTournamentRegistrationApp.Services.Static;
+@model IEnumerable<TKDRegistrationApp.Models.Entities.Competition>
 
 @{
     ViewData["Title"] = "Index";
 }
 
-<h1 class="SectionTitleH1">
-    Aktualnie dodane zawody :
-</h1>
-
-<p>
-    <form asp-action="Create" method="get" class="mt-2">
-        <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Dodaj nowe zawody</button>
-    </form>
-</p>
-<table class="table-hover table border-dark table-striped">
-    <thead style="color:white; border-style:none;">
-        <tr>
-            <th style ="color:white">
-                @Html.DisplayNameFor(model => model.CompetitionName)
-            </th>
-            <th style="color:white">
-                @Html.DisplayNameFor(model => model.PosterUrl)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td style="color:white">
-                @Html.DisplayFor(modelItem => item.CompetitionName)
-            </td>
-            <td style="color:white">
-                @{
-                    if(item.PosterUrl.Length <= 30)
-                    {
-                        @Html.DisplayFor(modelItem => item.PosterUrl)
-                    }
-                    else
-                    {
-                         <p>@item.PosterUrl.Substring(1,30)...</p>   
-                    }
-                 }
-            </td>
-            <td>
-                <form asp-action="Edit" method="get" class="mt-2" asp-route-id="@item.Id">
-                    <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:rgb(150,129,12);color:white;padding-top:0.4rem;padding-bottom:0.4rem">Edytuj</button>
-                </form>
-                <form asp-action="Details" method="get" class="mt-2" asp-route-id="@item.Id">
-                    <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Szczegóły</button>
-                </form>
-                <form asp-action="Delete" method="get" class="mt-2" asp-route-id="@item.Id">
-                    <button type="submit" class="btn RegisterToCompetitionButton" style="background-color:darkred;color:white;padding-top:0.4rem;padding-bottom:0.4rem">Usuń</button>
-                </form>
-            </td>
-        </tr>
+@if (Model.Any())
+{
+    <section class="CompetitionSection">
+        <form asp-action="Create" method="get" class="mt-4 mb-4" style="width:100%;">
+            <button type="submit" class="btn RegisterToCompetitionButton w-100" style="margin-left:auto;margin-right:auto;background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem; display:flex;align-content:center;justify-items:center;align-items:center;padding-left:0.4rem;">
+                <box-icon name='plus-circle' type='solid' color="white" size="md" style="margin-right:0.4rem;"></box-icon>
+                <h5 style="margin-bottom:0rem;">Dodaj nowe zawody</h5>
+            </button>
+        </form>
+        <container class="CompetitionContainer">
+            <h1 class="SectionTitleH1">
+                Aktualnie dodane zawody :
+            </h1>
+            @foreach(var item in Model)
+            {
+                <div class="CompetitionManageViewCard">
+                    <div class="CompetitionTitleBlock">
+                        <h4 class="text-white">@item.CompetitionName - @item.CompetitionDate.ToShortDateString()</h4>
+                    </div>
+                    <div style="display:flex;justify-content:space-between; background-color:rgb(35,35,35);border-radius:1rem;padding:0.8rem;">
+                        <div style="display:flex;">
+                            <div style="margin-right:1rem;">
+                                <h5 class="text-white">Plakat:</h5>
+                                @if (item.PosterUrl != string.Empty)
+                                {
+                                    <div class="PosterImgContainerSmall" style="background-image: url('@item.PosterUrl')"></div>
+                                }
+                                else
+                                {
+                                    <img class="PosterImgContainerSmall" src="/CompetitionPosters/@item.PosterLocalFile" />
+                                }
+                            </div>
+                            <div class="text-white">
+                                <h5 class="text-white">Opis:</h5>
+                                <p class="text-white" style="color:white">@Html.Raw(HtmlSanitiser.SanitiseHtml(item.Description))</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="justify-self:stretch;display:flex;justify-content:space-between;padding-top:1rem;padding-bottom:1rem">
+                        <form asp-action="Edit" method="get" class="mt-2" asp-route-id="@item.Id">
+                            <button type="submit" class="btn w-100 EditButton">Edytuj</button>
+                        </form>
+                        <form asp-action="Details" method="get" class="mt-2" asp-route-id="@item.Id">
+                            <button type="submit" class="btn w-100 DetailsButton">Szczegóły</button>
+                        </form>
+                        <form asp-action="Delete" method="get" class="mt-2" asp-route-id="@item.Id">
+                            <button type="submit" class="btn  w-100 DeleteButton">Usuń</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </container>
+    </section>
 }
-    </tbody>
-</table>
+else
+{
+    <section class="CompetitionSection">
+        <form asp-action="Create" method="get" class="mt-4 mb-4" style="width:100%;">
+            <button type="submit" class="btn RegisterToCompetitionButton w-100" style="margin-left:auto;margin-right:auto;background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem; display:flex;align-content:center;justify-items:center;align-items:center;padding-left:0.4rem;">
+                <box-icon name='plus-circle' type='solid' color="white" size="md" style="margin-right:0.4rem;"></box-icon>
+                <h5 style="margin-bottom:0rem;">Dodaj nowe zawody</h5>
+            </button>
+        </form>
+        <container class="CompetitionContainer">
+            <div class="CompetitionCard">
+                <h4 class="text-center text-white">Brak dodanych zawodów</h4>
+                <p class="text-center text-white">Dodaj je używając przycisku powyżej</p>
+            </div>
+        </container>
+    </section>
+}
+

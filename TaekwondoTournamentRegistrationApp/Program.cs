@@ -41,7 +41,6 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Identity/Account/Login";
     options.SlidingExpiration = true;
 });
-
 var app = builder.Build();
 
 using var scope = app.Services.CreateScope();
@@ -52,7 +51,6 @@ Seeder.Seed(dbContext);
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();

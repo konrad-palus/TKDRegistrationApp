@@ -1,47 +1,68 @@
-﻿@model TKDRegistrationApp.Models.Entities.Competition
+﻿@using TaekwondoTournamentRegistrationApp.Models.ViewModels;
+@using TaekwondoTournamentRegistrationApp.Services.Static;
+@model CompetitionManagementDetailsViewModel
 
 @{
     ViewData["Title"] = "Details";
 }
 
-<h1>Szczegóły :</h1>
 
-<div>
-    <h4>@Model.CompetitionName</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CompetitionName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CompetitionName)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CompetitionDate)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CompetitionDate)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PosterUrl)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PosterUrl)
-        </dd>
-    </dl>
-</div>
-<div>
-    <form class="form-inline" asp-area="" asp-controller="Competitions" asp-action="SendCurrentCompetitionDataToEmail" asp-route-competitionId="@Model.Id">
-        <button type="submit" class="btn btn-outline-info">Wyślij listę zawodników na maila</button>
-    </form>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edytuj</a> |
-    <a asp-action="Index">Wróć do Listy</a>
-</div>
+
+<section class="CompetitionSection">
+    <container class="CompetitionContainer">
+        
+        <h1 class="text-white">Szczegóły :</h1>
+        <div class="CompetitionManageViewCard">
+            <div class="CompetitionTitleBlock">
+                <h4 class="text-white">@Model.Competition.CompetitionName - @Model.Competition.CompetitionDate.ToShortDateString()</h4>
+            </div>
+            <div style="display:flex;justify-content:space-between; background-color:rgb(35,35,35);border-radius:1rem;padding:0.8rem;">
+                <div style="display:flex;">
+                    <div style="margin-right:1rem;">
+                        <h5 class="text-white">Plakat:</h5>
+                        @if (Model.Competition.PosterUrl != string.Empty)
+                        {
+                            <div class="PosterImgContainerSmall" style="background-image: url('@Model.Competition.PosterUrl')"></div>
+                        }
+                        else
+                        {
+                            <img class="PosterImgContainerSmall" src="/CompetitionPosters/@Model.Competition.PosterLocalFile" />
+                        }
+                    </div>
+                    <div class="text-white">
+                        <h5 class="text-white">Opis:</h5>
+                        <p class="text-white" style="color:white">@Html.Raw(HtmlSanitiser.SanitiseHtml(Model.Competition.Description))</p>
+                    </div>
+                   
+                </div>
+            </div>
+            <div style="justify-self:stretch;display:flex;justify-content:space-evenly;margin-top:1rem;margin-bottom:1rem;">
+                <div style="display:flex">
+                    <h5 class="text-white" style="margin-right:1rem;">Ilość zapisów:</h5>
+                    <h5 class="text-white">@Model.NumberOfAllRegistrations</h5>
+                </div>
+                <div style="display:flex">
+                    <h5 class="text-white" style="margin-right:1rem">Ilość klubów:</h5>
+                    <h5 class="text-white">@Model.NumberOfClubsRegistered</h5>
+                </div>
+            </div>
+            
+            <div style="justify-self:stretch;display:flex;justify-content:space-between; margin-bottom:2rem">
+                <form asp-action="Edit" method="get" class="mt-2" asp-route-id="@Model.Competition.Id">
+                    <button type="submit" class="btn w-100 EditButton">Edytuj</button>
+                </form>
+                <form asp-controller="Competitions" class="mt-2" asp-action="SendCurrentCompetitionDataToEmail" asp-route-competitionId="@Model.Competition.Id">
+                    <button type="submit" class="btn w-100 DetailsButton">Wyślij listę zawodników na maila</button>
+                </form>
+                <form asp-action="Delete" method="get" class="mt-2" asp-route-id="@Model.Competition.Id">
+                    <button type="submit" class="btn  w-100 DeleteButton">Usuń</button>
+                </form>
+            </div>
+            <div>
+                <a asp-action="Index" class="btn w-100 BackButton">Wróć do Listy</a>
+            </div>
+        </div>
+    </container>
+</section>
+
+

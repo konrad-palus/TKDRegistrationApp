@@ -1,4 +1,5 @@
-﻿using TKDRegistrationApp.Models.Entities;
+﻿using TaekwondoTournamentRegistrationApp.Models.Entities;
+using TKDRegistrationApp.Models.Entities;
 using System.Linq;
 using System.Collections.Generic;
 
@@ -26,9 +27,14 @@ namespace TKDRegistrationApp.Data.Seeder
                     new Category() { Id = 9, From = 9, To = 11, Name = "Dziecko Starsze" },
                     new Category() { Id = 10, From = 12, To = 14, Name = "Kadet Młodszy" }
                 });
-
-                context.SaveChanges();
+                
             }
+
+            if (!context.ApplicationSettings.Any())
+            {
+                context.ApplicationSettings.Add(new ApplicationSettings());
+            }
+            context.SaveChanges();
         }
     }
 }
