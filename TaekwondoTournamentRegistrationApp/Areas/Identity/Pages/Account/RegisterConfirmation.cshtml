@@ -3,20 +3,24 @@
 @{
     ViewData["Title"] = "Potwierdź swój email";
 }
+<section class="CompetitionSection">
+    <container class="CompetitionContainer">
+        <h1 class="text-white">@ViewData["Title"]</h1>
+        @{
+            if (@Model.DisplayConfirmAccountLink)
+            {
+                <p class="text-white" style="color:white">
+                    W celu dokończenia rejestracji kliknij w przesłany Ci w emailu link potwierdzający Twoją tożsamość. Po wykonaniu tej czynności będziesz mógł się zalogować, a twoje konto zostanie aktywowane.
+                </p>
+            }
+            else
+            {
+                <p class="text-white" style="color:white">
+                    Sprawdź swój email - wysłaliśmy do Ciebie wiadomość z prośbą o potwierdzenie twojej tożsamości.
+                </p>
+            }
+        }
+    </container>
+</section>
 
-<h1>@ViewData["Title"]</h1>
-@{
-    if (@Model.DisplayConfirmAccountLink)
-    {
-<p>
-W celu dokończenia rejestracji kliknij w przesłany Ci w emailu link potwierdzający Twoją tożsamość. Po wykonaniu tej czynności będziesz mógł się zalogować, a twoje konto zostanie aktywowane.
-</p>
-    }
-    else
-    {
-<p>
-        Sprawdź swój email - wysłaliśmy do Ciebie wiadomość z prośbą o potwierdzenie twojej tożsamości.
-</p>
-    }
-}
 
