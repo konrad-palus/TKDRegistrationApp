@@ -43,14 +43,14 @@
                             </div>
                         </div>
                     </div>
-                    <div style="justify-self:stretch;display:flex;justify-content:space-between;padding-top:1rem;padding-bottom:1rem">
-                        <form asp-action="Edit" method="get" class="mt-2" asp-route-id="@item.Id">
+                    <div style="display:flex;justify-content:space-between;padding-top:1rem;padding-bottom:1rem">
+                        <form asp-action="Edit" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
                             <button type="submit" class="btn w-100 EditButton">Edytuj</button>
                         </form>
-                        <form asp-action="Details" method="get" class="mt-2" asp-route-id="@item.Id">
+                        <form asp-action="Details" class="w-100" style="margin-left:1rem;margin-right:1rem" method="get" class="mt-2" asp-route-id="@item.Id">
                             <button type="submit" class="btn w-100 DetailsButton">Szczegóły</button>
                         </form>
-                        <form asp-action="Delete" method="get" class="mt-2" asp-route-id="@item.Id">
+                        <form asp-action="Delete" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
                             <button type="submit" class="btn  w-100 DeleteButton">Usuń</button>
                         </form>
                     </div>

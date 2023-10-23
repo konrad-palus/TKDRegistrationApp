@@ -14,7 +14,7 @@
             {
                 <div class="CompetitionCard">
                     <h2 class="CompetitionNameHeader">@competition.CompetitionName</h2>
-                    <h2 class="CompetitionNameHeader">@competition.CompetitionType</h2>
+                    <h2 class="CompetitionNameHeader">@competition.CompetitionType</h2> 
                     <h5 class="CompetitionDateHeader">@competition.CompetitionDate.ToShortDateString() - @competition.CompetitionAddress</h5>
                     <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
                         <div class="CompetitionCardInner">
@@ -26,7 +26,7 @@
                             {
                                 <img class="PosterImgContainer" src="/CompetitionPosters/@competition.CompetitionLocalPosterFile" />
                             }
-                            <div class="DescriptionAndRegisterBtnContainer">
+                            <div class="DescriptionAndRegisterBtnContainer w-100">
                                 <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</p>
                                 <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
                                 <button type="submit" class="RegisterToCompetitionButton w-100" style="margin-top:auto">

@@ -10,6 +10,7 @@ namespace TKDRegistrationApp.Models.Entities
         [Required]
         [DisplayName("Nazwa zawodów")]
         public string CompetitionName { get; set; } = string.Empty;
+
         [Required]
         [DisplayName("Typ zawodów")]
         public CompetitionType CompetitionType { get; set; }

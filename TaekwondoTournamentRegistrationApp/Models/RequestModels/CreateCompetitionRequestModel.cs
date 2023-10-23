@@ -23,6 +23,7 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
         [DisplayName("Data rozpoczęcia")]
         public DateTime CompetitionDate { get; set; }
 
+        [DisplayName("Rodzaj zawodów")]
         public CompetitionType CompetitionType { get; set; }
 
         [DisplayName("Link URL do plakatu")]

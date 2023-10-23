@@ -48,13 +48,16 @@
             </div>
             
             <div style="justify-self:stretch;display:flex;justify-content:space-between; margin-bottom:2rem">
-                <form asp-action="Edit" method="get" class="mt-2" asp-route-id="@Model.Competition.Id">
+                <form asp-action="Edit" method="get" class="mt-2 w-100" asp-route-id="@Model.Competition.Id">
                     <button type="submit" class="btn w-100 EditButton">Edytuj</button>
                 </form>
-                <form asp-controller="Competitions" class="mt-2" asp-action="SendCurrentCompetitionDataToEmail" asp-route-competitionId="@Model.Competition.Id">
-                    <button type="submit" class="btn w-100 DetailsButton">Wyślij listę zawodników na maila</button>
+                <form class="mt-2 w-100" style="margin-left:1rem"  asp-action="SendCurrentCompetitionDataToEmail" asp-route-competitionId="@Model.Competition.Id">
+                    <button type="submit" class="btn w-100 DetailsButton">Pobierz zgłoszenia</button>
                 </form>
-                <form asp-action="Delete" method="get" class="mt-2" asp-route-id="@Model.Competition.Id">
+                <form method="get" class="mt-2 w-100" style="margin-left:1rem" asp-action="SendGroupEmail" asp-route-id="@Model.Competition.Id">
+                    <button type="submit" class="btn w-100 DetailsButton">Grupowy email</button>
+                </form>
+                <form asp-action="Delete" method="get" class="mt-2 w-100" style="margin-left:1rem" asp-route-id="@Model.Competition.Id">
                     <button type="submit" class="btn  w-100 DeleteButton">Usuń</button>
                 </form>
             </div>

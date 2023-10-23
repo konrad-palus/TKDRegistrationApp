@@ -1,10 +1,6 @@
 ﻿using CsvHelper;
 using CsvHelper.Configuration;
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
-using System.Linq;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TKDRegistrationApp.Models.Entities;
 
@@ -21,11 +17,9 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
                 File.Delete(_filePath);
             }
 
-            using (var writer = new StreamWriter(_filePath))
-            using (var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture)))
-            {
-                csv.WriteRecords(registrations.Select(MapRegistrationToCsvRecord));
-            }
+            using var writer = new StreamWriter(_filePath);
+            using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture));
+            csv.WriteRecords(registrations.Select(MapRegistrationToCsvRecord));
 
             return _filePath;
         }
@@ -46,35 +40,27 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
                 Wiek =  registration.Age,
                 Plec = Enum.GetName(typeof(Gender), Convert.ToInt32(registration.Gender)),
                 KategoriaWiekowa = MapCategoryAgeIdToCategoryName(Convert.ToInt32(registration.AgeCategory), registration.Competition.CompetitionType)
-
-
             };
         }
 
-        private string MapCategoryIdToCategoryName(int categoryId, CompetitionType competitionType)
+        private static string MapCategoryIdToCategoryName(int categoryId, CompetitionType competitionType)
         {
-            switch (competitionType)
+            return competitionType switch
             {
-                case CompetitionType.Taekwondo:
-                    return Enum.GetName(typeof(TaekwondoCategories), categoryId);
-                case CompetitionType.Kickboxing:
-                    return Enum.GetName(typeof(KickBoxingCategories), categoryId);
-                default:
-                    throw new ArgumentException("Bład w typie zawodów.");
-            }
+                CompetitionType.Taekwondo => Enum.GetName(typeof(TaekwondoCategories), categoryId),
+                CompetitionType.Kickboxing => Enum.GetName(typeof(KickBoxingCategories), categoryId),
+                _ => throw new ArgumentException("Błąd w typie zawodów."),
+            };
         }
 
         private string MapCategoryAgeIdToCategoryName(int categoryId, CompetitionType competitionType)
         {
-            switch (competitionType)
+            return competitionType switch
             {
-                case CompetitionType.Taekwondo:
-                    return Enum.GetName(typeof(TaekwondoAgeCategories), categoryId);
-                case CompetitionType.Kickboxing:
-                    return Enum.GetName(typeof(KickBoxingAgeCategories), categoryId);
-                default:
-                    throw new ArgumentException("Bład w typie zawodów.");
-            }
+                CompetitionType.Taekwondo => Enum.GetName(typeof(TaekwondoAgeCategories), categoryId),
+                CompetitionType.Kickboxing => Enum.GetName(typeof(KickBoxingAgeCategories), categoryId),
+                _ => throw new ArgumentException("Błąd w typie zawodów."),
+            };
         }
 
         private class CsvRecord

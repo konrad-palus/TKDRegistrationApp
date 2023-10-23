@@ -248,6 +248,40 @@ namespace TKDRegistrationApp.Controllers
             return RedirectToAction(nameof(Details), new { id = competitionId } );
         }
 
+        public IActionResult SendGroupEmail(int id)
+        {
+            var competition = _context.Competitions.Find(id)
+                ?? throw new Exception("Zawody nie znalezione");
+            ViewBag.CompetitionName = competition.CompetitionName;
+
+            var viewModel = new SendGroupEmailRequestModel { CompetitionId = id };
+            return View("GroupEmail", viewModel);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SendGroupEmail([Bind("CompetitionId,Subject,Content")]SendGroupEmailRequestModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                ModelState.AddModelError("", "Błąd tworzenia wiadomości email");
+                return View(model);
+            }
+            var competition = _context.Competitions
+                .Include(x => x.Registrations)
+                .FirstOrDefault(x => x.Id == model.CompetitionId)
+                ?? throw new Exception("Zawody nie znalezione");
+
+            var emailRecipients = competition.Registrations.Select(x => x.Email).ToHashSet();
+            emailRecipients.Add(_context.Users.First()!.Email);
+            foreach(var emailRecipient in emailRecipients)
+            {
+                await _emailService.SendEmailAsync(emailRecipient, model.Subject, model.Content, null);
+            }
+            ViewBag.Message = "Wiadomość wysłana poprawnie! Wysłaliśmy jej kopię również na Twoją skrzynkę pocztową.";
+            return View("GroupEmail", model);
+        }
+
         private bool CompetitionExists(int id)
         {
             return (_context.Competitions?.Any(e => e.Id == id)).GetValueOrDefault();

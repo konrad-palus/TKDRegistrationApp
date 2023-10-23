@@ -1,25 +1,26 @@
 ﻿@using TKDRegistrationApp.Models.ViewModels;
 @model ResultMessageViewModel
 
-@{
-    ViewData["Title"] = "Register";
-}
-@if (Model.IsPositive)
-{
-    <h1 style="color:green">Sukces</h1>
-    <h4>@Model.Message</h4>
-    <hr />
-}
-else
-{
-    <h1>Błąd</h1>
-    <h4>@Model.Message</h4>
-    <hr />
-}
+<section class="CompetitionSection">
+    <container class="CompetitionContainer" style="display:flex;flex-direction:column;justify-content:center;justify-items:center;align-content:center;align-items:center">
+        
+        @if (Model.IsPositive)
+        {
+            <h1 style="color:green">Sukces</h1>
+            <h4 class="text-white">@Model.Message</h4>
+            <hr />
+        }
+        else
+        {
+            <h1 class="text-white">Błąd</h1>
+            <h4 class="text-white">@Model.Message</h4>
+            <hr />
+        }
+    </container>
+</section>
 
-<div>
-    <a asp-action="Index">Wróć na stronę główną</a>
-</div>
+
+
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
