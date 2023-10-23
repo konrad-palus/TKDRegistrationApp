@@ -10,7 +10,9 @@ namespace TKDRegistrationApp.Models.Entities
         [Required]
         [DisplayName("Nazwa zawodów")]
         public string CompetitionName { get; set; } = string.Empty;
-
+        [Required]
+        [DisplayName("Typ zawodów")]
+        public CompetitionType CompetitionType { get; set; }
         [Required]
         [DisplayName("Adres odbycia się zawodów")]
         [StringLength(150)]
@@ -27,6 +29,6 @@ namespace TKDRegistrationApp.Models.Entities
 
         [DisplayName("Link URL do plakatu")]
         public string PosterUrl { get; set; }
-        public ICollection<Registration> Registrations { get; set; } = new List<Registration>();
+        public ICollection<Category> Categories { get; set; } = new List<Category>();
     }
 }

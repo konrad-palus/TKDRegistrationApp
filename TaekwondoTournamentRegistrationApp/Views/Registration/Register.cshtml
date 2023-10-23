@@ -5,94 +5,169 @@
     ViewData["Title"] = "Register";
 }
 
-<h1>Zapisz się na zawody</h1>
+<style>
 
-<h4>Rejestracja zawodnika na : <strong>@Model.CompetitionName @Model.CompetitionDate.ToShortDateString()</strong></h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Register">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="FirstName" class="control-label"></label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="LastName" class="control-label"></label>
-                <input asp-for="LastName" class="form-control" />
-                <span asp-validation-for="LastName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Weight" class="control-label"></label>
-                <input asp-for="Weight" class="form-control" />
-                <span asp-validation-for="Weight" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Age" class="control-label"></label>
-                <input asp-for="Age" class="form-control" />
-                <span asp-validation-for="Age" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ClubName" class="control-label"></label>
-                <input asp-for="ClubName" class="form-control" />
-                <span asp-validation-for="ClubName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label class="control-label">Kategoria:</label>
-                <select typeof="int" name="CategoryId" asp-items="@Model.Categories" class="textinput addlisting w-input form-select"></select>
-            </div>
-                <input type="hidden" asp-for="CompetitionId" class="form-control" value="@Model.CompetitionId" />
-            <div class="form-group mt-3">
-                <input type="submit" value="Zapisz się" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
-</div>
-<p>Do rozpoczęcia Turnieju pozostało już tylko : </p>
-<p id="demo"></p>
-<div>
-    <a asp-action="Index">Wróć do Listy Zawodów</a>
-</div>
+    .registration-container {
+        width: 80%;
+        margin: 0 auto;
+        padding: 60px;
+        background-color: rgb(50, 50, 50);
+        border-radius: 15px;
+        color: white;
+        }
 
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        .registration-container h1 {
+            text-align: center;
+        }
+
+        .registration-container input.form-control,
+        .registration-container select {
+            width: 100%;
+        }
+
+        .registration-container label {
+            font-weight: normal;
+            font-size: calc(1em + 2px);
+        }
+
+        .registration-container h1, .registration-container h4 {
+            font-weight: bold;
+            font-size: calc(1em + 6px);
+        }
+
+        .registration-container input[type="submit"] {
+            display: block;
+            margin: 0 auto;
+            font-size: calc(1em + 4px);
+            padding: 10px 30px;
+            border-radius: 25px;
+            background-color: black;
+            border-color: transparent;
+        }
+
+        .registration-container p {
+            font-size: calc(1em + 2px);
+            font-weight: bold;
+            font-style: italic;
+        }
+
+    .head-text {
+        font-size: 22px;
+        padding-bottom: 40px;
     }
 
-} 
+</style>
+
+<div class="registration-container">
+    <h1 class="head-text">Zapisz się na zawody</h1>
+    <h4>Rejestracja zawodnika na: <strong>@Model.CompetitionName @Model.CompetitionDate.ToShortDateString()</strong></h4>
+    <hr />
+    <form asp-action="Register">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group">
+            <label asp-for="FirstName" class="control-label"></label>
+            <input asp-for="FirstName" class="form-control" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="LastName" class="control-label"></label>
+            <input asp-for="LastName" class="form-control" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Gender" class="control-label"></label>
+            <select asp-for="Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="form-control"></select>
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Email" class="control-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="ClubName" class="control-label"></label>
+            <input asp-for="ClubName" class="form-control" />
+            <span asp-validation-for="ClubName" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Age" class="control-label"></label>
+            <input asp-for="Age" class="form-control" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Weight" class="control-label"></label>
+            <input asp-for="Weight" class="form-control" />
+            <span asp-validation-for="Weight" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Height" class="control-label"></label>
+            <input asp-for="Height" class="form-control" placeholder="Wzrost w cm" />
+            <span asp-validation-for="Height" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="AgeCategory" class="control-label"></label>
+
+            @if (Model.CompetitionType == CompetitionType.Taekwondo)
+            {
+                <select asp-for="AgeCategory" asp-items="Html.GetEnumSelectList<TaekwondoAgeCategories>()" class="form-control"></select>
+            }
+            else if (Model.CompetitionType == CompetitionType.Kickboxing)
+            {
+                <select asp-for="AgeCategory" asp-items="Html.GetEnumSelectList<KickBoxingAgeCategories>()" class="form-control"></select>
+            }
+
+            <span asp-validation-for="AgeCategory" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Categories" class="control-label"></label>
+
+            @if (Model.CompetitionType == CompetitionType.Taekwondo)
+            {
+                <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>()" class="form-control" multiple></select>
+            }
+            else if (Model.CompetitionType == CompetitionType.Kickboxing)
+            {
+                <select asp-for="Categories" asp-items="Html.GetEnumSelectList<KickBoxingCategories>()" class="form-control" multiple></select>
+            }
+        </div>
+
+        <input type="hidden" asp-for="CompetitionId" class="form-control" value="@Model.CompetitionId" />
+        <div class="form-group mt-3">
+            <input type="submit" value="Zapisz się" class="btn btn-primary" />
+        </div>
+    </form>
+    <p>Do rozpoczęcia Turnieju pozostało już tylko : </p>
+    <p id="demo"></p>
+</div>
+
+
 <script>
-// Set the date we're counting down to
-var countDownDate = new Date(@Model.CompetitionDate.ToString("yyyy-MM-ddTHH:mm:ss")).getTime();
+    // Set the date we're counting down to
+    var countDownDate = new Date(@Model.CompetitionDate.ToString("yyyy-MM-ddTHH:mm:ss")).getTime();
 
-// Update the count down every 1 second
-var x = setInterval(function() {
+    // Update the count down every 1 second
+    var x = setInterval(function () {
 
-  // Get today's date and time
-  var now = new Date().getTime();
+        // Get today's date and time
+        var now = new Date().getTime();
 
-  // Find the distance between now and the count down date
-  var distance = countDownDate - now;
+        // Find the distance between now and the count down date
+        var distance = countDownDate - now;
 
-  // Time calculations for days, hours, minutes and seconds
-  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        // Time calculations for days, hours, minutes and seconds
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-  // Display the result in the element with id="demo"
-  document.getElementById("demo").innerHTML = days + "d " + hours + "h "
-  + minutes + "m " + seconds + "s ";
+        // Display the result in the element with id="demo"
+        document.getElementById("demo").innerHTML = days + "d " + hours + "h "
+            + minutes + "m " + seconds + "s ";
 
-  // If the count down is finished, write some text
-  if (distance < 0) {
-    clearInterval(x);
-    document.getElementById("demo").innerHTML = "EXPIRED";
-  }
-}, 1000);
+        // If the count down is finished, write some text
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("demo").innerHTML = "EXPIRED";
+        }
+    }, 1000);
 </script>

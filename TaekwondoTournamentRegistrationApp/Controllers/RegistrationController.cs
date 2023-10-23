@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using TKDRegistrationApp.Data;
 using TKDRegistrationApp.Models.Entities;
 using TKDRegistrationApp.Models.RequestModels;
@@ -27,46 +28,69 @@ namespace TKDRegistrationApp.Controllers
                     CompetitionAddress = x.CompetitionPlaceAddress,
                     CompetitionDate = x.CompetitionDate,
                     Description = x.Description,
-                    CompetitionPosterUrl = x.PosterUrl
+                    CompetitionPosterUrl = x.PosterUrl,
+                    CompetitionType = x.CompetitionType,
                 })
             };
 
             return View(viewModel);
         }
 
-        public IActionResult Register([FromQuery]int competitionId)
+        public IActionResult Register([FromQuery] int competitionId)
         {
-            var competition = _context.Competitions.Find(competitionId) ?? throw new Exception("Zawody nie znalezione");
+            var competition = _context.Competitions
+                                       .Include(c => c.Categories)
+                                       .FirstOrDefault(c => c.Id == competitionId)
+                                       ?? throw new Exception("Zawody nie znalezione");
+
+            var categoryOptions = new SelectList(competition.Categories, "Id", "FullName");
 
             var viewModel = new RegistrationViewModel()
             {
                 CompetitionId = competitionId,
-                Categories = new SelectList(_context.Categories, "Id", "FullName", "1"),
                 CompetitionName = competition.CompetitionName,
                 CompetitionDate = competition.CompetitionDate,
+                CompetitionType = competition.CompetitionType,
             };
+
+            ViewBag.CategoryOptions = categoryOptions;
+
             return View(viewModel);
         }
 
         [HttpPost]
         public IActionResult Register(RegistrationRequestModel requestModel)
         {
-            if(ModelState.IsValid)
+            if (ModelState.IsValid)
             {
-                if(!_context.Registrations.Any(x => x.FirstName == requestModel.FirstName 
-                && x.LastName == requestModel.LastName
-                && x.CompetitionId == requestModel.CompetitionId))
-                {
-                    _context.Registrations.Add(new Registration()
-                    {
-                        CategoryId = requestModel.CategoryId,
-                        ClubName = requestModel.ClubName,
-                        CompetitionId = requestModel.CompetitionId,
-                        Email = requestModel.Email,
-                        FirstName = requestModel.FirstName,
-                        LastName = requestModel.LastName,
-                    });
+                bool isAlreadyRegistered = _context.Registrations.Any(x => x.FirstName == requestModel.FirstName
+                    && x.LastName == requestModel.LastName
+                    && x.CompetitionId == requestModel.CompetitionId);
 
+                if (!isAlreadyRegistered)
+                {
+                    foreach (var category in requestModel.Categories)
+                    {
+                        int categoryId;
+                        if (int.TryParse(category, out categoryId))
+                        {
+                            _context.Registrations.Add(new Registration()
+                            {
+                                CategoryId = categoryId,
+                                ClubName = requestModel.ClubName,
+                                CompetitionId = requestModel.CompetitionId,
+                                Email = requestModel.Email,
+                                FirstName = requestModel.FirstName,
+                                LastName = requestModel.LastName,
+                                Weight = requestModel.Weight,
+                                Height = requestModel.Height,
+                                AgeCategory = requestModel.AgeCategory,
+                                Age = requestModel.Age,
+                                Gender = requestModel.Gender,
+                                
+                            });
+                        }
+                    }
                     _context.SaveChanges();
                     return View("Result", new ResultMessageViewModel()
                     {

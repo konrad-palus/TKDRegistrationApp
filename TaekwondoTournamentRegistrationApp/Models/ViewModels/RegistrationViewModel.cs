@@ -7,6 +7,7 @@ namespace TKDRegistrationApp.Models.ViewModels
     public class RegistrationViewModel
     {
         public string CompetitionName { get; set; } = string.Empty;
+        public CompetitionType CompetitionType { get; set; }
         public DateTime CompetitionDate { get; set; }
         public int CompetitionId { get; set; }
         [Required]
@@ -18,8 +19,11 @@ namespace TKDRegistrationApp.Models.ViewModels
         public string Email { get; set; } = string.Empty;
 
         [Required]
-        [DisplayName("Waga")]
+        [DisplayName("Waga(kg)")]
         public int Weight { get; set; }
+        [Required]
+        [DisplayName("Wzrost(cm)")]
+        public int Height { get; set; }
 
         [Required]
         [DisplayName("Wiek")]
@@ -27,6 +31,11 @@ namespace TKDRegistrationApp.Models.ViewModels
         [Required]
         [DisplayName("Nazwa Klubu")]
         public string ClubName { get; set; } = string.Empty;
-        public SelectList Categories { get; set; }
+        [DisplayName("Kategoria Wiekowa")]
+        public string AgeCategory { get; set; } = string.Empty;
+        [Required]
+        [DisplayName("Płeć")]
+        public string Gender { get; set; } = string.Empty;
+        public List<int> Categories { get; set; } = new List<int>();
     }
 }

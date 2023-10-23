@@ -56,7 +56,7 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,CompetitionDate")] Competition competition)
+        public async Task<IActionResult> Create([Bind("Id,CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,CompetitionDate", "CompetitionType")] Competition competition)
         {
             if (ModelState.IsValid)
             {
@@ -88,7 +88,7 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,CompetitionDate")] Competition competition)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,CompetitionDate,CompetitionType,Categories")] Competition competition)
         {
             if (id != competition.Id)
             {
@@ -165,7 +165,9 @@ namespace TKDRegistrationApp.Controllers
             var allRegistrationsForCompetition = _context.Registrations
                 .Where(x => x.CompetitionId == competitionId)
                 .ToList();
+
             var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition);
+
             await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Zapisy na turniej {competition.CompetitionName}", "Plik zawierający zapisy jest w załączniku", filePath);
             return RedirectToAction(nameof(Details), new { id = competitionId } );
         }
