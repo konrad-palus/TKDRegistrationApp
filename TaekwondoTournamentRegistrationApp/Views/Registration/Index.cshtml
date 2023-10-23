@@ -3,7 +3,7 @@
 @using TaekwondoTournamentRegistrationApp.Services.Static;
 @model RegistrationIndexPageViewModel
 
-<section class="CompetitionSection" style="min-height:45rem">
+<section class="CompetitionSection">
     <h1 class="SectionTitleH1">
         Nadchodzące zawody :
     </h1>
@@ -29,7 +29,7 @@
                             <div class="DescriptionAndRegisterBtnContainer w-100">
                                 <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</p>
                                 <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
-                                <button type="submit" class="RegisterToCompetitionButton w-100" style="margin-top:auto">
+                                <button type="submit" class="RegisterToCompetitionButton w-100">
                                     Zapisz się
                                 </button>
                             </div>

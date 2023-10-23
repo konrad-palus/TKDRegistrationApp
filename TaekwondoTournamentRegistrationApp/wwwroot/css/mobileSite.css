@@ -1,0 +1,508 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.preview-container {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.preview-thumbnail {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    border-color: aliceblue;
+    border-style: solid;
+    border-width: 1px;
+    opacity: 75%;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    margin-top:0rem;
+    padding-top:0rem;
+  background-color:rgb(30 30 30);
+}
+
+
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+}
+
+.registrationForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    border-radius: 1rem;
+    background-image: url('https://img.freepik.com/free-photo/full-length-studio-shot-two-women-taekwondo-athletes-training-isolated-black-background_155003-45455.jpg');
+    /*background-size:cover;*/
+    background-position-y: 350px;
+    background-position-x: -70px;
+    background-repeat: no-repeat;
+    background-color: black;
+    padding: 1rem;
+    padding-bottom:23rem;
+}
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-items: center;
+    border-radius: 1rem;
+    background-image: url('https://e0.pxfuel.com/wallpapers/246/497/desktop-wallpaper-badass-martial-art-forms-all-women-should-learn-to-break-bones-taekwondo-fighter.jpg');
+    /*background-size:cover;*/
+    background-size:contain;
+    background-position-y: 480px;
+    background-position-x: 0px;
+    background-repeat: no-repeat;
+    background-color: black;
+    padding: 2rem;
+    padding-bottom: 14rem;
+}
+
+.btnMain {
+    color: white;
+    background-color: dodgerblue;
+    border-radius: 0.4rem;
+    transition: 300ms;
+    margin-top: 0.4rem;
+    margin-bottom: 0.8rem;
+}
+.btnMain:hover{
+    color:white;
+    background-color:royalblue;
+}
+.header-secondary{
+    color:white;
+    padding:0.4rem;
+}
+/*LAYOUT AND NAVBAR AND FOOTER*/
+
+.tkdNavbarMain {
+    background-color: rgb(14, 14, 14);
+    width: 100%;
+    border-radius: 1rem;
+    padding: 0.4rem;
+    padding-bottom:1.2rem;
+}
+.burgeButtonMain{
+    height:100%;
+    border-radius:10rem;
+    color:white;
+    background-color:white;
+}
+
+.footerMain {
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    align-items: center;
+    background-color: black;
+    color: white;
+    justify-content: space-around;
+    margin-bottom: 0px;
+}
+
+.footerSection {
+    margin-left: auto;
+    margin-right: auto;
+    width: 90%;
+    padding: 3rem;
+    padding-bottom: 8rem;
+}
+
+.footerContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.FooterTextWrap{
+    padding:1rem;
+}
+
+.lightHoverBtn {
+    margin-right: 0.5rem;
+    border-radius: 0.6rem;
+    transition: 300ms;
+    border-style: solid;
+    border-color: dimgray;
+    border-width: 1px;
+    background-color: rgb(14, 14, 14);
+    padding: 3rem;
+    text-align: center;
+    color: #d7d7d7;
+    font-weight: 600;
+    font-size: larger;
+
+}
+
+.lightHoverBtn:hover {
+    border-color: rgb(237, 237, 237);
+    color: white;
+    border-width: 1px;
+}
+
+/*LandingPage i lista nadchodz¹cych zawodów*/
+.CompetitionSection {
+    min-height:40rem;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+    width: 100%;
+}
+.SectionTitleH1{
+    color:white;
+}
+.CompetitionNameHeader {
+   
+    color:white;
+}
+.CompetitionDateHeader{
+    color:white;
+    font-weight:400;
+    margin-bottom:0.6rem;
+}
+.CompetitionContainer {
+}
+.CompetitionCard {
+    padding-bottom: 2rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 1.6rem;
+    background-color: rgb(50, 50, 50);
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+.CompetitionCardInner {
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    justify-items:center;
+}
+.CompetitionManageViewCard {
+    padding-bottom: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.8rem;
+    background-color: #151515;
+    border-radius: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+.PosterImgContainer {
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: 0.6rem;
+    box-shadow: 2px,20px, 20px;
+}
+.PosterImgContainerSmall {
+    min-width: 10rem;
+    min-height: 15rem;
+    max-width: 11rem;
+    max-height: 12rem;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: 0.6rem;
+    box-shadow: 2px,20px, 20px;
+}
+.DescriptionAndRegisterBtnContainer {
+    color: white;
+    margin-top: 1rem;
+    padding-right: 1rem;
+}
+.CompetitionDescription{
+  margin-bottom:1rem;
+  text-align:justify-all;
+}
+.RegisterToCompetitionButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    background-color: rgb(19, 168, 20);
+    color: white;
+    font: 600;
+    font-size:large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align:center;
+    margin-top:auto;
+}
+.RegisterToCompetitionButton:hover{
+    color:white;
+    background-color:rgb(31, 214, 32)
+}
+
+.DeleteButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+    background-color: black;
+    color: #df4949;
+    border-style: solid;
+    border-color: darkred;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+.DeleteButton:hover {
+    border-color: red;
+    color: red;
+}
+
+.EditButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+    background-color: black;
+    color: white;
+    border-style: solid;
+    border-color: dimgray;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+.EditButton:hover {
+    border-color: yellow;
+    color: yellow;
+}
+
+.DetailsButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+    background-color: black;
+    color: white;
+    border-style: solid;
+    border-color: dimgray;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+.DetailsButton:hover {
+    border-color: deepskyblue;
+    color: deepskyblue;
+}
+
+.EditButton:hover {
+    border-color: yellow;
+    color: yellow;
+}
+
+.BackButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+    background-color: black;
+    color: white;
+    border-style: solid;
+    border-color: dimgray;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+.BackButton:hover {
+    border-color: white;
+    color: White;
+}
+
+.SaveChangesButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+    background-color: black;
+    color: white;
+    border-style: solid;
+    border-color: white;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    width:100%;
+}
+
+.SaveChangesButton:hover {
+    border-color: greenyellow;
+    color: greenyellow;
+}
+
+.OpenRegistrationPageForm {
+    width: 100%;
+    align-self: stretch;
+}
+
+.preview-container {
+    width: 70%;
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+
+.preview-thumbnail {
+    width: 50%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 0.6rem;
+    margin-bottom: 1rem;
+    border-color: aliceblue;
+    border-style: solid;
+    border-width: 1px;
+    opacity: 75%;
+}
+
+.LogoMain{
+    width:fit-content;
+    max-width:5rem;
+    height:fit-content;
+    max-height:5rem;
+    margin-top:0.6rem;
+}
+
+.LogoMainBig {
+    width: fit-content;
+    max-width: 9rem;
+    height: fit-content;
+    max-height: 9rem;
+    margin:1rem;
+    margin-left:1.1rem;
+}
+
+.CompetitionTitleBlock {
+    padding: 1rem;
+    border-radius: 0.4rem;
+    color: black;
+    margin-bottom: 0.5rem;
+}
+
+.SettingsLabel{
+    font-size:1.4rem;
+    color:white;
+}
+
+
+/*REGISTRATION*/
+
+
+.registration-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: rgb(50, 50, 50);
+    border-radius: 1rem;
+    color: white;
+}
+
+    .registration-container h1 {
+        text-align: center;
+    }
+
+    .registration-container input.form-control,
+    .registration-container select {
+        width: 100%;
+    }
+
+    .registration-container label {
+        font-weight: normal;
+        font-size: calc(1em + 2px);
+    }
+
+    .registration-container h1, .registration-container h4 {
+        font-weight: bold;
+        font-size: calc(1em + 6px);
+    }
+
+    .registration-container input[type="submit"] {
+        display: block;
+        margin: 0 auto;
+        font-size: calc(1em + 4px);
+        padding: 10px 30px;
+        border-radius: 25px;
+        background-color: black;
+        border-color: transparent;
+    }
+
+    .registration-container p {
+        font-size: calc(1em + 2px);
+        font-weight: bold;
+        font-style: italic;
+    }
+
+.head-text {
+    font-size: 22px;
+    padding-bottom: 40px;
+}
