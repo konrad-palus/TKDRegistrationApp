@@ -10,7 +10,12 @@
 
 <section class="CompetitionSection">
     <container class="CompetitionContainer">
-        
+        @if (TempData["Message"] != null)
+        {
+            <div class="w-100 mt-4 mb-3">
+                <h5 class="text-center" style="color:lawngreen; margin-left:auto;">@TempData["Message"]</h5>
+            </div>
+        }
         <h1 class="text-white">Szczegóły :</h1>
         <div class="CompetitionManageViewCard">
             <div class="CompetitionTitleBlock">
@@ -61,6 +66,7 @@
                     <button type="submit" class="btn  w-100 DeleteButton">Usuń</button>
                 </form>
             </div>
+            
             <div>
                 <a asp-action="Index" class="btn w-100 BackButton">Wróć do Listy</a>
             </div>

@@ -8,6 +8,12 @@
 @if (Model.Any())
 {
     <section class="CompetitionSection">
+        @if (TempData["Message"] != null)
+        {
+            <div class="w-100 mt-4 mb-3">
+                <h5 class="text-center" style="color:lawngreen; margin-left:auto;">@TempData["Message"]</h5>
+            </div>
+        }
         <form asp-action="Create" method="get" class="mt-4 mb-4" style="width:100%;">
             <button type="submit" class="btn RegisterToCompetitionButton w-100" style="margin-left:auto;margin-right:auto;background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem; display:flex;align-content:center;justify-items:center;align-items:center;padding-left:0.4rem;">
                 <box-icon name='plus-circle' type='solid' color="white" size="md" style="margin-right:0.4rem;"></box-icon>
@@ -61,7 +67,14 @@
 }
 else
 {
+    
     <section class="CompetitionSection">
+        @if (TempData["Message"] != null)
+        {
+            <div class="w-100 mt-4 mb-3">
+                <h5 class="text-center" style="color:lawngreen; margin-left:auto;">@TempData["Message"]</h5>
+            </div>
+        }
         <form asp-action="Create" method="get" class="mt-4 mb-4" style="width:100%;">
             <button type="submit" class="btn RegisterToCompetitionButton w-100" style="margin-left:auto;margin-right:auto;background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem; display:flex;align-content:center;justify-items:center;align-items:center;padding-left:0.4rem;">
                 <box-icon name='plus-circle' type='solid' color="white" size="md" style="margin-right:0.4rem;"></box-icon>

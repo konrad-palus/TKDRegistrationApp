@@ -20,13 +20,13 @@
                         <div class="CompetitionCardInner">
                             @if (competition.CompetitionPosterUrl != string.Empty)
                             {
-                                <div class="PosterImgContainer" style="background-image: url('@competition.CompetitionPosterUrl')"></div>
+                                <div class="PosterImgContainer" style="url('@competition.CompetitionPosterUrl')"></div>
                             }
                             else
                             {
-                                <img class="PosterImgContainer" src="/CompetitionPosters/@competition.CompetitionLocalPosterFile" />
+                                <img class="PosterImgContainer"  src="/CompetitionPosters/@competition.CompetitionLocalPosterFile" />
                             }
-                            <div class="DescriptionAndRegisterBtnContainer w-100">
+                            <div class="DescriptionAndRegisterBtnContainer">
                                 <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</p>
                                 <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
                                 <button type="submit" class="RegisterToCompetitionButton w-100">

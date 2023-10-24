@@ -1,21 +1,26 @@
 ﻿@page
 @model LogoutModel
 @{
-    ViewData["Title"] = "Log out";
+    ViewData["Title"] = "Wylogowanie";
 }
 
 <header>
-    <h1>@ViewData["Title"]</h1>
-    @{
-        if (User.Identity?.IsAuthenticated ?? false)
-        {
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
-                <button type="submit" class="nav-link btn btn-link text-dark">Click here to Logout</button>
-            </form>
-        }
-        else
-        {
-            <p>You have successfully logged out of the application.</p>
-        }
-    }
+    <section class="CompetitionSection">
+        <container class="CompetitionContainer" style="display:flex;flex-direction:column;justify-content:center;justify-items:center;align-content:center;align-items:center">
+            <h1 class="text-white mb-4 mt-4">@ViewData["Title"]</h1>
+            @{
+                if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                        <button type="submit" class="nav-link DetailsButton">Potwierdź wylogowanie</button>
+                    </form>
+                }
+                else
+                {
+                    <h4 class="text-white">Wylogowano poprawnie.</h4>
+                }
+            }
+        </container>
+    </section>
+   
 </header>

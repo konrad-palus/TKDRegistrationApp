@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Build.Framework;
 using Microsoft.EntityFrameworkCore;
 using TaekwondoTournamentRegistrationApp.Models.Entities;
 using TaekwondoTournamentRegistrationApp.Models.RequestModels;
@@ -86,7 +87,8 @@ namespace TKDRegistrationApp.Controllers
                     CompetitionName = competition.CompetitionName,
                     Description = competition.Description,
                     PosterUrl = competition.PosterUrl ??  string.Empty,
-                    PosterLocalFile = competition.PosterLocalFile
+                    PosterLocalFile = competition.PosterLocalFile ?? string.Empty,
+                    CompetitionType = competition.CompetitionType,
                 });
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
@@ -200,7 +202,7 @@ namespace TKDRegistrationApp.Controllers
             var competition = await _context.Competitions.FindAsync(id);
             if (competition != null)
             {
-                var oldLocalFilePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", competition.PosterLocalFile);
+                var oldLocalFilePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", competition.PosterLocalFile ?? "x.jpg");
                 if (System.IO.File.Exists(oldLocalFilePath))
                 {
                     System.IO.File.Delete(oldLocalFilePath);
@@ -226,7 +228,7 @@ namespace TKDRegistrationApp.Controllers
                 }
                 _context.Competitions.Remove(competition);
             }
-
+            TempData["Message"] = "Zawody usunięte pomyślnie.";
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
@@ -245,6 +247,7 @@ namespace TKDRegistrationApp.Controllers
             var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition);
 
             await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Zapisy na turniej {competition.CompetitionName}", "Plik zawierający zapisy jest w załączniku", filePath);
+            TempData["Message"] = "Email z listą rejestracji został wysłany pomyślnie. Sprawdź skrzynkę mailową Konta Administratora.";
             return RedirectToAction(nameof(Details), new { id = competitionId } );
         }
 

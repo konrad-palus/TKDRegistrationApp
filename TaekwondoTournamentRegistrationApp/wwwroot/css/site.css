@@ -18,7 +18,33 @@ input::-webkit-inner-spin-button {
 input[type=number] {
     -moz-appearance: textfield;
 }
+/*width*/
+::-webkit-scrollbar {
+    width: auto;
+}
 
+/*track*/
+::-webkit-scrollbar-track {
+    background: rgba(55, 55, 55, 1);
+}
+/*thumb*/
+::-webkit-scrollbar-thumb {
+    background: rgba(109, 109, 109, 1);
+    border-radius: 20px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgba(55, 55, 55, 1);
+    border-radius: 20px;
+}
+    /*thumb hover*/
+    ::-webkit-scrollbar-thumb:hover {
+        background: rgba(98, 98, 98, 1);
+    }
+
+    /*thumb pressed*/
+    ::-webkit-scrollbar-thumb:active {
+        background: rgba(126, 126, 126, 1);
+    }
 .preview-container {
     width: 100%;
     display: flex;
@@ -284,10 +310,13 @@ body {
 }
 .DescriptionAndRegisterBtnContainer {
     padding-left: 1rem;
+    margin-top:-0.4rem;
     color: white;
-    
+    text-align: justify;
+
 }
 .CompetitionDescription{
+
   margin-bottom:auto;
 }
 .RegisterToCompetitionButton {
@@ -322,7 +351,7 @@ body {
     transition: 300ms;
     text-align: center;
     background-color: black;
-    color: #df4949;
+    color: white;
     border-style: solid;
     border-color: darkred;
     padding-top: 0.4rem;
@@ -434,6 +463,14 @@ body {
 .SaveChangesButton:hover {
     border-color: greenyellow;
     color: greenyellow;
+}
+
+.SettingsButton {
+    font-size:2rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    text-decoration: none;
+    color: white;
 }
 
 .OpenRegistrationPageForm {

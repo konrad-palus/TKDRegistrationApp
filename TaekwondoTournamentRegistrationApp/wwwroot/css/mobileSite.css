@@ -209,10 +209,15 @@ body {
     margin-top: 1rem;
 }
 .CompetitionCardInner {
+    border-style:solid;
+    border-color:red;
+    padding:0rem;
     display: flex;
     flex-direction: column;
     align-items:center;
     justify-items:center;
+    overflow:clip;
+    border-radius:0.6rem;
 }
 .CompetitionManageViewCard {
     padding-bottom: 1rem;
@@ -226,7 +231,10 @@ body {
     margin-bottom: 1rem;
     margin-top: 1rem;
 }
+
 .PosterImgContainer {
+    width:100%;
+    min-width:6rem;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -245,13 +253,13 @@ body {
     box-shadow: 2px,20px, 20px;
 }
 .DescriptionAndRegisterBtnContainer {
+    padding:0;
     color: white;
-    margin-top: 1rem;
-    padding-right: 1rem;
+    text-align:justify;
 }
 .CompetitionDescription{
-  margin-bottom:1rem;
-  text-align:justify-all;
+    margin-bottom:1rem;
+    text-align:justify-all;
 }
 .RegisterToCompetitionButton {
     border-radius: 2rem;
@@ -286,7 +294,7 @@ body {
     transition: 300ms;
     text-align: center;
     background-color: black;
-    color: #df4949;
+    color: white;
     border-style: solid;
     border-color: darkred;
     padding-top: 0.4rem;
@@ -377,7 +385,6 @@ body {
 
 .SaveChangesButton {
     border-radius: 2rem;
-    border-style: none;
     padding-left: 2rem;
     padding-right: 2rem;
     padding-top: 0.6rem;
@@ -398,6 +405,11 @@ body {
 .SaveChangesButton:hover {
     border-color: greenyellow;
     color: greenyellow;
+}
+
+.SettingsButton {
+    font-size:2.2rem;
+    margin-top:0rem;
 }
 
 .OpenRegistrationPageForm {

@@ -17,7 +17,9 @@
         <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zarządzaj Zawodami</a>
     </li>
     <li>
-        <a class="nav-link" style="margin-left:1rem;margin-right:1rem;text-decoration:none;color:white;" asp-area="" asp-controller="Settings" asp-action="Index"><i color="white" style="font-size:2.4rem;margin-top:1.2rem" class='bx bxs-cog bx-spin-hover'></i></a>
+        <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Settings" asp-action="Index">
+            <i color="white"  class='bx bxs-cog bx-spin-hover SettingsButton'></i>
+        </a>
     </li>
 }
 else if(UserManager.Users.Any())
