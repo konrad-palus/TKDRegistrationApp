@@ -67,7 +67,7 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,CompetitionDate")] CreateCompetitionRequestModel competition) //CompetitionType, Categories
+        public async Task<IActionResult> Create([Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,CompetitionDate,CompetitionType,Categories")] CreateCompetitionRequestModel competition) //CompetitionType, Categories
         {
             if (ModelState.IsValid)
             {

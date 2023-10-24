@@ -17,9 +17,14 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
                 File.Delete(_filePath);
             }
 
+            var sortedRegistrations = registrations.OrderBy(r => r.AgeCategory)
+                .ThenBy(r => r.CategoryId)
+                .ThenBy(r => r.Weight)         
+                .ThenBy(r => r.Height);
+
             using var writer = new StreamWriter(_filePath);
             using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture));
-            csv.WriteRecords(registrations.Select(MapRegistrationToCsvRecord));
+            csv.WriteRecords(sortedRegistrations.Select(MapRegistrationToCsvRecord));
 
             return _filePath;
         }
@@ -36,7 +41,6 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
                 Email = registration.Email,
                 NazwaKlubu = registration.ClubName,
                 Kategoria = MapCategoryIdToCategoryName(registration.CategoryId, registration.Competition.CompetitionType),
-                CompetitionId = registration.CompetitionId,
                 Wiek =  registration.Age,
                 Plec = Enum.GetName(typeof(Gender), Convert.ToInt32(registration.Gender)),
                 KategoriaWiekowa = MapCategoryAgeIdToCategoryName(Convert.ToInt32(registration.AgeCategory), registration.Competition.CompetitionType)
@@ -76,7 +80,6 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
             public string NazwaKlubu { get; set; }
             public string Kategoria { get; set; }
             public string KategoriaWiekowa { get; set; }
-            public int CompetitionId { get; set; }
         }
     }
 }

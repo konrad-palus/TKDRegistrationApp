@@ -14,7 +14,7 @@
             {
                 <div class="CompetitionCard">
                     <h2 class="CompetitionNameHeader">@competition.CompetitionName</h2>
-                    <h2 class="CompetitionNameHeader">@competition.CompetitionType</h2> 
+                    <h2 class="CompetitionNameHeader">@Enum.GetName(typeof(CompetitionType), competition.CompetitionType)</h2> 
                     <h5 class="CompetitionDateHeader">@competition.CompetitionDate.ToShortDateString() - @competition.CompetitionAddress</h5>
                     <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
                         <div class="CompetitionCardInner">
