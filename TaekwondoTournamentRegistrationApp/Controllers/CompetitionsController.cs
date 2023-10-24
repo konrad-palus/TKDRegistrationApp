@@ -67,7 +67,7 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,CompetitionDate,CompetitionType,Categories")] CreateCompetitionRequestModel competition) //CompetitionType, Categories
+        public async Task<IActionResult> Create([Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,CompetitionDate,CompetitionType,Categories")] CreateCompetitionRequestModel competition)
         {
             if (ModelState.IsValid)
             {
@@ -86,7 +86,8 @@ namespace TKDRegistrationApp.Controllers
                     CompetitionName = competition.CompetitionName,
                     Description = competition.Description,
                     PosterUrl = competition.PosterUrl ??  string.Empty,
-                    PosterLocalFile = competition.PosterLocalFile
+                    PosterLocalFile = competition.PosterLocalFile,
+                    CompetitionType = competition.CompetitionType,
                 });
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));

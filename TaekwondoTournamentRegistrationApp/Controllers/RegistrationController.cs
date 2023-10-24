@@ -88,7 +88,6 @@ namespace TKDRegistrationApp.Controllers
                                 AgeCategory = requestModel.AgeCategory,
                                 Age = requestModel.Age,
                                 Gender = requestModel.Gender,
-                                
                             });
                         }
                     }
