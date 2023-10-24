@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Build.Framework;
 using Microsoft.EntityFrameworkCore;
 using TaekwondoTournamentRegistrationApp.Models.Entities;
@@ -10,6 +11,7 @@ using TKDRegistrationApp.Models.Entities;
 
 namespace TKDRegistrationApp.Controllers
 {
+    [Authorize]
     public class CompetitionsController : Controller
     {
         private readonly ApplicationDbContext _context;

@@ -224,7 +224,7 @@ body {
     transition: 300ms;
     padding: 2rem;
     border-style: solid;
-    border-color: black;
+    border-color: rgb(14, 14, 14);
     border-width: 1px;
     color: #d7d7d7;
     font-weight: 600;
@@ -310,10 +310,10 @@ body {
 }
 .DescriptionAndRegisterBtnContainer {
     padding-left: 1rem;
+    width:100%;
     margin-top:-0.4rem;
     color: white;
     text-align: justify;
-
 }
 .CompetitionDescription{
 

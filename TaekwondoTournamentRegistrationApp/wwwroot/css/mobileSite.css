@@ -166,7 +166,6 @@ body {
     color: #d7d7d7;
     font-weight: 600;
     font-size: larger;
-
 }
 
 .lightHoverBtn:hover {
@@ -209,8 +208,6 @@ body {
     margin-top: 1rem;
 }
 .CompetitionCardInner {
-    border-style:solid;
-    border-color:red;
     padding:0rem;
     display: flex;
     flex-direction: column;
@@ -256,6 +253,7 @@ body {
     padding:0;
     color: white;
     text-align:justify;
+    width:100%;
 }
 .CompetitionDescription{
     margin-bottom:1rem;
@@ -263,7 +261,6 @@ body {
 }
 .RegisterToCompetitionButton {
     border-radius: 2rem;
-    border-style: none;
     padding-left: 2rem;
     padding-right: 2rem;
     padding-top: 0.6rem;
