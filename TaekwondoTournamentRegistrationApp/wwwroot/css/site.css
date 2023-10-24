@@ -195,6 +195,16 @@ body {
     padding: 0.5rem;
 }
 
+.burgerButtonMain {
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+    height: 100%;
+    padding: 1rem;
+    border-radius: 1rem;
+    color: white;
+    font-size: 2.2rem;
+}
+
 .footerMain{
     display:flex;
     justify-items:center;
@@ -257,6 +267,29 @@ body {
     margin-bottom:0.6rem;
 }
 .CompetitionContainer {
+
+}
+.ManageInnerContainer {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(35,35,35);
+    border-radius: 1rem;
+    padding: 0.8rem;
+}
+.ManagePosterContainer{
+    margin-right:1rem;
+}
+.ManageButtonsContainer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    gap:1rem;
+}
+.ManageGroupEmailFormContainer {
+    background-color: rgb(35,35,35);
+    border-radius: 1rem;
+    padding: 2rem;
 }
 .CompetitionCard {
     padding-bottom: 3rem;
@@ -278,7 +311,7 @@ body {
     padding-bottom: 1rem;
     padding-left: 1rem;
     padding-right: 1rem;
-    padding-top: 0.8rem;
+    padding-top: 1rem;
     background-color: #151515;
     border-radius: 0.6rem;
     display: flex;

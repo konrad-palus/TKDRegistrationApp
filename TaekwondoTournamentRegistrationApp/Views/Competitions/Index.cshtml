@@ -30,30 +30,30 @@
                     <div class="CompetitionTitleBlock">
                         <h4 class="text-white">@item.CompetitionName - @item.CompetitionDate.ToShortDateString()</h4>
                     </div>
-                    <div style="display:flex;justify-content:space-between; background-color:rgb(35,35,35);border-radius:1rem;padding:0.8rem;">
-                        <div style="display:flex;">
-                            <div style="margin-right:1rem;">
-                                <h5 class="text-white">Plakat:</h5>
-                                @if (item.PosterUrl != string.Empty)
-                                {
-                                    <div class="PosterImgContainerSmall" style="background-image: url('@item.PosterUrl')"></div>
-                                }
-                                else
-                                {
-                                    <img class="PosterImgContainerSmall" src="/CompetitionPosters/@item.PosterLocalFile" />
-                                }
-                            </div>
-                            <div class="text-white">
-                                <h5 class="text-white">Opis:</h5>
-                                <p class="text-white" style="color:white">@Html.Raw(HtmlSanitiser.SanitiseHtml(item.Description))</p>
+                    <div class="ManageInnerContainer">
+                        <div class="ManagePosterContainer">
+                            <h5 class="text-white">Plakat:</h5>
+                            @if (item.PosterUrl != string.Empty)
+                            {
+                                <div class="PosterImgContainerSmall" style="background-image: url('@item.PosterUrl')"></div>
+                            }
+                            else
+                            {
+                                <img class="PosterImgContainerSmall" src="/CompetitionPosters/@item.PosterLocalFile" />
+                            }
+                            <div class="text-white mt-3">
+                                <h5 class="text-white text-center">Opis:</h5>
+                                <div style="text-align:justify">
+                                    <p class="text-white" style="color:white">@Html.Raw(HtmlSanitiser.SanitiseHtml(item.Description))</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div style="display:flex;justify-content:space-between;padding-top:1rem;padding-bottom:1rem">
+                    <div class="ManageButtonsContainer">
                         <form asp-action="Edit" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
                             <button type="submit" class="btn w-100 EditButton">Edytuj</button>
                         </form>
-                        <form asp-action="Details" class="w-100" style="margin-left:1rem;margin-right:1rem" method="get" class="mt-2" asp-route-id="@item.Id">
+                        <form asp-action="Details" class="w-100"  method="get" class="mt-2" asp-route-id="@item.Id">
                             <button type="submit" class="btn w-100 DetailsButton">Szczegóły</button>
                         </form>
                         <form asp-action="Delete" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
