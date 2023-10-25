@@ -144,17 +144,23 @@ body {
     margin-left: auto;
     margin-right: auto;
     width: 90%;
-    padding: 3rem;
+    padding: 1rem;
+    padding-top:2rem;
     padding-bottom: 8rem;
 }
 
 .footerContainer {
+    width:100%;
     display: flex;
     flex-direction: column;
 }
 
 .FooterTextWrap{
     padding:1rem;
+}
+.FooterContentInfoContainer {
+    padding: 0rem;
+    text-align: center;
 }
 
 .lightHoverBtn {
@@ -479,7 +485,7 @@ body {
     height: fit-content;
     max-height: 9rem;
     margin:1rem;
-    margin-left:1.1rem;
+    margin-left:2rem;
 }
 
 .CompetitionTitleBlock {

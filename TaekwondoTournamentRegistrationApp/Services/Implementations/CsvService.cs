@@ -8,13 +8,14 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
 {
     public class CsvService : ICsvService
     {
-        private const string _filePath = "wwwroot\\zapisy.csv";
+        private string _filePath = "wwwroot\\";
 
-        public string SaveRegistrationsToCsvFile(IEnumerable<Registration> registrations)
+        public string SaveRegistrationsToCsvFile(IEnumerable<Registration> registrations, string competitionName)
         {
+            _filePath += $"zapisy-{competitionName}-{DateTime.Now.ToShortDateString()}.csv";
             if (File.Exists(_filePath))
             {
-                File.Delete(_filePath);
+                File.Delete(_filePath );
             }
 
             var sortedRegistrations = registrations.OrderBy(r => r.AgeCategory)
