@@ -7,7 +7,6 @@ using TKDRegistrationApp.Data;
 using TKDRegistrationApp.Data.Seeder;
 
 var builder = WebApplication.CreateBuilder(args);
-// Add services to the container.
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite("Data Source=Database.db"));
@@ -47,7 +46,6 @@ using var scope = app.Services.CreateScope();
 using var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 dbContext.Database.EnsureCreated();
 Seeder.Seed(dbContext);
-
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();

@@ -147,6 +147,7 @@ namespace TKDRegistrationApp.Controllers
                         using var stream = new FileStream(filePath, FileMode.Create);
                         await model.PosterFile.CopyToAsync(stream);
                         model.PosterLocalFile = filename;
+                        model.PosterUrl = string.Empty;
                     }
 
                    
@@ -274,12 +275,11 @@ namespace TKDRegistrationApp.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SendGroupEmail([Bind("CompetitionId,Subject,Content")]SendGroupEmailRequestModel model)
+        public async Task<IActionResult> SendGroupEmail([Bind("CompetitionId,Subject,Content")] SendGroupEmailRequestModel model)
         {
             if (!ModelState.IsValid)
             {
-                ModelState.AddModelError("", "Błąd tworzenia wiadomości email");
-                return View(model);
+                return View("GroupEmail", model);
             }
             var competition = _context.Competitions
                 .Include(x => x.Registrations)
@@ -288,12 +288,12 @@ namespace TKDRegistrationApp.Controllers
 
             var emailRecipients = competition.Registrations.Select(x => x.Email).ToHashSet();
             emailRecipients.Add(_context.Users.First()!.Email);
-            foreach(var emailRecipient in emailRecipients)
+            foreach (var emailRecipient in emailRecipients)
             {
                 await _emailService.SendEmailAsync(emailRecipient, model.Subject, model.Content, null);
             }
-            ViewBag.Message = "Wiadomość wysłana poprawnie! Wysłaliśmy jej kopię również na Twoją skrzynkę pocztową.";
-            return View("GroupEmail", model);
+            TempData["Message"] = "Wiadomość wysłana poprawnie! Wysłaliśmy jej kopię również na Twoją skrzynkę pocztową.";
+            return RedirectToAction("Details", new { id = model.CompetitionId });
         }
 
         private bool CompetitionExists(int id)

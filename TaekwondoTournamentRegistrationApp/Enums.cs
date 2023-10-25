@@ -3,7 +3,7 @@
 public enum CompetitionType
 {
     Taekwondo = 1,
-    Kickboxing = 2,
+    Kickboxing
 }
 
 public enum Gender
