@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using TaekwondoTournamentRegistrationApp.Models.ViewModels;
 using TKDRegistrationApp.Data;
 using TKDRegistrationApp.Models.Entities;
 using TKDRegistrationApp.Models.RequestModels;
@@ -62,6 +63,11 @@ namespace TKDRegistrationApp.Controllers
         [HttpPost]
         public IActionResult Register(RegistrationRequestModel requestModel)
         {
+            if (!requestModel.RodoAccepted)
+            {
+                ModelState.AddModelError("RodoAccepted", "Przed rejestracją wymagane jest zaakceptowanie warunków RODO");
+            }
+
             if (ModelState.IsValid)
             {
                 bool isAlreadyRegistered = _context.Registrations.Any(x => x.FirstName == requestModel.FirstName
@@ -88,6 +94,7 @@ namespace TKDRegistrationApp.Controllers
                                 AgeCategory = requestModel.AgeCategory,
                                 Age = requestModel.Age,
                                 Gender = requestModel.Gender,
+                                RodoAccepted = requestModel.RodoAccepted,
                             });
                         }
                     }
@@ -107,7 +114,12 @@ namespace TKDRegistrationApp.Controllers
                     });
                 }
             }
-            return View("");
+            return View("Result", new ResultMessageViewModel());
+        }
+
+        public IActionResult ViewRodoRegulations() 
+        {
+            return View("RODO", new RODOViewModel());
         }
     }
 }

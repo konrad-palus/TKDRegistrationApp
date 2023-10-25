@@ -41,5 +41,8 @@ namespace TKDRegistrationApp.Models.RequestModels
         [Required]
         [DisplayName("Kategoria wiekowa")]
         public string AgeCategory { get; set; }
+        [Required]
+        public bool RodoAccepted { get; set; }
+
     }
 }

@@ -1,10 +1,1 @@
-RodzajZawodow,Imie,Nazwisko,Wiek,Plec,Waga,Wzrost,Email,NazwaKlubu,Kategoria,KategoriaWiekowa,CompetitionId
-Taekwondo,Konrad,Palus,12,Kobieta,45,123,konradpalus@gmail.com,d,Soft,DzieckoMłodsze,0
-Taekwondo,Tomek,Palus,12,Kobieta,45,123,konradpalus@gmail.com,d,Soft,DzieckoMłodsze,0
-Taekwondo,Konrad,Palus,12,Kobieta,45,123,konradpalus@gmail.com,d,TechnikiSpecjalne,DzieckoMłodsze,0
-Taekwondo,Tomek,Palus,12,Kobieta,45,123,konradpalus@gmail.com,d,TechnikiSpecjalne,DzieckoMłodsze,0
-Taekwondo,Konrad,Palus,12,Kobieta,45,123,konradpalus@gmail.com,d,TechnikiSzybkosciowe,DzieckoMłodsze,0
-Taekwondo,Tomek,Palus,12,Kobieta,45,123,konradpalus@gmail.com,d,TechnikiSzybkosciowe,DzieckoMłodsze,0
-Taekwondo,Konrad,Palus,12,Kobieta,45,123,konradpalus@gmail.com,d,Pointfighting,DzieckoMłodsze,0
-Taekwondo,Rasputin,Palus,12,Kobieta,52,123,konradpalus@gmail.com,d,Soft,DzieckoStarsze,0
-Taekwondo,Rasputin,Palus,12,Kobieta,52,123,konradpalus@gmail.com,d,TechnikiSpecjalne,DzieckoStarsze,0
+RodzajZawodow,Imie,Nazwisko,Wiek,Plec,Waga,Wzrost,Email,NazwaKlubu,Kategoria,KategoriaWiekowa

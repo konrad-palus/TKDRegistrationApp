@@ -36,5 +36,7 @@ namespace TKDRegistrationApp.Models.Entities
         [ForeignKey(nameof(Competition))]
         public int CompetitionId { get; set; }
         public Competition Competition { get; set; }
+        public bool RodoAccepted { get; set; } = false;
+
     }
 }

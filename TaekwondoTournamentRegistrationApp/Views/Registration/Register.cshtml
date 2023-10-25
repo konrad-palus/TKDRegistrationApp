@@ -1,10 +1,121 @@
-﻿@using TKDRegistrationApp.Models.ViewModels;
+﻿
+@using TKDRegistrationApp.Models.ViewModels;
 @model RegistrationViewModel
 
 @{
     ViewData["Title"] = "Register";
 }
 
+
+
+<style>
+
+    .registration-container {
+        width: 60%;
+        margin: 0 auto;
+        padding: 60px;
+        background-color: rgb(50, 50, 50);
+        border-radius: 15px;
+        color: white;
+    }
+
+        .registration-container h1 {
+            text-align: center;
+        }
+
+        .registration-container input.form-control,
+        .registration-container select {
+            width: 100%;
+        }
+
+        .registration-container label {
+            font-weight: normal;
+            font-size: calc(1em + 2px);
+        }
+
+        .registration-container h1, .registration-container h4 {
+            font-weight: bold;
+            font-size: calc(1em + 6px);
+        }
+
+        .registration-container input[type="submit"] {
+            display: block;
+            margin: 0 auto;
+            font-size: calc(1em + 4px);
+            padding: 10px 30px;
+            width: 30%;
+            border-radius: 20px;
+            background-color: black;
+            border-color: transparent;
+        }
+
+        .registration-container p {
+            font-size: calc(1em + 2px);
+            font-weight: bold;
+            font-style: italic;
+        }
+
+    .head-text {
+        font-size: 22px;
+        padding-bottom: 40px;
+    }
+
+     #rodoCheckbox + label {
+        padding: 20px;
+    }
+
+    .registration-container input[type="submit"] {
+        margin-bottom: 40px !important;
+    }
+
+    .countdown-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        width: 70px;
+        height: 80px;
+        background: #000;
+        color: #fff;
+        border-radius: 5px;
+        margin: 0 5px;
+        font-size: 20px;
+        position: relative;
+        background: rgba(0, 0, 0, 1);
+        border:0.5px solid white;
+    }
+
+    .countdown-text {
+        display: block;
+        text-align: center;
+        position: absolute;
+        bottom: 5px;
+        width: 100%;
+        height: 30px;
+    }
+
+    .countdown-box::after {
+        content: "";
+        display: block;
+        height: 1px;
+        width: 60px;
+        background-color: white;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .countdown-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+
+
+
+</style>
 
 <div class="registration-container">
     <h1 class="head-text">Zapisz się na zawody :</h1>
@@ -80,35 +191,42 @@
         </div>
 
         <input type="hidden" asp-for="CompetitionId" class="form-control" value="@Model.CompetitionId" />
+        <div class="form-group">
+            <input type="checkbox" asp-for="RodoAccepted" id="rodoCheckbox" />
+            <label for="rodoCheckbox" class="control-label">Akceptuję zasady <a asp-action="ViewRodoRegulations">RODO</a>.</label>
+            <span asp-validation-for="RodoAccepted" class="text-danger"></span>
+        </div>
+
         <div class="form-group mt-3">
             <input type="submit" value="Zapisz się" class="btn btn-primary" />
         </div>
     </form>
-    <p>Do rozpoczęcia Turnieju pozostało już tylko: <span id="demo"></span></p>
-<<div class="form-group mt-3">
-    <input type="checkbox" id="rodoCheckbox" />
-    <label for="rodoCheckbox">Zgadzam się na przetwarzanie moich danych osobowych zgodnie z RODO.</label>
-</div>
+    <div class="countdown-wrapper">
+        <div class="countdown-box">
+            <span id="days"></span>
+            <div class="countdown-text">dni</div>
+        </div>
 
-<div class="form-group mt-3">
-    <input type="submit" value="Zapisz się" class="btn btn-primary" onclick="return validateRODO();" />
-</div>
-<p>Do rozpoczęcia Turnieju pozostało już tylko: <span id="demo"></span></p>
+        <div class="countdown-box">
+            <span id="hours"></span>
+            <div class="countdown-text">godzin</div>
+        </div>
+        <div class="countdown-box">
+            <span id="minutes"></span>
+            <div class="countdown-text">minut</div>
+        </div>
+        <div class="countdown-box">
+            <span id="seconds"></span>
+            <div class="countdown-text">sekund</div>
+        </div>
+    </div>
+    <p class="event-status"></p>
 </div>
 
 <script>
-    function validateRODO() {
-        var rodoChecked = document.getElementById("rodoCheckbox").checked;
-        if (!rodoChecked) {
-            alert("Proszę zaakceptować warunki przetwarzania danych osobowych zgodnie z RODO przed kontynuacją.");
-            return false;
-        }
-        return true;
-    }
     var countDownDate = new Date("@Model.CompetitionDate.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
     var x = setInterval(function () {
         var now = new Date().getTime();
-
         var distance = countDownDate - now;
 
         var days = Math.floor(distance / (1000 * 60 * 60 * 24));
@@ -116,12 +234,23 @@
         var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
         var seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        document.getElementById("demo").innerHTML = days + "dni " + hours + "godzin "
-            + minutes + "minut " + seconds + "sekund ";
+        document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+        document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
 
         if (distance < 0) {
             clearInterval(x);
-            document.getElementById("demo").innerHTML = "Zawody już się odbyły";
+            document.querySelector(".registration-container p").innerHTML = "Zawody już się odbyły";
         }
     }, 1000);
+
+    document.querySelector("form").addEventListener("submit", function (event) {
+        var rodoCheckbox = document.getElementById("rodoCheckbox");
+        if (!rodoCheckbox.checked) {
+            alert("Proszę zaakceptować zasady RODO przed kontynuacją.");
+            event.preventDefault();
+        }
+    });
+
 </script>

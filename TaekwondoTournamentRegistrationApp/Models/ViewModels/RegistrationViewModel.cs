@@ -37,5 +37,7 @@ namespace TKDRegistrationApp.Models.ViewModels
         [DisplayName("Płeć")]
         public string Gender { get; set; } = string.Empty;
         public List<int> Categories { get; set; } = new List<int>();
+        public bool RodoAccepted { get; set; }
+
     }
 }

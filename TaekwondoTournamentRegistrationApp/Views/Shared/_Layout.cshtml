@@ -29,26 +29,29 @@
                 </div>
             </div>
         </nav>
-    </header>
+     </header>
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
     <footer class="border-top footer footerMain mb-0">
-        <section class="footerSection">
-            <container class="footerContainer" >
-                <div style="display:flex;flex-direction:column; align-content:center;justify-content:center;align-items:center;justify-items:center;">
-                    <a class="navbar-brand text-white" style="" asp-area="" asp-controller="Home" asp-action="Index"><img class="LogoMainBig" src="/Logo_Main_Mistral.png" /></a>
-                    <h6>zawody.ksmistral@gmail.com</h6>
+        <section class="footerSection" style="display: flex; justify-content: center; width: 100%;">
+            <container class="footerContainer">
+                <div style="display:flex;flex-direction:row; align-content:center;justify-content:center;align-items:center;justify-items:center;">
+                    <a class="navbar-brand text-white" asp-area="" asp-controller="Home" asp-action="Index"><img class="LogoMainBig" src="/Logo_Main_Mistral.png" /></a>
                 </div>
-                <div class="FooterTextWrap">
-                    <h4 class="text-center">System rejestracji zawodników Klubu Sportowego Mistral @DateTime.Now.Year</h4>
+                <div style="padding:1rem;">
+                    <h4 style="margin-top:0; margin-bottom:0.3rem;">System rejestracji zawodników Klubu Sportowego Mistral @DateTime.Now.Year</h4>
                 </div>
-                <div class="FooterTextWrap" >
-                    <h4 class="text-center">Tutaj jakiś adres kontakt nwm cokolwiek</h4>
-                    <h5 class="text-center">Lorem ispum lelum polelum</h5>
-                    <h5 class="text-center">Lorem ispum lelum polelum</h5>
+                <div style="padding:1rem;">
+                    <h4 style="margin-top:0; margin-bottom:0.3rem;">Kontakt</h4>
+                    <p style="margin: 0.2rem 0;"><strong>Krzysztof Wiśniewski</strong></p>
+                    <p style="margin: 0.2rem 0;">Prezes Klubu Sportowego Mistral</p>
+                    <p style="margin: 0.2rem 0;"><strong>Tel:</strong> 513 383 352</p>
+                    <p style="margin: 0.2rem 0;">zawody.ksmistral@gmail.com</p>
+                    <p style="margin: 0.2rem 0;"><a href="http://www.ksmistral.pl">www.ksmistral.pl</a></p>
+                    <p style="margin: 0.2rem 0;"><a href="http://www.mistralcamp.pl">www.mistralcamp.pl</a></p>
                 </div>
             </container>
         </section>
