@@ -111,7 +111,16 @@ namespace TKDRegistrationApp.Controllers
             {
                 return NotFound();
             }
-            return View(competition);
+            var viewModel = new CreateCompetitionRequestModel()
+            {
+                CompetitionPlaceAddress = competition.CompetitionPlaceAddress,
+                CompetitionDate = competition.CompetitionDate,
+                CompetitionName = competition.CompetitionName,
+                Description = competition.Description,
+                PosterUrl = competition.PosterUrl,
+                PosterLocalFile= competition.PosterLocalFile,
+            };
+            return View(viewModel);
         }
 
         // POST: Competitions/Edit/5
@@ -119,7 +128,7 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,PosterLocalFile,CompetitionDate,CompetitionType,Categories")] CreateCompetitionRequestModel model) //Dopisać do modelu CompetitionType i Categories
+        public async Task<IActionResult> Edit(int id, [Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,PosterLocalFile,CompetitionDate")] CreateCompetitionRequestModel model)
         {
             if (ModelState.IsValid)
             {
