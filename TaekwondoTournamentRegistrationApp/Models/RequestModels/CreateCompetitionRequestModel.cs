@@ -5,21 +5,21 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
 {
     public class CreateCompetitionRequestModel
     {
-        [Required]
+        [Required(ErrorMessage ="Pole Nazwa Zawodów musi być wypełnione")]
         [DisplayName("Nazwa zawodów")]
         public string CompetitionName { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "Pole Adres musi być wypełnione")]
         [DisplayName("Adres odbycia się zawodów")]
         [StringLength(150)]
         public string CompetitionPlaceAddress { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "Pole Opis musi być wypełnione")]
         [DisplayName("Opis zawodów")]
-        [StringLength(2500)]
+        [StringLength(4500, ErrorMessage = "Treść Opisu zawodów nie może przekroczyć 4500 znaków")]
         public string Description { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = "Pole Data Rozpoczęcia musi być wypełnione")]
         [DisplayName("Data rozpoczęcia")]
         public DateTime CompetitionDate { get; set; }
 
@@ -30,7 +30,7 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
         [DisplayName("Link URL do plakatu")]
         public string PosterUrl { get; set; } = string.Empty;
 
-        [DisplayName("Lokalny adres pliku załączonego plakatu")]
+        [DisplayName("Lokalny plik plakatu zawodów")]
         public string PosterLocalFile { get; set; } = string.Empty;
 
         public IFormFile PosterFile { get; set; }

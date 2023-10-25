@@ -20,10 +20,10 @@ namespace TKDRegistrationApp.Models.Entities
         public string Gender { get; set; } = string.Empty;
         [Required]
         [DisplayName("Wzrost")]
-        public string Height { get; set; } = string.Empty;
+        public int Height { get; set; }
         [Required]
         [DisplayName("Waga")]
-        public string Weight { get; set; } = string.Empty;
+        public int Weight { get; set; }
         public string Email { get; set; } = string.Empty;
         [Required]
         [DisplayName("Nazwa Klubu")]

@@ -111,7 +111,16 @@ namespace TKDRegistrationApp.Controllers
             {
                 return NotFound();
             }
-            return View(competition);
+            var viewModel = new CreateCompetitionRequestModel()
+            {
+                CompetitionPlaceAddress = competition.CompetitionPlaceAddress,
+                CompetitionDate = competition.CompetitionDate,
+                CompetitionName = competition.CompetitionName,
+                Description = competition.Description,
+                PosterUrl = competition.PosterUrl,
+                PosterLocalFile= competition.PosterLocalFile,
+            };
+            return View(viewModel);
         }
 
         // POST: Competitions/Edit/5
@@ -119,7 +128,7 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,PosterLocalFile,CompetitionDate,CompetitionType,Categories")] CreateCompetitionRequestModel model) //Dopisać do modelu CompetitionType i Categories
+        public async Task<IActionResult> Edit(int id, [Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,PosterLocalFile,CompetitionDate")] CreateCompetitionRequestModel model)
         {
             if (ModelState.IsValid)
             {
@@ -138,6 +147,7 @@ namespace TKDRegistrationApp.Controllers
                         using var stream = new FileStream(filePath, FileMode.Create);
                         await model.PosterFile.CopyToAsync(stream);
                         model.PosterLocalFile = filename;
+                        model.PosterUrl = string.Empty;
                     }
 
                    
@@ -212,12 +222,11 @@ namespace TKDRegistrationApp.Controllers
 
                 if (_settings.SendBackupRegistrationListUponCompetitionDeletion)
                 {
-                    var allRegistrationsForCompetition = _context.Registrations // LOGIKA wyciągnięcia listy zapisów do CSV powinna się odbywać przez osobny serwis - powtórzona logika zapycha kontrolery
+                    var allRegistrationsForCompetition = _context.Registrations 
                     .Where(x => x.CompetitionId == id)
                     .ToList();
                     var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition);
                     await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Kopia zapasowa wykonana podczas usunięcia zawodów - Zapisy na turniej {competition.CompetitionName}", "Podczas usuwania zawodów dostaniesz kopię zapasową ostatniej aktualnej wersji listy zapisanych zawodników. Aby zmienić to ustawienie udaj się do panelu Ustawienia na swoim koncie Administratora.Plik zawierający zapisy jest w załączniku", filePath);
-
                 }
 
                 if (_settings.SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate
@@ -242,13 +251,12 @@ namespace TKDRegistrationApp.Controllers
             var competition = _context.Competitions.Find(competitionId)
                 ?? throw new Exception("Zawody nie znalezione");
             
-            var allRegistrationsForCompetition = _context.Registrations // LOGIKA wyciągnięcia listy zapisów do CSV powinna się odbywać przez osobny serwis - powtórzona logika zapycha kontrolery
+            var allRegistrationsForCompetition = _context.Registrations 
                 .Where(x => x.CompetitionId == competitionId)
                 .ToList();
-
             var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition);
-
             await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Zapisy na turniej {competition.CompetitionName}", "Plik zawierający zapisy jest w załączniku", filePath);
+
             TempData["Message"] = "Email z listą rejestracji został wysłany pomyślnie. Sprawdź skrzynkę mailową Konta Administratora.";
             return RedirectToAction(nameof(Details), new { id = competitionId } );
         }
@@ -265,12 +273,11 @@ namespace TKDRegistrationApp.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SendGroupEmail([Bind("CompetitionId,Subject,Content")]SendGroupEmailRequestModel model)
+        public async Task<IActionResult> SendGroupEmail([Bind("CompetitionId,Subject,Content")] SendGroupEmailRequestModel model)
         {
             if (!ModelState.IsValid)
             {
-                ModelState.AddModelError("", "Błąd tworzenia wiadomości email");
-                return View(model);
+                return View("GroupEmail", model);
             }
             var competition = _context.Competitions
                 .Include(x => x.Registrations)
@@ -279,12 +286,12 @@ namespace TKDRegistrationApp.Controllers
 
             var emailRecipients = competition.Registrations.Select(x => x.Email).ToHashSet();
             emailRecipients.Add(_context.Users.First()!.Email);
-            foreach(var emailRecipient in emailRecipients)
+            foreach (var emailRecipient in emailRecipients)
             {
                 await _emailService.SendEmailAsync(emailRecipient, model.Subject, model.Content, null);
             }
-            ViewBag.Message = "Wiadomość wysłana poprawnie! Wysłaliśmy jej kopię również na Twoją skrzynkę pocztową.";
-            return View("GroupEmail", model);
+            TempData["Message"] = "Wiadomość wysłana poprawnie! Wysłaliśmy jej kopię również na Twoją skrzynkę pocztową.";
+            return RedirectToAction("Details", new { id = model.CompetitionId });
         }
 
         private bool CompetitionExists(int id)

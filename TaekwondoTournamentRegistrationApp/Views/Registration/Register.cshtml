@@ -189,7 +189,6 @@
                 <select asp-for="Categories" asp-items="Html.GetEnumSelectList<KickBoxingCategories>()" class="form-control" multiple></select>
             }
         </div>
-
         <input type="hidden" asp-for="CompetitionId" class="form-control" value="@Model.CompetitionId" />
         <div class="form-group">
             <input type="checkbox" asp-for="RodoAccepted" id="rodoCheckbox" />

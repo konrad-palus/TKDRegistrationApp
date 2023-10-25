@@ -271,10 +271,9 @@ body {
 }
 .ManageInnerContainer {
     display: flex;
-    justify-content: space-between;
     background-color: rgb(35,35,35);
     border-radius: 1rem;
-    padding: 0.8rem;
+    padding: 1rem;
 }
 .ManagePosterContainer{
     margin-right:1rem;
