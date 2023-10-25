@@ -6,9 +6,8 @@
     ViewData["Title"] = "Register";
 }
 
-
 <div class="registration-container">
-    <h1 class="head-text">Zapisz się na zawody :</h1>
+    <h1 class="text-white">Zapisz się na zawody :</h1>
     <h4>@Model.CompetitionName @Model.CompetitionDate.ToShortDateString()</h4>
     <hr />
     <form asp-action="Register">
@@ -95,23 +94,32 @@
             <input type="submit" value="Zapisz się" class="btn btn-primary" />
         </div>
     </form>
+    <h4 class="text-center mb-4 mt-3">Do wydarzenia pozostało</h4>
     <div class="countdown-wrapper">
-        <div class="countdown-box">
-            <span id="days"></span>
-            <div class="countdown-text">dni</div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="days"></span>
+            </div>
+            <div class="countdown-text">Dni</div>
         </div>
-
-        <div class="countdown-box">
-            <span id="hours"></span>
-            <div class="countdown-text">godzin</div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="hours"></span>
+            </div>
+            <div class="countdown-text">Godzin</div>
         </div>
-        <div class="countdown-box">
-            <span id="minutes"></span>
-            <div class="countdown-text">minut</div>
+         <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="minutes"></span>
+            </div>
+            <div class="countdown-text">Minut</div>
         </div>
-        <div class="countdown-box">
-            <span id="seconds"></span>
-            <div class="countdown-text">sekund</div>
+                        
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="seconds"></span>
+            </div>
+            <div class="countdown-text">Sekund</div>
         </div>
     </div>
     <p class="event-status"></p>

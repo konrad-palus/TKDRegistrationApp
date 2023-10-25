@@ -524,42 +524,63 @@ body {
 
 @media (max-width: 500px) {
 
-.registration-container {
-    width: 90%;
-    padding: 30px;
-    border-radius: 10px;
- }
+    .registration-container {
+        width: 90%;
+        padding: 30px;
+        border-radius: 10px;
+    }
 
-.registration-container input.form-control,
-.registration-container select {
-    font-size: calc(1em - 2px);
+    .registration-container input[type="submit"] {
+        width: 80%;
+        padding: 8px 15px;
+    }
+
+
+    #rodoCheckbox + label {
+        padding: 15px;
+    }
 }
-
-.registration-container label {
-    font-size: calc(1em);
-}
-
-.registration-container h1,
-.registration-container h4 {
-    font-size: calc(1em + 4px);
-}
-
-.registration-container input[type="submit"] {
-    width: 80%;
-    padding: 8px 15px;
- }
-
-.head-text {
-    font-size: 18px;
-}
-
-#rodoCheckbox + label {
-    padding: 15px;
+.countdown-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
 }
 
 .countdown-box {
-    width: 60px;
-    height: 70px;
-    font-size: 16px;
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    background-color: #008eff;
+    border: white;
+    color: white;
+    border-radius: 0.4rem;
+    font-size: 2rem;
+    font-family: Calibri;
+    font-weight: bold;
 }
+
+.countdown-text {
+    border-radius: 0.4rem;
+    background-color: white;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+    display: block;
+    text-align: center;
+    color: black;
+    font-family: Calibri;
+    font-weight: bold;
+    font-size: 1.2rem;
 }
+
+.SingleCountdownItemContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+
