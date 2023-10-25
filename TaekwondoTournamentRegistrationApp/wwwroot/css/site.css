@@ -216,16 +216,25 @@ body {
 }
 
 .footerSection {
-    margin-left: auto;
-    margin-right: auto;
-    width: 60%;
     padding: 2rem;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    flex-direction: column;
+    align-items:center;
+    justify-items:center;
+    gap:2rem;
 }
 
 .footerContainer {
-    
+    width:54%;
     display: flex;
     flex-direction: row;
+    justify-content: space-between;
+}
+.FooterContentInfoContainer {
+    padding: 0rem;
+    text-align: end;
 }
 
 .lightHoverBtn {

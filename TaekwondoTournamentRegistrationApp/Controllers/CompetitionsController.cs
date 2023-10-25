@@ -225,8 +225,9 @@ namespace TKDRegistrationApp.Controllers
                     var allRegistrationsForCompetition = _context.Registrations 
                     .Where(x => x.CompetitionId == id)
                     .ToList();
-                    var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition);
+                    var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition, competition.CompetitionName);
                     await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Kopia zapasowa wykonana podczas usunięcia zawodów - Zapisy na turniej {competition.CompetitionName}", "Podczas usuwania zawodów dostaniesz kopię zapasową ostatniej aktualnej wersji listy zapisanych zawodników. Aby zmienić to ustawienie udaj się do panelu Ustawienia na swoim koncie Administratora.Plik zawierający zapisy jest w załączniku", filePath);
+                    System.IO.File.Delete(filePath);
                 }
 
                 if (_settings.SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate
@@ -254,9 +255,9 @@ namespace TKDRegistrationApp.Controllers
             var allRegistrationsForCompetition = _context.Registrations 
                 .Where(x => x.CompetitionId == competitionId)
                 .ToList();
-            var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition);
+            var filePath = _csvService.SaveRegistrationsToCsvFile(allRegistrationsForCompetition, competition.CompetitionName);
             await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Zapisy na turniej {competition.CompetitionName}", "Plik zawierający zapisy jest w załączniku", filePath);
-
+            System.IO.File.Delete(filePath);
             TempData["Message"] = "Email z listą rejestracji został wysłany pomyślnie. Sprawdź skrzynkę mailową Konta Administratora.";
             return RedirectToAction(nameof(Details), new { id = competitionId } );
         }
