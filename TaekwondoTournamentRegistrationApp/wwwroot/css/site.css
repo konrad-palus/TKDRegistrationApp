@@ -557,3 +557,121 @@ body {
     font-size:1.4rem;
     color:white;
 }
+
+.registration-container {
+    width: 50%;
+    margin: 0 auto;
+    padding: 60px;
+    background-color: rgb(50, 50, 50);
+    border-radius: 15px;
+    color: white;
+}
+
+    .registration-container h1 {
+        text-align: center;
+    }
+
+    .registration-container input.form-control,
+    .registration-container select {
+        width: 100%;
+    }
+
+    .registration-container label {
+        font-weight: normal;
+        font-size: calc(1em + 2px);
+    }
+
+    .registration-container h1, .registration-container h4 {
+        font-weight: bold;
+        font-size: calc(1em + 6px);
+    }
+
+    .registration-container input[type="submit"] {
+        display: block;
+        margin: 0 auto;
+        font-size: calc(1em + 4px);
+        padding: 10px 30px;
+        width: 30%;
+        border-radius: 20px;
+        background-color: black;
+        border-color: transparent;
+    }
+
+    .registration-container p {
+        font-size: calc(1em + 2px);
+        font-weight: bold;
+        font-style: italic;
+    }
+
+.head-text {
+    font-size: 22px;
+    padding-bottom: 40px;
+}
+
+#rodoCheckbox + label {
+    padding: 20px;
+}
+
+.registration-container input[type="submit"] {
+    margin-bottom: 40px !important;
+}
+
+
+.countdown-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 70px;
+    height: 80px;
+    background: #000;
+    color: #fff;
+    border-radius: 5px;
+    margin: 0 5px;
+    font-size: 20px;
+    position: relative;
+    background: rgba(0, 0, 0, 1);
+    border: 0.5px solid white;
+}
+
+.countdown-text {
+    display: block;
+    text-align: center;
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+    height: 30px;
+}
+
+.countdown-box::after {
+    content: "";
+    display: block;
+    height: 1px;
+    width: 60px;
+    background-color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.countdown-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.registration-container::-webkit-scrollbar {
+    display: none !important;
+    color:transparent;
+}
+
+.form-group .form-control {
+    overflow: auto;
+    margin-right: -17px;
+}
+
+.event-status {
+    text-align: center;
+    font-weight: bold;
+}
