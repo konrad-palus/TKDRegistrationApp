@@ -80,9 +80,12 @@
             }
         </div>
         <input type="hidden" asp-for="CompetitionId" class="form-control" value="@Model.CompetitionId" />
-        <div class="form-group">
-            <input type="checkbox" asp-for="RodoAccepted" id="rodoCheckbox" />
-            <label for="rodoCheckbox" class="control-label">Akceptuję zasady <a asp-action="ViewRodoRegulations">RODO</a>.</label>
+        <div class="form-group form-check-inline mt-2">
+            <label for="rodoCheckbox" class="control-label">
+                <input type="checkbox" class="form-check-input" style="font-size:1.4rem;" asp-for="RodoAccepted" id="rodoCheckbox" />
+                Oświadczam, iż przeczytałem/am i akceptuję 
+                <a style="color:white" asp-action="ViewRodoRegulations">zasady RODO</a>.
+            </label>
             <span asp-validation-for="RodoAccepted" class="text-danger"></span>
         </div>
 

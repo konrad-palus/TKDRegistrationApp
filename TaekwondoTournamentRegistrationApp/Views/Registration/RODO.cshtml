@@ -1,14 +1,11 @@
 ﻿@using TaekwondoTournamentRegistrationApp.Models.ViewModels;
 @using TaekwondoTournamentRegistrationApp.Services.Static;
 @model RODOViewModel
-   
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Obowiązek informacyjny RODO</title>
-</head>
-<body>
-    <article>
-        <p>@Html.Raw(HtmlSanitiser.SanitiseHtml(Model.RodoRegulations))</p>
-    </article>
-</body>
+
+<section class="CompetitionSection" >
+    <container class="CompetitionContainer" style="align-content:center;justify-content:center">
+        <article style="color:rgb(220,220,220);background-color:rgb(20,20,20);padding:2rem;border-radius:1rem;font-size:large;">
+            <p style="text-size-adjust:inherit">@Html.Raw(HtmlSanitiser.SanitiseHtml(Model.RodoRegulations))</p>
+        </article>
+    </container>
+</section>
