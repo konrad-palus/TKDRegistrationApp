@@ -46,7 +46,7 @@
 
         <div class="form-group">
             <label asp-for="Weight" class="control-label"></label>
-            <input asp-for="Weight" class="form-control" type="number" min="1" max="999" pattern="^(?!0)[0-9]{1,3}$">
+            <input asp-for="Weight" class="form-control" type="number" min="1" max="300" pattern="^(?!0)[0-9]{1,3}$">
             <span asp-validation-for="Weight" class="text-danger"></span>
         </div>
 
@@ -92,7 +92,7 @@
         </div>
 
         <div class="form-group mt-3">
-            <input type="submit" value="Zapisz się" class="btn btn-primary" />
+            <input type="submit" value="Zapisz się" class="btn btn-success w-100" />
         </div>
     </form>
     <div class="countdown-wrapper">
