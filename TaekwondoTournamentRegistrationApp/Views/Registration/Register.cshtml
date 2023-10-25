@@ -1,11 +1,6 @@
 ﻿@using TKDRegistrationApp.Models.ViewModels;
 @model RegistrationViewModel
 
-@{
-    ViewData["Title"] = "Register";
-}
-
-
 <div class="registration-container">
     <h1 class="head-text">Zapisz się na zawody :</h1>
     <h4>@Model.CompetitionName @Model.CompetitionDate.ToShortDateString()</h4>
@@ -78,7 +73,6 @@
                 <select asp-for="Categories" asp-items="Html.GetEnumSelectList<KickBoxingCategories>()" class="form-control" multiple></select>
             }
         </div>
-
         <input type="hidden" asp-for="CompetitionId" class="form-control" value="@Model.CompetitionId" />
         <div class="form-group mt-3">
             <input type="submit" value="Zapisz się" class="btn btn-primary" />

@@ -67,8 +67,8 @@ namespace TaekwondoTournamentRegistrationApp.Areas.Identity.Pages.Account
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
-            [Required(ErrorMessage ="Email jest wymagany do rejestracji")]
-            [EmailAddress]
+            [Required(ErrorMessage ="Pole Email musi być wypełnione")]
+            [EmailAddress(ErrorMessage = "Podaj poprawny adres email jak \"email@example.com\"")]
             [Display(Name = "Email")]
             public string Email { get; set; }
 
@@ -76,7 +76,7 @@ namespace TaekwondoTournamentRegistrationApp.Areas.Identity.Pages.Account
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
-            [Required(ErrorMessage = "Hasło jest wymagane do rejestracji")]
+            [Required(ErrorMessage = "Pole Hasło musi być wypełnione")]
             [StringLength(100, ErrorMessage = "Hasło musi mieć przynajmniej {2} a maksymalnie {1} znaków.", MinimumLength = 6)]
             [DataType(DataType.Password)]
             [Display(Name = "Password")]
