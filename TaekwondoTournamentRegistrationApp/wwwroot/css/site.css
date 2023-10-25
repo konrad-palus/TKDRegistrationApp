@@ -119,7 +119,7 @@ body {
         font-size: calc(1em + 4px);
         padding: 10px 30px;
         border-radius: 25px;
-        background-color: black;
+        background-color: green;
         border-color: transparent;
     }
 
@@ -665,4 +665,8 @@ body {
 .event-status {
     text-align: center;
     font-weight: bold;
+}
+.form-group .btn-success {
+    background-color: forestgreen !important;
+    border-radius: 5rem !important;
 }
