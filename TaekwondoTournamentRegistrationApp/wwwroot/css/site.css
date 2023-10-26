@@ -103,20 +103,9 @@ body {
         width: 100%;
     }
 
-    .registration-container label {
-        font-weight: normal;
-        font-size: calc(1em + 2px);
-    }
-
-    .registration-container h1, .registration-container h4 {
-        font-weight: bold;
-        font-size: calc(1em + 6px);
-    }
-
     .registration-container input[type="submit"] {
         display: block;
         margin: 0 auto;
-        font-size: calc(1em + 4px);
         padding: 10px 30px;
         border-radius: 25px;
         background-color: green;
@@ -124,15 +113,9 @@ body {
     }
 
     .registration-container p {
-        font-size: calc(1em + 2px);
         font-weight: bold;
         font-style: italic;
     }
-
-.head-text {
-    font-size: 22px;
-    padding-bottom: 40px;
-}
 
 .registrationForm {
     display: flex;
@@ -140,14 +123,13 @@ body {
     align-items: center;
     justify-items: center;
     border-radius: 1rem;
-    background-image: url('https://img.freepik.com/free-photo/full-length-studio-shot-two-women-taekwondo-athletes-training-isolated-black-background_155003-45455.jpg');
-    /*background-size:cover;*/
+    background-image: url('https://e0.pxfuel.com/wallpapers/246/497/desktop-wallpaper-badass-martial-art-forms-all-women-should-learn-to-break-bones-taekwondo-fighter.jpg');
     background-position-y: 350px;
     background-position-x: -70px;
     background-repeat: no-repeat;
     background-color: black;
     padding: 1rem;
-    padding-bottom:23rem;
+    padding-bottom: 23rem;
 }
 /*END REGISTRATIONS*/
 .loginForm {
@@ -157,7 +139,6 @@ body {
     justify-items: center;
     border-radius: 1rem;
     background-image: url('https://e0.pxfuel.com/wallpapers/246/497/desktop-wallpaper-badass-martial-art-forms-all-women-should-learn-to-break-bones-taekwondo-fighter.jpg');
-    /*background-size:cover;*/
     background-size: contain;
     background-position-y: 480px;
     background-position-x: 0px;
@@ -583,16 +564,13 @@ body {
 
 .registration-container label {
     font-weight: normal;
-    font-size: calc(1em + 2px);
 }
 .registration-container h1, .registration-container h4 {
     font-weight: bold;
-    font-size: calc(1em + 6px);
 }
 .registration-container input[type="submit"] {
     display: block;
     margin: 0 auto;
-    font-size: calc(1em + 4px);
     padding: 10px 30px;
     width: 30%;
     border-radius: 20px;

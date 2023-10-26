@@ -25,7 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\CompetitionPosters\" />
+    <Folder Include="wwwroot\CompetitionPosters\Nowy folder\" />
   </ItemGroup>
 
 </Project>

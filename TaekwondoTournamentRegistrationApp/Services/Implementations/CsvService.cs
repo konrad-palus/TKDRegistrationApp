@@ -42,7 +42,7 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
                 Email = registration.Email,
                 NazwaKlubu = registration.ClubName,
                 Kategoria = MapCategoryIdToCategoryName(registration.CategoryId, registration.Competition.CompetitionType),
-                Wiek =  registration.Age,
+                Wiek =  registration.Age.ToString(),
                 Plec = Enum.GetName(typeof(Gender), Convert.ToInt32(registration.Gender)),
                 KategoriaWiekowa = MapCategoryAgeIdToCategoryName(Convert.ToInt32(registration.AgeCategory), registration.Competition.CompetitionType)
             };

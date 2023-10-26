@@ -2,6 +2,9 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TaekwondoTournamentRegistrationApp.Models.ViewModels;
+using TaekwondoTournamentRegistrationApp.Services.Implementations;
+using TaekwondoTournamentRegistrationApp.Services.Interfaces;
+using TaekwondoTournamentRegistrationApp.Services.Static;
 using TKDRegistrationApp.Data;
 using TKDRegistrationApp.Models.Entities;
 using TKDRegistrationApp.Models.RequestModels;
@@ -12,15 +15,17 @@ namespace TKDRegistrationApp.Controllers
     public class RegistrationController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IEmailService _emailService;
 
-        public RegistrationController(ApplicationDbContext context)
+        public RegistrationController(ApplicationDbContext context, IEmailService emailService)
         {
             _context = context;
+            _emailService = emailService;
         }
 
         public ActionResult Index()
         {
-            var viewModel = new RegistrationIndexPageViewModel() 
+            var viewModel = new RegistrationIndexPageViewModel()
             {
                 CompetitionViewModels = _context.Competitions.ToList().ConvertAll(x => new CompetitionViewModel()
                 {
@@ -47,7 +52,7 @@ namespace TKDRegistrationApp.Controllers
 
             var categoryOptions = new SelectList(competition.Categories, "Id", "FullName");
 
-            var viewModel = new RegistrationViewModel()
+            var viewModel = new RegistrationRequestModel()
             {
                 CompetitionId = competitionId,
                 CompetitionName = competition.CompetitionName,
@@ -61,13 +66,8 @@ namespace TKDRegistrationApp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Register(RegistrationRequestModel requestModel)
+        public async Task<IActionResult> RegisterAsync(RegistrationRequestModel requestModel)
         {
-            if (!requestModel.RodoAccepted)
-            {
-                ModelState.AddModelError("RodoAccepted", "Przed rejestracją wymagane jest zaakceptowanie warunków RODO");
-            }
-
             if (ModelState.IsValid)
             {
                 bool isAlreadyRegistered = _context.Registrations.Any(x => x.FirstName == requestModel.FirstName
@@ -99,6 +99,9 @@ namespace TKDRegistrationApp.Controllers
                         }
                     }
                     _context.SaveChanges();
+
+                    await _emailService.SendEmailAsync(requestModel.Email, $"Potwierdzenie rejestracji na {requestModel.CompetitionName}", $"Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszych zawodów, {requestModel.FirstName}!</br>{EmailContentProvider.ProvideEmailFooter()}", null);
+
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = true,
@@ -114,10 +117,10 @@ namespace TKDRegistrationApp.Controllers
                     });
                 }
             }
-            return View("Result", new ResultMessageViewModel());
+            return View(requestModel);
         }
 
-        public IActionResult ViewRodoRegulations() 
+        public IActionResult ViewRodoRegulations()
         {
             return View("RODO", new RODOViewModel());
         }

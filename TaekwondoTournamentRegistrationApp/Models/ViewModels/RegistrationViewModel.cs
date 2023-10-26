@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace TKDRegistrationApp.Models.ViewModels
@@ -37,7 +36,7 @@ namespace TKDRegistrationApp.Models.ViewModels
         [DisplayName("Płeć")]
         public string Gender { get; set; } = string.Empty;
         [DisplayName("Kategorie")]
-
+        [Required]
         public List<int> Categories { get; set; } = new List<int>();
         public bool RodoAccepted { get; set; }
 
