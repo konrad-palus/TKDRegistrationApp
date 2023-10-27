@@ -19,7 +19,7 @@ namespace TKDRegistrationApp.Models.RequestModels
         [Required(ErrorMessage = "Pole Nazwisko musi być wypełnione.")]
         [DisplayName("Nazwisko")]
         public string LastName { get; set; } = string.Empty;
-        [Required(ErrorMessage = "Pole Nazwisko musi być wypełnione.")]
+        [Required(ErrorMessage = "Pole Email musi być wypełnione.")]
         [DataType(DataType.EmailAddress,ErrorMessage = "Nie podano poprawnego adresu email.")]
         public string Email { get; set; } = string.Empty;
 

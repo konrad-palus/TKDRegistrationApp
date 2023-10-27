@@ -38,7 +38,6 @@ namespace TKDRegistrationApp.Controllers
                     CompetitionType = x.CompetitionType,
                 })
             };
-
             return View(viewModel);
         }
 
@@ -126,6 +125,7 @@ namespace TKDRegistrationApp.Controllers
                     });
                 }
             }
+            ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
             return View(requestModel);
         }
 
