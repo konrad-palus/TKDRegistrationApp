@@ -193,13 +193,6 @@ body {
     }
 
 /*LandingPage i lista nadchodz�cych zawod�w*/
-.CompetitionSection {
-    min-height: 40rem;
-    padding-left: 0.8rem;
-    padding-right: 0.8rem;
-    width: 100%;
-}
-
 .SectionTitleH1 {
     color: white;
 }
@@ -213,8 +206,16 @@ body {
     font-weight: 400;
     margin-bottom: 0.6rem;
 }
-
+.CompetitionSection {
+    padding-left: 0rem;
+    padding-right: 0rem;
+    min-height: 40rem;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+    width: 100%;
+}
 .CompetitionContainer {
+    padding:0rem;
 }
 
 .ManageInnerContainer {
@@ -261,6 +262,7 @@ body {
     flex-direction: column;
     margin-bottom: 1rem;
     margin-top: 1rem;
+    width:100%;
 }
 
 .CompetitionCardInner {
@@ -534,8 +536,6 @@ body {
 
 
 /*REGISTRATION*/
-
-
 .registration-container {
     width: 100%;
     padding: 30px;

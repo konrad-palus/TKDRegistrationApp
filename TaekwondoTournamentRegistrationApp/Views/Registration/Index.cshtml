@@ -7,14 +7,14 @@
     <h1 class="SectionTitleH1">
         Nadchodzące zawody
     </h1>
-    <container class="CompetitionContainer">
+    <div class="CompetitionContainer">
         @if(Model.CompetitionViewModels.Any())
         {
             @foreach (var competition in Model.CompetitionViewModels)
             {
                 <div class="CompetitionCard">
                     <h2 class="CompetitionNameHeader">@competition.CompetitionName</h2>
-                    <h2 class="CompetitionNameHeader">@Enum.GetName(typeof(CompetitionType), competition.CompetitionType)</h2> 
+                    <h4 class="CompetitionNameHeader">@Enum.GetName(typeof(CompetitionType), competition.CompetitionType)</h4> 
                     <h5 class="CompetitionDateHeader">@competition.CompetitionDate.ToShortDateString() - @competition.CompetitionAddress</h5>
                     <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
                         <div class="CompetitionCardInner">
@@ -44,6 +44,6 @@
                 <h5 class="CompetitionNameHeader text-center">Wróć tu wkrótce - zawody pojawią się już niebawem!</h5>
             </div>
         }
-    </container>
+    </div>
 </section>
 

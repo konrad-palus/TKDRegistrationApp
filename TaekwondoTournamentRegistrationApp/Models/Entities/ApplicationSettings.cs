@@ -13,11 +13,11 @@ namespace TaekwondoTournamentRegistrationApp.Models.Entities
 
         [Required]
         [DisplayName("Wysyłka maila informującego zawodników o zmianie daty zawodów")]
-        public bool SendCompetitionDateChangedEmailNotification { get; set; } = true;
+        public bool SendCompetitionDateChangedEmailNotification { get; set; }
 
         [Required]
         [DisplayName("Wysyłka maila informującego zawodników o zmianie adresu odbycia się zawodów")]
-        public bool SendCompetitionAddressChangedEmailNotification { get; set; } = true;
+        public bool SendCompetitionAddressChangedEmailNotification { get; set; }
 
         [Required]
         [DisplayName("Wysyłka maila zawierającego kopię zapasową listy zawodników w podczas usuwania zawodów")]
@@ -25,6 +25,6 @@ namespace TaekwondoTournamentRegistrationApp.Models.Entities
 
         [Required]
         [DisplayName("Wysyłka maila informującego o odwołaniu zawodów w przypadku usunięcia zawodów przed ich datą")]
-        public bool SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate { get; set; } = true;
+        public bool SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate { get; set; }
     }
 }

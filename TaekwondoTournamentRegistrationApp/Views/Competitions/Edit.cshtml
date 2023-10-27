@@ -20,20 +20,20 @@
 
 <section class="CompetitionSection">
     <h1 class="SectionTitleH1">
-        Edytuj zawody : @Model.CompetitionName
+        Edytuj zawody 
     </h1>
-    
      <container class="CompetitionContainer">
         <div class="CompetitionCard">
+            <h3 class="text-center text-white">@Model.CompetitionName</h3>
             @if (Model.PosterUrl != string.Empty)
             {
-                <div style="display:flex;flex-direction:column;margin-top:0.5rem;">
+                <div style="display:flex;flex-direction:column;margin-top:0.5rem;width:100%;justify-items:center;align-items:center;">
                     <div class="PosterImgContainerSmall" style="background-image: url('@Model.PosterUrl')"></div>
                 </div>
             }
             else
             {
-                <div style="display:flex;flex-direction:column;margin-top:0.5rem;">
+                <div style="display:flex;flex-direction:column;margin-top:0.5rem;width:100%;justify-items:center;align-items:center;">
                     <img class="PosterImgContainerSmall" src="/CompetitionPosters/@Model.PosterLocalFile"/>
                 </div>
             }

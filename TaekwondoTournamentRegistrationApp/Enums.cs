@@ -20,19 +20,19 @@ public enum CompetitionMode
 
 public enum KickBoxingAgeCategories
 {
-    [Display(Name = "Dzieci 7-9lat")]
+    [Display(Name = "Dzieci 7-9 lat")]
     Dzieci = 1,
-    [Display(Name = "Kadeci Młodsi 10-12lat")]
+    [Display(Name = "Kadeci Młodsi 10-12 lat")]
     KadeciMlodsi,
-    [Display(Name = "Kadeci Starsi 13-15lat")]
+    [Display(Name = "Kadeci Starsi 13-15 lat")]
     KadetStarszy,
-    [Display(Name = "Juniorzy 16-18lat")]
+    [Display(Name = "Juniorzy 16-18 lat")]
     Juniorzy,
-    [Display(Name = "Młodzieżowcy 19-23lat")]
+    [Display(Name = "Młodzieżowcy 19-23 lat")]
     Mlodziezowcy,
-    [Display(Name = "Seniorzy 19-40lat")]
+    [Display(Name = "Seniorzy 19-40 lat")]
     Seniorzy,
-    [Display(Name = "Mastersi 41-55lat")]
+    [Display(Name = "Mastersi 41-55 lat")]
     Mastersi,
 }
 
@@ -51,11 +51,11 @@ public enum KickBoxingCategories
 
 public enum TaekwondoAgeCategories
 {
-    [Display(Name = "Dziecko Młodsze")]
+    [Display(Name = "Dziecko Młodsze 6-8 lat")]
     DzieckoMłodsze = 1,
-    [Display(Name = "Dziecko Starsze")]
+    [Display(Name = "Dziecko Starsze 9-11 lat")]
     DzieckoStarsze,
-    [Display(Name = "Kadet Młodszy")]
+    [Display(Name = "Kadet Młodszy 12-14 lat")]
     KadetMłodszy
 }
 

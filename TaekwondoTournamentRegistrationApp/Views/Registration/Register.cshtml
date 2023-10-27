@@ -1,6 +1,6 @@
 ﻿@using TKDRegistrationApp.Models.RequestModels;
 @model RegistrationRequestModel
-
+ <h1 class="text-white text-center mt-4 mb-4">Zapisz się na zawody</h1>
 <div class="registration-container">
     @if (ViewBag.Message != null)
     {
@@ -8,7 +8,6 @@
             <h5 class="text-center" style="color:red; margin-left:auto;">@ViewBag.Message</h5>
         </div>
     }
-    <h1 class="text-white mb-4">Zapisz się na zawody :</h1>
     @if (Model.PosterUrl != null && Model.PosterUrl != string.Empty)
     {
         <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">

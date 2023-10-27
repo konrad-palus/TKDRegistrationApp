@@ -19,8 +19,8 @@
     </script>
 </head>
 <section class="CompetitionSection">
-    <h1 class="SectionTitleH1">
-        Dodaj zawody :
+    <h1 class="SectionTitleH1 text-center">
+        Dodaj zawody
     </h1>
     <container class="CompetitionContainer">
         <div class="CompetitionCard">
@@ -35,7 +35,7 @@
                         </div>
                         <div class="form-group mt-2 mb-1">
                             <label asp-for="CompetitionType" class="control-label text-white"></label>
-                            <select asp-for="CompetitionType" asp-items="Html.GetEnumSelectList<CompetitionType>()" class="form-control"></select>
+                            <select asp-for="CompetitionType" asp-items="Html.GetEnumSelectList<CompetitionType>()" class="selectpicker w-100"></select>
                             <span asp-validation-for="CompetitionType" class="text-danger"></span>
                         </div>
                         <div class="form-group mt-2 mb-1">
