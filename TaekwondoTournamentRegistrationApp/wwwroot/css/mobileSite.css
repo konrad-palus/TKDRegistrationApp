@@ -166,6 +166,10 @@ body {
     padding: 0rem;
     text-align: center;
 }
+.FooterTitleHeader {
+    margin-top: 0.2rem;
+    margin-bottom: 3rem;
+}
 
 .lightHoverBtn {
     margin-right: 0.5rem;

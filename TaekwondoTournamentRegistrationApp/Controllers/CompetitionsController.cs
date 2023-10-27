@@ -155,17 +155,18 @@ namespace TKDRegistrationApp.Controllers
                     if (_settings.SendCompetitionDateChangedEmailNotification
                         && dbCompetition.CompetitionDate != model.CompetitionDate)
                     {
-                        foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id))
+                        var recipients = _context.Registrations.Where(x => x.CompetitionId == id).Select(x => x.Email).ToHashSet();
+                        foreach (var registeredParticipant in recipients)
                         {
-                            await _emailService.SendEmailAsync(registeredParticipant.Email, $"Zmiana terminu zawodów {model.CompetitionName}", $"Uprzejmie informujemy, że data odbycia się turnieju '{model.CompetitionName}' uległa zmianie. Aktualny termin to : {model.CompetitionDate.ToShortTimeString()}. Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.</br>{EmailContentProvider.ProvideEmailFooter()}", null);
+                            await _emailService.SendEmailAsync(registeredParticipant, $"Zmiana terminu zawodów {model.CompetitionName}", $"<p style=\"font-size:1rem;\">Uprzejmie informujemy, że data odbycia się turnieju <strong>{model.CompetitionName}</strong> uległa zmianie. Aktualny termin to : <strong>{model.CompetitionDate.ToShortDateString()}</strong>.<br> Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.</br></p>{EmailContentProvider.ProvideEmailFooter()}", null);
                         }
                     }
                     if (_settings.SendCompetitionAddressChangedEmailNotification
                         && dbCompetition.CompetitionPlaceAddress != model.CompetitionPlaceAddress)
                     {
-                        foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id))
+                        foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id).Select(x => x.Email).ToHashSet())
                         {
-                            await _emailService.SendEmailAsync(registeredParticipant.Email, $"Zmiana miejsca odbycia zawodów {model.CompetitionName}", $"Uprzejmie informujemy, że miejsce odbycia się turnieju '{model.CompetitionName}' uległo zmianie. Aktualny adres to : {model.CompetitionPlaceAddress}. Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.</br>{EmailContentProvider.ProvideEmailFooter()}", null);
+                            await _emailService.SendEmailAsync(registeredParticipant, $"Zmiana miejsca odbycia zawodów {model.CompetitionName}", $"<p style=\"font-size:1rem;\">Uprzejmie informujemy, że miejsce odbycia się turnieju <strong>{model.CompetitionName}</strong> uległo zmianie.<br> Aktualny adres to : <strong>{model.CompetitionPlaceAddress}</strong>.<br> Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.</br></p>{EmailContentProvider.ProvideEmailFooter()}", null);
                         }
                     }
                     dbCompetition.PosterUrl = model.PosterUrl ?? string.Empty;
@@ -235,9 +236,9 @@ namespace TKDRegistrationApp.Controllers
                 if (_settings.SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate
                     && DateTime.UtcNow < competition.CompetitionDate)
                 {
-                    foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id))
+                    foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id).Select(x => x.Email).ToHashSet())
                     {
-                        await _emailService.SendEmailAsync(registeredParticipant.Email, $"Informacja o odwołaniu zawodów {competition.CompetitionName}", $"Z przykrością informujemy, że wydarzenie '{competition.CompetitionName}' zostaje odwołane. Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.</br>{EmailContentProvider.ProvideEmailFooter()}", null);
+                        await _emailService.SendEmailAsync(registeredParticipant, $"Informacja o odwołaniu zawodów {competition.CompetitionName}", $"<p style=\"font-size:1rem;\">Z przykrością informujemy, że wydarzenie <strong>{competition.CompetitionName}</strong> zostaje odwołane.<br> Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.<br></p>{EmailContentProvider.ProvideEmailFooter()}", null);
                     }
                 }
                 _context.Competitions.Remove(competition);
@@ -291,7 +292,7 @@ namespace TKDRegistrationApp.Controllers
             emailRecipients.Add(_context.Users.First()!.Email);
             foreach (var emailRecipient in emailRecipients)
             {
-                await _emailService.SendEmailAsync(emailRecipient, model.Subject, model.Content + EmailContentProvider.ProvideEmailFooter(), null);
+                await _emailService.SendEmailAsync(emailRecipient, model.Subject, $"<p style=\"font-size:1rem;\">{model.Content}</p>" + EmailContentProvider.ProvideEmailFooter(), null);
             }
             TempData["Message"] = "Wiadomość wysłana poprawnie! Wysłaliśmy jej kopię również na Twoją skrzynkę pocztową.";
             return RedirectToAction("Details", new { id = model.CompetitionId });
