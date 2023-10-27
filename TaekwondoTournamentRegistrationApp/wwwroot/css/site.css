@@ -88,7 +88,7 @@ body {
 .registration-container {
     width: 80%;
     margin: 0 auto;
-    padding: 60px;
+    padding-top:0.6rem;
     background-color: rgb(50, 50, 50);
     border-radius: 15px;
     color: white;

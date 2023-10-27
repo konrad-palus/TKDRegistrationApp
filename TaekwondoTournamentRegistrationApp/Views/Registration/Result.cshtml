@@ -6,9 +6,20 @@
         
         @if (Model.IsPositive)
         {
-            <h1 style="color:green">Sukces</h1>
-            <h4 class="text-white">@Model.Message</h4>
+            <h1 class="mb-3" style="color:lawngreen">Sukces</h1>
+            <h4 class="text-white">@Html.Raw(Model.Message)</h4>
             <hr />
+
+            <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@ViewBag.CompetitionId" method="get">
+                <div class="CompetitionCardInner">
+                    <div class="DescriptionAndRegisterBtnContainer">
+                        <input type="hidden" value="@ViewBag.CompetitionId" name="competitionId" />
+                        <button type="submit" class="RegisterToCompetitionButton w-100 mt-4">
+                            Zarejestruj kolejnego uczestnika
+                        </button>
+                    </div>
+                </div>
+            </form>
         }
         else
         {

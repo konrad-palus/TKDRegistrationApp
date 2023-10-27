@@ -291,7 +291,7 @@ namespace TKDRegistrationApp.Controllers
             emailRecipients.Add(_context.Users.First()!.Email);
             foreach (var emailRecipient in emailRecipients)
             {
-                await _emailService.SendEmailAsync(emailRecipient, model.Subject, model.Content, null);
+                await _emailService.SendEmailAsync(emailRecipient, model.Subject, model.Content + EmailContentProvider.ProvideEmailFooter(), null);
             }
             TempData["Message"] = "Wiadomość wysłana poprawnie! Wysłaliśmy jej kopię również na Twoją skrzynkę pocztową.";
             return RedirectToAction("Details", new { id = model.CompetitionId });

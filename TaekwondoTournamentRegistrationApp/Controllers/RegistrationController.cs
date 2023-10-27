@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TaekwondoTournamentRegistrationApp.Models.ViewModels;
-using TaekwondoTournamentRegistrationApp.Services.Implementations;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TaekwondoTournamentRegistrationApp.Services.Static;
 using TKDRegistrationApp.Data;
@@ -74,6 +73,8 @@ namespace TKDRegistrationApp.Controllers
                     && x.LastName == requestModel.LastName
                     && x.CompetitionId == requestModel.CompetitionId);
 
+                var competition = await _context.Competitions.FindAsync(requestModel.CompetitionId) ?? throw new Exception("Zawody nie znalezione");
+
                 if (!isAlreadyRegistered)
                 {
                     foreach (var category in requestModel.Categories)
@@ -98,14 +99,20 @@ namespace TKDRegistrationApp.Controllers
                             });
                         }
                     }
+                    
                     _context.SaveChanges();
+                    int ageCategory = int.Parse(requestModel.AgeCategory);
+                    var ageCategoryName = competition.CompetitionType == CompetitionType.Taekwondo ? ((TaekwondoAgeCategories)ageCategory).GetDisplayName() : ((KickBoxingAgeCategories)ageCategory).GetDisplayName();
+                    var categoryNames = competition.CompetitionType == CompetitionType.Taekwondo ? requestModel.Categories.ConvertAll(x => ((TaekwondoCategories)int.Parse(x)).GetDisplayName()) : requestModel.Categories.ConvertAll(x => ((KickBoxingCategories)int.Parse(x)).GetDisplayName());
+                    await _emailService.SendEmailAsync(requestModel.Email, $"Potwierdzenie rejestracji na {competition.CompetitionName}", $"<h3 style=\"margin-bottom=0.5rem; \">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszych zawodów,&nbsp;<strong>{requestModel.FirstName}</strong>!</h3><br><p style=\"font-size:1rem;\">Twoja rejestracja obejmuje Kategorie :<strong> {string.Join("<br>",categoryNames)}</strong><br> w Kategorii Wiekowej: <strong>{ageCategoryName}</strong>.<br>Termin zawodów to: <strong>{competition.CompetitionDate.ToShortDateString()}</strong>. <br>Adres zawodów to: <strong>{competition.CompetitionPlaceAddress}</strong> </p> <br>{EmailContentProvider.ProvideEmailFooter()}", null);
 
-                    await _emailService.SendEmailAsync(requestModel.Email, $"Potwierdzenie rejestracji na {requestModel.CompetitionName}", $"Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszych zawodów, {requestModel.FirstName}!</br>{EmailContentProvider.ProvideEmailFooter()}", null);
+                    ViewBag.CompetitionId = competition.Id;
 
+                    var genderSpecificSuccessMessageBeginning = int.Parse(requestModel.Gender) == (int)Gender.Kobieta ? $"Zawodniczka {requestModel.FirstName} {requestModel.LastName} została pomyślnie zarejestrowana " : $"Zawodnik {requestModel.FirstName} {requestModel.LastName} został pomyślnie zarejestrowany";
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = true,
-                        Message = $"Zawodnik {requestModel.FirstName} {requestModel.LastName} został pomyślnie zarejestrowany na turniej {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}. Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji."
+                        Message = $"<p>{genderSpecificSuccessMessageBeginning} na turniej : <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}.<br><hr /> </p><p style\"font-size:0.8rem;font-weight:400;\">Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
                     });
                 }
                 else
@@ -113,7 +120,7 @@ namespace TKDRegistrationApp.Controllers
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = false,
-                        Message = "Zawodnik jest już zarejestrowany na podane zawody w danej kategorii."
+                        Message = "Zawodnik jest już zarejestrowany na podane zawody."
                     });
                 }
             }
