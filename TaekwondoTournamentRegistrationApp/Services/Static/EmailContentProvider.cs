@@ -5,7 +5,7 @@
         public static string ProvideEmailFooter() 
         {
           return @"
-             <div style=""font-family: Arial, sans-serif; color: #333; padding: 10px; margin-top: 1rem;"">
+             <div style=""font-family: Arial, sans-serif; color: #333;margin-top: 1rem;"">
              <p style=""margin-bottom: 10px;"">Pozdrawiam serdecznie,</p>
              <strong style=""font-size: 18px; display: block; margin-bottom: 5px;"">Krzysztof Wiśniewski</strong>
              <span style=""display: block; font-weight: bold; font-size: 16px; margin-bottom: 8px;"">Prezes Klubu Sportowego Mistral</span>

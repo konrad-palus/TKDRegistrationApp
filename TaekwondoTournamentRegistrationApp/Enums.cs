@@ -61,10 +61,12 @@ public enum TaekwondoAgeCategories
 
 public enum TaekwondoCategories
 {
+    [Display(Name = "Soft")]
     Soft = 1,
     [Display(Name = "Techniki Specjalne")]
     TechnikiSpecjalne,
     [Display(Name = "Techniki Szybkościowe")]
     TechnikiSzybkosciowe,
+    [Display(Name = "Point Fighting")]
     Pointfighting
 }
