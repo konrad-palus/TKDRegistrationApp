@@ -88,14 +88,14 @@
         <div class="form-group form-check-inline mt-2">
             <label for="rodoCheckbox" class="control-label">
                 <input type="checkbox" class="form-check-input" style="font-size:1.4rem;" asp-for="RodoAccepted" id="rodoCheckbox" />
-                Oświadczam, iż przeczytałem/am i akceptuję 
+                Oświadczam, iż przeczytałem/am i akceptuję
                 <a style="color:white" asp-action="ViewRodoRegulations">zasady RODO</a>.
             </label>
             <span asp-validation-for="RodoAccepted" class="text-danger"></span>
         </div>
 
         <div class="form-group mt-3">
-            <button type="submit" class="RegisterToCompetitionButton w-100" >Zapisz się</button>
+            <button type="submit" class="RegisterToCompetitionButton w-100">Zapisz się</button>
         </div>
     </form>
     <h4 class="text-center mb-4 mt-3">Do wydarzenia pozostało</h4>
@@ -112,13 +112,13 @@
             </div>
             <div class="countdown-text">Godzin</div>
         </div>
-         <div class="SingleCountdownItemContainer">
+        <div class="SingleCountdownItemContainer">
             <div class="countdown-box">
                 <span id="minutes"></span>
             </div>
             <div class="countdown-text">Minut</div>
         </div>
-                        
+
         <div class="SingleCountdownItemContainer">
             <div class="countdown-box">
                 <span id="seconds"></span>

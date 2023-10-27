@@ -1,16 +1,15 @@
 ﻿@model TaekwondoTournamentRegistrationApp.Models.Entities.ApplicationSettings
 
-
-
-
 <section class="CompetitionSection">
     <container class="CompetitionContainer">
+
         @if (TempData["Message"] != null)
         {
             <div class="w-100 mt-4">
                 <h5 class="text-center" style="color:lawngreen; margin-left:auto;">@TempData["Message"]</h5>
             </div>
         }
+
         <div class="CompetitionCard">
             <h2 class="text-white">Ustawienia aplikacji</h2>
             <div class="row text-white">
@@ -52,7 +51,6 @@
         </div>
     </container>
 </section>
-
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
