@@ -323,6 +323,16 @@ body {
     border-radius: 0.6rem;
     box-shadow: 2px,20px, 20px;
 }
+.PosterImgContainerBig {
+    min-width: 33rem;
+    min-height: 50rem;
+    max-width: 35rem;
+    max-height: 48rem;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: 1rem;
+}
 .PosterImgContainerSmall {
     min-width: 10rem;
     min-height: 15rem;
@@ -552,8 +562,8 @@ body {
 }
 .registration-container {
     width: 50%;
-    margin: 0 auto;
-    padding: 60px;
+    margin: 2rem auto;
+    padding: 2rem 3rem;
     background-color: rgb(50, 50, 50);
     border-radius: 15px;
     color: white;
@@ -566,12 +576,6 @@ body {
     width: 100%;
 }
 
-.registration-container label {
-    font-weight: normal;
-}
-.registration-container h1, .registration-container h4 {
-    font-weight: bold;
-}
 .registration-container input[type="submit"] {
     display: block;
     margin: 0 auto;
@@ -596,10 +600,17 @@ body {
    
 }
 .countdown-wrapper {
+    background-color: rgb(80,80,80);
+    padding:1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap:0.5rem;
+    gap: 0.25rem;
+    align-self: center;
+    margin-left:auto;
+    margin-right:auto;
+    border-radius: 1rem;
+    width:fit-content;
 }
 .countdown-box {
     text-align:center;
@@ -609,7 +620,7 @@ body {
     border: white;
     color: white;
     border-radius: 0.4rem;
-    font-size: 3rem;
+    font-size: 3.2rem;
     font-family: Calibri;
     font-weight: bold;
 }
@@ -625,7 +636,7 @@ body {
     color: black;
     font-family: Calibri;
     font-weight: bold;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
 }
 .SingleCountdownItemContainer{
     display:flex;

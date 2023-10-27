@@ -57,6 +57,8 @@ namespace TKDRegistrationApp.Controllers
                 CompetitionName = competition.CompetitionName,
                 CompetitionDate = competition.CompetitionDate,
                 CompetitionType = competition.CompetitionType,
+                PosterUrl = competition.PosterUrl,
+                PosterLocalFile = competition.PosterLocalFile,
             };
 
             ViewBag.CategoryOptions = categoryOptions;

@@ -52,10 +52,15 @@ namespace TKDRegistrationApp.Models.RequestModels
         [Required]
         [Compare(nameof(RodoCheck), ErrorMessage = "Przed rejestracją wymagane jest zaakceptowanie warunków RODO")]
         public bool RodoAccepted { get; set; }
+        public bool RodoCheck { get; } = true;
+
+        // presentation details
         public string CompetitionName { get; set; } = string.Empty;
         public CompetitionType CompetitionType { get; set; }
         public DateTime CompetitionDate { get; set; }
         public int CompetitionId { get; set; }
-        public bool RodoCheck { get; } = true;
+
+        public string PosterUrl { get; set; }
+        public string PosterLocalFile { get; set; }
     }
 }
