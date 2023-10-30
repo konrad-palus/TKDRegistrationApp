@@ -16,7 +16,7 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
 
         [Required(ErrorMessage = "Pole Opis musi być wypełnione")]
         [DisplayName("Opis zawodów")]
-        [StringLength(4500, ErrorMessage = "Treść Opisu zawodów nie może przekroczyć 4500 znaków")]
+        [StringLength(6500, ErrorMessage = "Treść Opisu zawodów nie może przekroczyć 4500 znaków")]
         public string Description { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Pole Data Rozpoczęcia musi być wypełnione")]
