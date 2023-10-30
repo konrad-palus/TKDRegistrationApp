@@ -70,7 +70,7 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,CompetitionDate,CompetitionType,Categories")] CreateCompetitionRequestModel competition)
+        public async Task<IActionResult> Create([Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,CompetitionDate,RegistrationDeadline,CompetitionType,Categories")] CreateCompetitionRequestModel competition)
         {
             if (ModelState.IsValid)
             {
@@ -86,6 +86,7 @@ namespace TKDRegistrationApp.Controllers
                 {
                     CompetitionPlaceAddress = competition.CompetitionPlaceAddress,
                     CompetitionDate = competition.CompetitionDate,
+                    RegistrationDeadline = competition.RegistrationDeadline,
                     CompetitionName = competition.CompetitionName,
                     Description = competition.Description,
                     PosterUrl = competition.PosterUrl ??  string.Empty,
@@ -115,6 +116,7 @@ namespace TKDRegistrationApp.Controllers
             {
                 CompetitionPlaceAddress = competition.CompetitionPlaceAddress,
                 CompetitionDate = competition.CompetitionDate,
+                RegistrationDeadline = competition.RegistrationDeadline,
                 CompetitionName = competition.CompetitionName,
                 Description = competition.Description,
                 PosterUrl = competition.PosterUrl,
@@ -128,7 +130,7 @@ namespace TKDRegistrationApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,PosterLocalFile,CompetitionDate")] CreateCompetitionRequestModel model)
+        public async Task<IActionResult> Edit(int id, [Bind("CompetitionName,CompetitionPlaceAddress,Description,PosterUrl,PosterFile,PosterLocalFile,CompetitionDate,RegistrationDeadline")] CreateCompetitionRequestModel model)
         {
             if (ModelState.IsValid)
             {
@@ -149,7 +151,6 @@ namespace TKDRegistrationApp.Controllers
                         model.PosterLocalFile = filename;
                         model.PosterUrl = string.Empty;
                     }
-
                    
                     if (_settings.SendCompetitionDateChangedEmailNotification
                         && dbCompetition.CompetitionDate != model.CompetitionDate)
@@ -168,9 +169,11 @@ namespace TKDRegistrationApp.Controllers
                             await _emailService.SendEmailAsync(registeredParticipant, $"Zmiana miejsca odbycia zawodów {model.CompetitionName}", $"<p style=\"font-size:1rem;\">Uprzejmie informujemy, że miejsce odbycia się turnieju <strong>{model.CompetitionName}</strong> uległo zmianie.<br> Aktualny adres to : <strong>{model.CompetitionPlaceAddress}</strong>.<br> Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.</br></p>{EmailContentProvider.ProvideEmailFooter()}", null);
                         }
                     }
+
                     dbCompetition.PosterUrl = model.PosterUrl ?? string.Empty;
                     dbCompetition.CompetitionPlaceAddress = model.CompetitionPlaceAddress;
                     dbCompetition.CompetitionDate = model.CompetitionDate;
+                    dbCompetition.RegistrationDeadline = model.RegistrationDeadline;
                     dbCompetition.Description = model.Description;
                     dbCompetition.CompetitionName = model.CompetitionName;
                     dbCompetition.PosterLocalFile = model.PosterLocalFile;

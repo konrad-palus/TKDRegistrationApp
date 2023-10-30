@@ -23,6 +23,10 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
         [DisplayName("Data rozpoczęcia")]
         public DateTime CompetitionDate { get; set; }
 
+        [Required(ErrorMessage = "Pole Termin Zapisów musi być wypełnione")]
+        [DisplayName("Ostateczny termin zapisów")]
+        public DateTime RegistrationDeadline { get; set; }
+
         [Required]
         [DisplayName("Rodzaj zawodów")]
         public CompetitionType CompetitionType { get; set; }

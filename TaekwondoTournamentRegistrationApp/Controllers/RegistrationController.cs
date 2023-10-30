@@ -24,7 +24,7 @@ namespace TKDRegistrationApp.Controllers
 
         public ActionResult Index()
         {
-            var viewModel = new RegistrationIndexPageViewModel()
+            var viewModel = new RegistrationIndexPageViewModel() // TR 30.10.23 Żeby guzik rejestracji był disabled i miał inną treść jeśli termin zapisów już jest przekroczony na indeksie
             {
                 CompetitionViewModels = _context.Competitions.ToList().ConvertAll(x => new CompetitionViewModel()
                 {
@@ -32,6 +32,7 @@ namespace TKDRegistrationApp.Controllers
                     CompetitionName = x.CompetitionName,
                     CompetitionAddress = x.CompetitionPlaceAddress,
                     CompetitionDate = x.CompetitionDate,
+                    RegistrationDeadline = x.RegistrationDeadline,
                     Description = x.Description,
                     CompetitionPosterUrl = x.PosterUrl,
                     CompetitionLocalPosterFile = x.PosterLocalFile,
@@ -55,6 +56,7 @@ namespace TKDRegistrationApp.Controllers
                 CompetitionId = competitionId,
                 CompetitionName = competition.CompetitionName,
                 CompetitionDate = competition.CompetitionDate,
+                RegistrationDeadline = competition.RegistrationDeadline,
                 CompetitionType = competition.CompetitionType,
                 PosterUrl = competition.PosterUrl,
                 PosterLocalFile = competition.PosterLocalFile,
@@ -68,7 +70,7 @@ namespace TKDRegistrationApp.Controllers
         [HttpPost]
         public async Task<IActionResult> RegisterAsync(RegistrationRequestModel requestModel)
         {
-            if (ModelState.IsValid)
+            if (ModelState.IsValid && DateTime.Now < requestModel.RegistrationDeadline)
             {
                 bool isAlreadyRegistered = _context.Registrations.Any(x => x.FirstName == requestModel.FirstName
                     && x.LastName == requestModel.LastName

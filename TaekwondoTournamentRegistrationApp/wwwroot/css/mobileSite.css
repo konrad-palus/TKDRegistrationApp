@@ -343,6 +343,21 @@ body {
     text-align: center;
     margin-top: auto;
 }
+.DisabledRegisterToCompetitionButtonButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    background-color: rgb(77, 77, 77);
+    color: white;
+    font: 400;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+}
 
     .RegisterToCompetitionButton:hover {
         color: white;

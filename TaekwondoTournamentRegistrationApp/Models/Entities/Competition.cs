@@ -28,6 +28,10 @@ namespace TKDRegistrationApp.Models.Entities
         [DisplayName("Data rozpoczęcia")]
         public DateTime CompetitionDate { get; set; }
 
+        [Required]
+        [DisplayName("Ostateczny Termin zapisów")]
+        public DateTime RegistrationDeadline { get; set; }
+
         [DisplayName("Link URL do plakatu")]
         public string PosterUrl { get; set; } = string.Empty;
         [DisplayName("Lokalny adres pliku załączonego plakatu")]

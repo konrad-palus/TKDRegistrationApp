@@ -96,6 +96,7 @@
         <input type="hidden" asp-for="CompetitionType" class="form-control" value="@Model.CompetitionType" />
         <input type="hidden" asp-for="CompetitionName" class="form-control" value="@Model.CompetitionName" />
         <input type="hidden" asp-for="CompetitionDate" class="form-control" value="@Model.CompetitionDate" />
+        <input type="hidden" asp-for="RegistrationDeadline" class="form-control" value="@Model.RegistrationDeadline" />
         <input type="hidden" asp-for="PosterUrl" class="form-control" value="@Model.PosterUrl" />
         <input type="hidden" asp-for="PosterLocalFile" class="form-control" value="@Model.PosterLocalFile" />
         <div class="form-group form-check-inline mt-2">
@@ -138,6 +139,35 @@
         </div>
     </div>
     <p class="event-status"></p>
+
+    <h4 class="text-center mb-4 mt-3">Do końca zapisów pozostało</h4>
+    <div class="countdown-wrapper mb-4">
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="Deadlinedays"></span>
+            </div>
+            <div class="countdown-text">Dni</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="Deadlinehours"></span>
+            </div>
+            <div class="countdown-text">Godzin</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="Deadlineminutes"></span>
+            </div>
+            <div class="countdown-text">Minut</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="Deadlineseconds"></span>
+            </div>
+            <div class="countdown-text">Sekund</div>
+        </div>
+    </div>
+    <p class="event-status"></p>
 </div>
 <script>
     var countDownDate = new Date("@Model.CompetitionDate.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
@@ -163,5 +193,26 @@
             clearInterval(x);
             document.querySelector(".registration-container p").innerHTML = "Zawody już się odbyły";
         }
+    }, 1000);
+
+     var countDownDate = new Date("@Model.RegistrationDeadline.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
+    var x = setInterval(function () {
+        var now = new Date().getTime();
+        var distance = countDownDate - now;
+
+        if (distance < 0) {
+            document.querySelector(".countdown-wrapper").style.display = "none";
+        }
+
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("Deadlinedays").innerHTML = days.toString().padStart(2, '0');
+        document.getElementById("Deadlinehours").innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById("Deadlineminutes").innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById("Deadlineseconds").innerHTML = seconds.toString().padStart(2, '0');
+
     }, 1000);
 </script>

@@ -29,9 +29,18 @@
                             <div class="DescriptionAndRegisterBtnContainer">
                                 <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</p>
                                 <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
-                                <button type="submit" class="RegisterToCompetitionButton w-100">
-                                    Zapisz się
-                                </button>
+                                @if(competition.RegistrationDeadline > DateTime.Now)
+                                {
+                                    <button type="submit" class="RegisterToCompetitionButton w-100">
+                                        Zapisz się
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled>
+                                        Termin zapisów upłynął
+                                    </button>
+                                }
                             </div>
                         </div>
                     </form>
