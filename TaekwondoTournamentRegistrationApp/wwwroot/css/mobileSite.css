@@ -579,15 +579,28 @@ body {
 
 .countdown-box {
     text-align: center;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
     padding-top: 0.4rem;
     padding-bottom: 0.4rem;
     background-color: #008eff;
     border: white;
     color: white;
     border-radius: 0.4rem;
-    font-size: 2rem;
+    font-size: 1.8rem;
+    font-family: Calibri;
+    font-weight: bold;
+}
+.countdown-box-deadline {
+    text-align: center;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    background-color: rgb(19, 168, 20);
+    color: white;
+    border-radius: 0.4rem;
+    font-size: 1.8rem;
     font-family: Calibri;
     font-weight: bold;
 }
@@ -595,8 +608,8 @@ body {
 .countdown-text {
     border-radius: 0.4rem;
     background-color: white;
-    padding-left: 0.6rem;
-    padding-right: 0.6rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
     padding-top: 0.3rem;
     padding-bottom: 0.3rem;
     display: block;
@@ -604,7 +617,7 @@ body {
     color: black;
     font-family: Calibri;
     font-weight: bold;
-    font-size: 1.2rem;
+    font-size: 1rem;
 }
 
 .SingleCountdownItemContainer {

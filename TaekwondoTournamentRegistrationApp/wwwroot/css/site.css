@@ -628,11 +628,22 @@ body {
     width:fit-content;
 }
 .countdown-box {
-    text-align:center;
+    text-align: center;
     padding-left: 1rem;
     padding-right: 1rem;
-    background-color: #008eff;
-    border: white;
+    background-color: #32A5EC;
+    color: white;
+    border-radius: 0.4rem;
+    font-size: 3.2rem;
+    font-family: Calibri;
+    font-weight: bold;
+}
+
+.countdown-box-deadline {
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    background-color: rgb(19, 168, 20);
     color: white;
     border-radius: 0.4rem;
     font-size: 3.2rem;
@@ -662,7 +673,7 @@ body {
 
 .registration-container::-webkit-scrollbar {
     display: none !important;
-    color:transparent;
+    color: transparent;
 }
 
 .form-group .form-control {

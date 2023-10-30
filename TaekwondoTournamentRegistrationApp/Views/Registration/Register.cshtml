@@ -111,7 +111,35 @@
             <button type="submit" class="RegisterToCompetitionButton w-100">Zapisz się</button>
         </div>
     </form>
-    <h4 class="text-center mb-4 mt-3">Do wydarzenia pozostało</h4>
+    <h4 class="text-center mb-4 mt-4">Do końca zapisów pozostało</h4>
+    <div class="countdown-wrapper mb-4">
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlinedays"></span>
+            </div>
+            <div class="countdown-text">Dni</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlinehours"></span>
+            </div>
+            <div class="countdown-text">Godzin</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlineminutes"></span>
+            </div>
+            <div class="countdown-text">Minut</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlineseconds"></span>
+            </div>
+            <div class="countdown-text">Sekund</div>
+        </div>
+    </div>
+
+    <h4 class="text-center mb-4 mt-4">Do wydarzenia pozostało</h4>
     <div class="countdown-wrapper mb-4">
         <div class="SingleCountdownItemContainer">
             <div class="countdown-box">
@@ -134,35 +162,6 @@
         <div class="SingleCountdownItemContainer">
             <div class="countdown-box">
                 <span id="seconds"></span>
-            </div>
-            <div class="countdown-text">Sekund</div>
-        </div>
-    </div>
-    <p class="event-status"></p>
-
-    <h4 class="text-center mb-4 mt-3">Do końca zapisów pozostało</h4>
-    <div class="countdown-wrapper mb-4">
-        <div class="SingleCountdownItemContainer">
-            <div class="countdown-box">
-                <span id="Deadlinedays"></span>
-            </div>
-            <div class="countdown-text">Dni</div>
-        </div>
-        <div class="SingleCountdownItemContainer">
-            <div class="countdown-box">
-                <span id="Deadlinehours"></span>
-            </div>
-            <div class="countdown-text">Godzin</div>
-        </div>
-        <div class="SingleCountdownItemContainer">
-            <div class="countdown-box">
-                <span id="Deadlineminutes"></span>
-            </div>
-            <div class="countdown-text">Minut</div>
-        </div>
-        <div class="SingleCountdownItemContainer">
-            <div class="countdown-box">
-                <span id="Deadlineseconds"></span>
             </div>
             <div class="countdown-text">Sekund</div>
         </div>
@@ -195,10 +194,10 @@
         }
     }, 1000);
 
-     var countDownDate = new Date("@Model.RegistrationDeadline.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
-    var x = setInterval(function () {
+     var countDownDateToDeadline = new Date("@Model.RegistrationDeadline.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
+    var y = setInterval(function () {
         var now = new Date().getTime();
-        var distance = countDownDate - now;
+        var distance = countDownDateToDeadline - now;
 
         if (distance < 0) {
             document.querySelector(".countdown-wrapper").style.display = "none";
