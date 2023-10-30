@@ -134,8 +134,8 @@ namespace TaekwondoTournamentRegistrationApp.Areas.Identity.Pages.Account
                         values: new { area = "Identity", userId = userId, code = code, returnUrl = returnUrl },
                         protocol: Request.Scheme);
 
-                    await _emailSender.SendEmailAsync(Input.Email, "Confirm your email",
-                        $"Potwierdź założone Konto Administratora <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>klikając w ten link</a>.");
+                    await _emailSender.SendEmailAsync(Input.Email, "Potwierdź swój email Administratora",
+                        $"Założyłeś właśnie konto Administratora w Systemie Rejestracji Zawodników KSMistral. Potwierdź założone Konto Administratora <a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>klikając w ten link</a>.");
 
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
                     {
