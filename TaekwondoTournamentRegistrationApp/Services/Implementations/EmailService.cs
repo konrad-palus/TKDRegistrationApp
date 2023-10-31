@@ -26,6 +26,7 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
             {
                 HtmlBody = htmlMessage
             };
+
             if (!attachmentFilePath.IsNullOrEmpty())
             {
                 builder.Attachments.Add(attachmentFilePath).ContentId = $"Lista Zawodników {DateTime.Now.ToShortDateString()}.csv";

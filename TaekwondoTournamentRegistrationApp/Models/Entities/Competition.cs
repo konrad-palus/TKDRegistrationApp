@@ -21,7 +21,7 @@ namespace TKDRegistrationApp.Models.Entities
 
         [Required]
         [DisplayName("Opis zawodów")]
-        [StringLength(1500)]
+        [StringLength(6500)]
         public string Description { get; set; }
 
         [Required]

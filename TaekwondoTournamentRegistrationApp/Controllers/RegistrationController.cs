@@ -24,7 +24,7 @@ namespace TKDRegistrationApp.Controllers
 
         public ActionResult Index()
         {
-            var viewModel = new RegistrationIndexPageViewModel() // TR 30.10.23 Żeby guzik rejestracji był disabled i miał inną treść jeśli termin zapisów już jest przekroczony na indeksie
+            var viewModel = new RegistrationIndexPageViewModel()
             {
                 CompetitionViewModels = _context.Competitions.ToList().ConvertAll(x => new CompetitionViewModel()
                 {
@@ -72,18 +72,25 @@ namespace TKDRegistrationApp.Controllers
         {
             if (ModelState.IsValid && DateTime.Now < requestModel.RegistrationDeadline)
             {
-                bool isAlreadyRegistered = _context.Registrations.Any(x => x.FirstName == requestModel.FirstName
-                    && x.LastName == requestModel.LastName
-                    && x.CompetitionId == requestModel.CompetitionId);
-
                 var competition = await _context.Competitions.FindAsync(requestModel.CompetitionId) ?? throw new Exception("Zawody nie znalezione");
 
-                if (!isAlreadyRegistered)
+                var successfulRegistrationCategoryIds = new List<int>();
+
+                var failedRegistrationCategoryIds = new List<int>();
+
+                foreach (var category in requestModel.Categories)
                 {
-                    foreach (var category in requestModel.Categories)
+                    int categoryId;
+                    if (int.TryParse(category, out categoryId))
                     {
-                        int categoryId;
-                        if (int.TryParse(category, out categoryId))
+                        bool isAlreadyRegistered = _context.Registrations
+                            .Where(x => x.CompetitionId == requestModel.CompetitionId)
+                            .Any(x => x.FirstName == requestModel.FirstName
+                            && x.LastName == requestModel.LastName
+                            && x.ClubName == requestModel.ClubName
+                            && x.CategoryId == categoryId);
+
+                        if (!isAlreadyRegistered)
                         {
                             _context.Registrations.Add(new Registration()
                             {
@@ -100,35 +107,60 @@ namespace TKDRegistrationApp.Controllers
                                 Gender = requestModel.Gender,
                                 RodoAccepted = requestModel.RodoAccepted,
                             });
+                            successfulRegistrationCategoryIds.Add(categoryId);
+                        }
+                        else
+                        {
+                           failedRegistrationCategoryIds.Add(categoryId);
                         }
                     }
-                    
-                    _context.SaveChanges();
-                    int ageCategory = int.Parse(requestModel.AgeCategory);
-                    var ageCategoryName = competition.CompetitionType == CompetitionType.Taekwondo ? ((TaekwondoAgeCategories)ageCategory).GetDisplayName() : ((KickBoxingAgeCategories)ageCategory).GetDisplayName();
-                    var categoryNames = competition.CompetitionType == CompetitionType.Taekwondo ? requestModel.Categories.ConvertAll(x => ((TaekwondoCategories)int.Parse(x)).GetDisplayName()) : requestModel.Categories.ConvertAll(x => ((KickBoxingCategories)int.Parse(x)).GetDisplayName());
-                    await _emailService.SendEmailAsync(requestModel.Email, $"Potwierdzenie rejestracji na {competition.CompetitionName}", $"<h3 class=\"mb-2\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszych zawodów,&nbsp;{requestModel.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{competition.CompetitionName}</strong>.<br>Twoja rejestracja obejmuje Kategorie :<strong><br>{string.Join("<br>", categoryNames)}</strong><br> w Kategorii Wiekowej: <strong>{ageCategoryName}</strong>.<br>Termin zawodów to: <strong>{competition.CompetitionDate.ToShortDateString()}</strong>. <br>Adres zawodów to: <strong>{competition.CompetitionPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
+                }
 
-                    ViewBag.CompetitionId = competition.Id;
+                _context.SaveChanges();
+                int ageCategory = int.Parse(requestModel.AgeCategory);
+                var ageCategoryName = competition.CompetitionType == CompetitionType.Taekwondo ? ((TaekwondoAgeCategories)ageCategory).GetDisplayName() : ((KickBoxingAgeCategories)ageCategory).GetDisplayName();
+                var successfulRegistrationCategoryNames = competition.CompetitionType == CompetitionType.Taekwondo ? successfulRegistrationCategoryIds.ConvertAll(x => ((TaekwondoCategories)x).GetDisplayName()) : successfulRegistrationCategoryIds.ConvertAll(x => ((KickBoxingCategories)x).GetDisplayName());
+                var failedRegistrationCategoryNames = competition.CompetitionType == CompetitionType.Taekwondo ? failedRegistrationCategoryIds.ConvertAll(x => ((TaekwondoCategories)x).GetDisplayName()) : failedRegistrationCategoryIds.ConvertAll(x => ((KickBoxingCategories)x).GetDisplayName());
+                await _emailService.SendEmailAsync(requestModel.Email, $"Potwierdzenie rejestracji na {competition.CompetitionName}", $"<h3 class=\"mb-2\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszych zawodów,&nbsp;{requestModel.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{competition.CompetitionName}</strong>.<br>Twoja rejestracja obejmuje Kategorie :<strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br> w Kategorii Wiekowej: <strong>{ageCategoryName}</strong>.<br>Termin zawodów to: <strong>{competition.CompetitionDate.ToShortDateString()}</strong>. <br>Adres zawodów to: <strong>{competition.CompetitionPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
 
-                    var genderSpecificSuccessMessageBeginning = int.Parse(requestModel.Gender) == (int)Gender.Kobieta ? $"Zawodniczka {requestModel.FirstName} {requestModel.LastName} została pomyślnie zarejestrowana " : $"Zawodnik {requestModel.FirstName} {requestModel.LastName} został pomyślnie zarejestrowany";
+                ViewBag.CompetitionId = competition.Id;
+
+                var genderSpecificSuccessMessageBeginning = int.Parse(requestModel.Gender) == (int)Gender.Kobieta ? $"Zawodniczka {requestModel.FirstName} {requestModel.LastName} została pomyślnie zarejestrowana " : $"Zawodnik {requestModel.FirstName} {requestModel.LastName} został pomyślnie zarejestrowany";
+                if (successfulRegistrationCategoryNames.Any() && !failedRegistrationCategoryIds.Any())
+                {
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = true,
-                        Message = $"<p>{genderSpecificSuccessMessageBeginning} na turniej : <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}.<br><hr /> </p><p style\"font-size:0.8rem;font-weight:400;\">Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
+                        Message = $"<p>{genderSpecificSuccessMessageBeginning} na turniej : <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}.<br><hr /> </p><p style\"font-size:0.8rem;font-weight:400;\">Rejestracja w kategoriach:<br> <strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br> została przeprowadzona pomyślnie.<br> <br> Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
                     });
                 }
-                else
+                if(successfulRegistrationCategoryNames.Any() && failedRegistrationCategoryNames.Any())
+                {
+                    return View("Result", new ResultMessageViewModel()
+                    {
+                        IsPositive = true,
+                        Message = $"<p>{genderSpecificSuccessMessageBeginning}  na turniej : <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}.<br><hr /> </p><p style\"font-size:0.8rem;font-weight:400;\">Rejestracja w kategoriach:<br> <strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br><br> została przeprowadzona pomyślnie. <br>Rejestracja została pominięta w kategoriach  :<br><strong><br>{string.Join("<br>", failedRegistrationCategoryNames)}</strong><br> <br> ponieważ {requestModel.FirstName} {requestModel.LastName} ma już zgłoszenia w tych kategoriach.<br> <br>Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
+                    });
+                }
+                if (!successfulRegistrationCategoryNames.Any() && failedRegistrationCategoryNames.Any())
                 {
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = false,
-                        Message = "Zawodnik jest już zarejestrowany na podane zawody."
+                        Message = $"<p>Błąd podczas zapisów na turniej : <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}.<br><hr /> </p><p style\"font-size:0.8rem;font-weight:400;\"><br>Rejestracja została pominięta w kategoriach :<br><strong><br>{string.Join("<br>", failedRegistrationCategoryNames)}</strong><br> <br> ponieważ {requestModel.FirstName} {requestModel.LastName} ma już zgłoszenia w tych kategoriach.<br>"
                     });
                 }
+                else
+                {
+                    ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
+                    return View(requestModel);
+                }
             }
-            ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
-            return View(requestModel);
+            else
+            {
+                ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
+                return View(requestModel);
+            }
         }
 
         public IActionResult ViewRodoRegulations()

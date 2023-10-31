@@ -11,12 +11,12 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
 
         [Required(ErrorMessage = "Pole Adres musi być wypełnione")]
         [DisplayName("Adres odbycia się zawodów")]
-        [StringLength(150)]
+        [StringLength(150, ErrorMessage = "Treść Nazwy zawodów nie może przekroczyć 150 znaków")]
         public string CompetitionPlaceAddress { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Pole Opis musi być wypełnione")]
         [DisplayName("Opis zawodów")]
-        [StringLength(6500, ErrorMessage = "Treść Opisu zawodów nie może przekroczyć 4500 znaków")]
+        [StringLength(6500, ErrorMessage = "Treść Opisu zawodów nie może przekroczyć 6500 znaków")]
         public string Description { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Pole Data Rozpoczęcia musi być wypełnione")]

@@ -6,8 +6,8 @@
         
         @if (Model.IsPositive)
         {
-            <h1 class="mb-3" style="color:lawngreen">Sukces</h1>
-            <h4 class="text-white">@Html.Raw(Model.Message)</h4>
+            <h1 class="mb-3 text-center" style="color:lawngreen">Sukces</h1>
+            <h4 class="text-white" style="text-align:justify">@Html.Raw(Model.Message)</h4>
             <hr />
 
             <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@ViewBag.CompetitionId" method="get">
@@ -26,8 +26,8 @@
         }
         else
         {
-            <h1 class="text-white">Błąd</h1>
-            <h4 class="text-white">@Model.Message</h4>
+            <h1 class="mb-3 text-center" style="color:red">Błąd</h1>
+            <h4 class="text-white" style="text-align:justify">@Html.Raw(Model.Message)</h4>
             <hr />
         }
     </container>
