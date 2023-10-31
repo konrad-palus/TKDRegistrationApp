@@ -10,11 +10,14 @@
         tinymce.init({
             selector: '#DescriptionTextarea',
             themes: "modern",
-            menubar: false,
+            plugins: "link",
+            menubar: true,
             statusbar: false,
-            toolbar: "undo redo | bold italic",
+            toolbar: "undo redo | bold italic | link",
             skin: "oxide",
             content_css: "light",
+            link_assume_external_targets: true,
+            link_context_toolbar: true,
         });
     </script>
 </head>

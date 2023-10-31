@@ -625,5 +625,16 @@ body {
     flex-direction: column;
     gap: 0.4rem;
 }
+.DescriptionAndRegisterBtnContainer hr {
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
+
+.DescriptionAndRegisterBtnContainer a {
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
 
 

@@ -351,6 +351,16 @@ body {
     color: white;
     text-align: justify;
 }
+.DescriptionAndRegisterBtnContainer hr {
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
+.DescriptionAndRegisterBtnContainer a {
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
 .CompetitionDescription{
 
   margin-bottom:auto;
@@ -693,4 +703,8 @@ body {
 .SectionTitleH1 {
     text-align: center;
     margin: 2rem 0;
+}
+.link-description{
+    
+    font-weight:600;
 }
