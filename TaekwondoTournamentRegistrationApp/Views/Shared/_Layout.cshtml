@@ -1,4 +1,7 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity;
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -65,8 +68,18 @@
                 </div>
             </container>
              <div style="text-align:center">
-                <p style="margin: 0.2rem 0;"><a style="color:white" href="http://www.ksmistral.pl/content">www.ksmistral.pl</a></p>
+                <p style="margin-bottom:3rem;"><a style="color:white" href="http://www.ksmistral.pl/content">ksmistral.pl</a></p>
                 @* <p style="margin: 0.2rem 0;"><a style="color:white" href="http://www.mistralcamp.pl">www.mistralcamp.pl</a></p> *@
+                @if(UserManager.Users.Any())
+                {
+                    <p style="color:grey">- Realizacja Code Blue Solutions -</p>
+                    <a style="color:grey;margin-top:3rem;text-decoration:none"  asp-area="Identity" asp-page="/Account/Login">Administracja</a>
+                }
+                else
+                {
+                    <p style="color:grey">- Realizacja Code Blue Solutions -</p>
+                    <a style="color:white;margin-top:3rem;text-decoration:none" asp-area="Identity" asp-page="/Account/Register">Załóż konto Administratora</a>
+                }
              </div>
         </section>
     </footer>
