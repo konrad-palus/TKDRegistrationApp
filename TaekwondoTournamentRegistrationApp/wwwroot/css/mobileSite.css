@@ -175,22 +175,22 @@ body {
     margin-right: 0.5rem;
     border-radius: 0.6rem;
     transition: 300ms;
-    border-style: solid;
+  /*  border-style: solid;
     border-color: dimgray;
-    border-width: 1px;
-    background-color: rgb(14, 14, 14);
-    padding: 3rem;
+    border-width: 1px;*/
+    background-color: #252525;
+    padding: 1.6rem;
     text-align: center;
-    color: #d7d7d7;
+    color: white;
     font-weight: 600;
     font-size: larger;
 }
 
-    .lightHoverBtn:hover {
-        border-color: rgb(237, 237, 237);
-        color: white;
-        border-width: 1px;
-    }
+.lightHoverBtn:hover {
+    background-color: #373737;
+    color: white;
+    /*border-width: 1px;*/
+}
 
 /*LandingPage i lista nadchodz�cych zawod�w*/
 .SectionTitleH1 {
