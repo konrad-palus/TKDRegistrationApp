@@ -3,9 +3,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
 {
-    public class SendGroupEmailRequestModel
+    public class SendGroupCompetitionEmailRequestModel
     {
         public int CompetitionId { get; set; }
+        public string EventName { get; set; }
         [Required(ErrorMessage = "Pole Temat musi być wypełnione")]
         [StringLength(120)]
         [DisplayName("Temat wiadomości email")]

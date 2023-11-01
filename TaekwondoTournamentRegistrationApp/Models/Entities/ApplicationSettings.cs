@@ -7,24 +7,38 @@ namespace TaekwondoTournamentRegistrationApp.Models.Entities
     {
         [Key]
         public int Id { get; set; }
-        [Required]
-        [DisplayName("Wysyłka maila potwierdzającego zapisanie się na zawody")]
-        public bool SendCompetitionSuccessfulRegisterEmailConfirmation { get; set; } = true;
 
         [Required]
-        [DisplayName("Wysyłka maila informującego zawodników o zmianie daty zawodów")]
+        [DisplayName("Informuj zawodników o zmianie daty zawodów")]
         public bool SendCompetitionDateChangedEmailNotification { get; set; }
 
         [Required]
-        [DisplayName("Wysyłka maila informującego zawodników o zmianie adresu odbycia się zawodów")]
+        [DisplayName("Informuj zawodników o zmianie adresu zawodów")]
         public bool SendCompetitionAddressChangedEmailNotification { get; set; }
 
         [Required]
-        [DisplayName("Wysyłka maila zawierającego kopię zapasową listy zawodników w podczas usuwania zawodów")]
+        [DisplayName("Wyślij kopię listy rejestracji podczas usuwania zawodów")]
         public bool SendBackupRegistrationListUponCompetitionDeletion { get; set; } = true;
 
         [Required]
-        [DisplayName("Wysyłka maila informującego o odwołaniu zawodów w przypadku usunięcia zawodów przed ich datą")]
+        [DisplayName("Informuj zawodników o odwołaniu zawodów przy usunięciu przed przewidzianą datą wydarzenia")]
         public bool SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate { get; set; }
+
+
+        [Required]
+        [DisplayName("Informuj zawodników o zmianie daty egzaminu")]
+        public bool SendExamDateChangedEmailNotification { get; set; }
+
+        [Required]
+        [DisplayName("Informuj zawodników o zmianie adresu egzaminu")]
+        public bool SendExamAddressChangedEmailNotification { get; set; }
+
+        [Required]
+        [DisplayName("Wyślij kopię listy rejestracji podczas usuwania egzaminu")]
+        public bool SendBackupExamRegistrationListUponExamDeletion { get; set; } = true;
+
+        [Required]
+        [DisplayName("Informuj o odwołaniu egzaminu przy usunięciu przed przewidzianą datą wydarzenia")]
+        public bool SendEventCancellationNotificationUponExamDeletionPriorToEventDate { get; set; }
     }
 }

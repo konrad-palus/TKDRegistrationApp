@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace TKDRegistrationApp.Models.Entities
 {
-    public class Registration
+    public class CompetitionRegistration
     {
         [Key]
         public int Id { get; set; }
@@ -38,6 +38,5 @@ namespace TKDRegistrationApp.Models.Entities
         public Competition Competition { get; set; }
         public bool RodoAccepted { get; set; } = false;
         public int Poziom { get; set; }
-
     }
 }

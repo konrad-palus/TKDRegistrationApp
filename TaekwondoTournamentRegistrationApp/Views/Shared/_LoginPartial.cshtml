@@ -5,16 +5,17 @@
 <ul class="navbar-nav">
 @if (SignInManager.IsSignedIn(User))
 {
-    <li class="nav-item">
-        <a class="nav-link  lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Witaj @User.Identity?.Name</a>
+   
+    <li>
+        <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zawody</a>
+    </li>
+    <li>
+        <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Exams" asp-action="Index">Egzaminy</a>
     </li>
     <li>
         <form>
-                <a asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" class="nav-link lightHoverBtn">Wyloguj się</a>
+            <a asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" class="nav-link lightHoverBtn">Wyloguj się</a>
         </form>
-    </li>
-    <li>
-        <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zarządzaj Zawodami</a>
     </li>
     <li>
         <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Settings" asp-action="Index">

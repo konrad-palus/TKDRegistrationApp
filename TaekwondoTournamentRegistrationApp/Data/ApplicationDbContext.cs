@@ -14,8 +14,11 @@ namespace TKDRegistrationApp.Data
         }
 
         public DbSet<Competition> Competitions { get; set; }
-        public DbSet<Registration> Registrations { get; set; }
+        public DbSet<CompetitionRegistration> Registrations { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<ApplicationSettings> ApplicationSettings { get; set; }
+        public DbSet<Exam> Exams { get; set; }
+        public DbSet<ExamRegistration> ExaminationRegistrations { get; set; }
+        public DbSet<About> About { get; set; }
     }
 }

@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using TaekwondoTournamentRegistrationApp.Models.Entities;
+using TaekwondoTournamentRegistrationApp.Models.RequestModels;
 using TaekwondoTournamentRegistrationApp.Models.ViewModels;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TaekwondoTournamentRegistrationApp.Services.Static;
@@ -15,11 +17,13 @@ namespace TKDRegistrationApp.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly IEmailService _emailService;
+        private readonly ApplicationSettings _settings; 
 
         public RegistrationController(ApplicationDbContext context, IEmailService emailService)
         {
             _context = context;
             _emailService = emailService;
+            _settings = _context.ApplicationSettings.Single();
         }
 
         public ActionResult Index()
@@ -37,10 +41,95 @@ namespace TKDRegistrationApp.Controllers
                     CompetitionPosterUrl = x.PosterUrl,
                     CompetitionLocalPosterFile = x.PosterLocalFile,
                     CompetitionType = x.CompetitionType,
+                }),
+                ExamViewModels = _context.Exams.ToList().ConvertAll(x => new ExamViewModel()
+                {
+                    ExamAddress = x.ExamPlaceAddress,
+                    ExamDate = x.ExamDate,
+                    ExamName = x.ExamName,
+                    Description = x.Description,
+                    ExamId = x.Id,
+                    ExamLocalPosterFile = x.PosterLocalFile,
+                    ExamPosterUrl = x.PosterUrl,
+                    RegistrationDeadline = x.RegistrationDeadline,
                 })
             };
             return View(viewModel);
         }
+
+
+        // EXAMS 
+        [HttpGet]
+        public IActionResult ExamRegister(int id)
+        {
+            var exam = _context.Exams.FirstOrDefault(x => x.Id == id) 
+                ?? throw new Exception("Egzamin nie znaleziony");
+
+            return View("ExamRegisterFirstPage", new ExamRegistrationFirstPageRequestModel()
+            {
+                ExamId = id,
+                ExamName = exam.ExamName,
+                ExamDate = exam.ExamDate,
+                ExamPlaceAddress = exam.ExamPlaceAddress,
+                RegistrationDeadline = exam.RegistrationDeadline,
+                PosterLocalFile = exam.PosterLocalFile,
+                PosterUrl = exam.PosterUrl,
+            });
+        }
+
+        [HttpPost]
+        public IActionResult ExamRegisterFirstPage(ExamRegistrationFirstPageRequestModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var secondPageViewModel = new ExamRegistrationRequestModel(model);
+
+                if (model.Age >= 13)
+                {
+                    var resultList = (int[])Enum.GetValues(typeof(UczniowskieSeniorskieOd13RokuŻycia));
+                    var selectListValues = resultList.ToList().ConvertAll(x => ((UczniowskieSeniorskieOd13RokuŻycia)x).GetDisplayName());
+                    secondPageViewModel.BeltLevelsSelectList = new SelectList(selectListValues,null);
+                }
+                else
+                {
+                    var resultList = (int[])Enum.GetValues(typeof(UczniowskieMłodzieżowe));
+                    var selectListValues = resultList.ToList().ConvertAll(x => ((UczniowskieMłodzieżowe)x).GetDisplayName());
+                    secondPageViewModel.BeltLevelsSelectList = new SelectList(selectListValues, null);
+                }
+                
+                return View("ExamRegisterSecondPage", secondPageViewModel);
+            }
+            return View(model);
+        }
+
+        [HttpPost]
+        public IActionResult ExamRegister(ExamRegistrationRequestModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.ExaminationRegistrations.Add(new ExamRegistration
+                {
+                    ClubName = model.ClubName,
+                    ExamId = model.ExamId,
+                    Email = model.Email,
+                    FirstName = model.FirstName,
+                    LastName = model.LastName,
+                    TargetedBeltLevel = model.TargetedBeltLevel,
+                    CurrentBeltLevel = model.CurrentBeltLevel,
+                });
+                _context.SaveChanges();
+
+                _emailService.SendEmailAsync(model.Email, "Potwierdzenie rejestracji na egzamin",$"< h3 class=\"mb-2\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszego egzaminu,&nbsp;{model.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{model.ExamName}</strong>.<br>Twoja rejestracja obejmuje stopień egzaminu: {model.TargetedBeltLevel}</strong><br><br>Termin egzaminu to: <strong>{model.ExamDate.ToString("g")}</strong>. <br>Adres egzaminu to: <strong>{model.ExamPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
+                return View("Result", new ResultMessageViewModel()
+                {
+                    IsPositive = true,
+                    Message = $"<p>{model.FirstName} {model.LastName} zapisał/a się pomyślnie na egzamin : <br><br> {model.ExamName}<br> <br> Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
+                });
+            }
+            return View("ExamRegisterSecondPage", model);
+        }
+
+        // COMPETITIONS
 
         public IActionResult Register([FromQuery] int competitionId)
         {
@@ -70,10 +159,6 @@ namespace TKDRegistrationApp.Controllers
         [HttpPost]
         public async Task<IActionResult> RegisterAsync(RegistrationRequestModel requestModel)
         {
-            requestModel.Level = requestModel.CompetitionType == CompetitionType.Egzamin ? requestModel.Level : 0;
-            requestModel.AgeCategory = requestModel.CompetitionType == CompetitionType.Egzamin ? "egzamin" : requestModel.AgeCategory;
-            requestModel.CategoryId = requestModel.CompetitionType == CompetitionType.Egzamin ? 1 : requestModel.CategoryId;
-
             if (ModelState.IsValid && DateTime.Now < requestModel.RegistrationDeadline)
             {
                 var competition = await _context.Competitions.FindAsync(requestModel.CompetitionId) ?? throw new Exception("Zawody nie znalezione");
@@ -96,7 +181,7 @@ namespace TKDRegistrationApp.Controllers
 
                         if (!isAlreadyRegistered)
                         {
-                            _context.Registrations.Add(new Registration()
+                            _context.Registrations.Add(new CompetitionRegistration()
                             {
                                 CategoryId = requestModel.CategoryId,
                                 ClubName = requestModel.ClubName,
@@ -126,6 +211,7 @@ namespace TKDRegistrationApp.Controllers
                 var ageCategoryName = competition.CompetitionType == CompetitionType.Taekwondo ? ((TaekwondoAgeCategories)ageCategory).GetDisplayName() : ((KickBoxingAgeCategories)ageCategory).GetDisplayName();
                 var successfulRegistrationCategoryNames = competition.CompetitionType == CompetitionType.Taekwondo ? successfulRegistrationCategoryIds.ConvertAll(x => ((TaekwondoCategories)x).GetDisplayName()) : successfulRegistrationCategoryIds.ConvertAll(x => ((KickBoxingCategories)x).GetDisplayName());
                 var failedRegistrationCategoryNames = competition.CompetitionType == CompetitionType.Taekwondo ? failedRegistrationCategoryIds.ConvertAll(x => ((TaekwondoCategories)x).GetDisplayName()) : failedRegistrationCategoryIds.ConvertAll(x => ((KickBoxingCategories)x).GetDisplayName());
+
                 await _emailService.SendEmailAsync(requestModel.Email, $"Potwierdzenie rejestracji na {competition.CompetitionName}", $"<h3 class=\"mb-2\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszych zawodów,&nbsp;{requestModel.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{competition.CompetitionName}</strong>.<br>Twoja rejestracja obejmuje Kategorie :<strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br> w Kategorii Wiekowej: <strong>{ageCategoryName}</strong>.<br>Termin zawodów to: <strong>{competition.CompetitionDate.ToShortDateString()}</strong>. <br>Adres zawodów to: <strong>{competition.CompetitionPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
 
                 ViewBag.CompetitionId = competition.Id;

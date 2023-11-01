@@ -1,10 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 public enum CompetitionType
 {
     Taekwondo = 1,
     Kickboxing,
-    Egzamin
 }
 
 public enum Gender
@@ -18,6 +18,75 @@ public enum CompetitionMode
     Plansza = 1,
     Ring
 }
+
+// EXAMS
+public enum UczniowskieMłodzieżowe
+{
+    [Display(Name = "10 cup - biały pas")]
+    BiałyPas = 1,
+    [Display(Name = "9.1 cup - biały pas z żółtą belką")]
+    BiałyPasŻółtaBelka,
+    [Display(Name = "9.2 cup - biały pas z dwiema żółtymi belkami")]
+    BiałyPasŻółtaBelka2,
+    [Display(Name = "9.3 cup - biały pas z trzema żółtymi belkami")]
+    BiałyPasŻółtaBelka3,
+    [Display(Name = "8 cup - żółty pas")]
+    ŻółtyPas,
+    [Display(Name = "7.1 cup - żółty pas z zieloną belką")]
+    ŻółtyPasZielonaBelka,
+    [Display(Name = "7.2 cup - żółty pas dwiema zielonymi belkami")]
+    ŻółtyPasZielonaBelka2,
+    [Display(Name = "7.3 cup - żółty pas z trzema zielonymi belkami")]
+    ŻółtyPasZielonaBelka3,
+    [Display(Name = "6 cup - zielony pas")]
+    ZielnoyPas,
+    [Display(Name = "5.1 cup - zielony pas z niebieską belką")]
+    ZielonyPasNiebieskaBelka,
+    [Display(Name = "5.2 cup - zielony pas z dwiema niebieskimi belkami")]
+    ZielonyPasNiebieskaBelka2,
+    [Display(Name = "5.3 cup - zielony pas z trzema niebieskimi belkami")]
+    ZielonyPasNiebieskaBelka3,
+    [Display(Name = "4 cup - niebieski pas")]
+    NiebieskiPas,
+    [Display(Name = "3.1 cup - niebieski pas z czerwoną belką")]
+    NiebieskiPasCzerwonaBelka,
+    [Display(Name = "3.2 cup - niebieski pas dwiema czerwonymi belkami")]
+    NiebieskiPasCzerwonaBelka2,
+    [Display(Name = "3.3 cup - niebieski pas z trzema czerwonymi belkami")]
+    NiebieskiPasCzerwonaBelka3,
+    [Display(Name = "2 cup - czerwony pas")]
+    CzewrwonyPas,
+    [Display(Name = "1 cup - czerwony pas z czarną belką")]
+    CzewrwonyPasCzarnaBelka,
+    [Display(Name = "1 cup - czerwony pas z dwiema czarnymi belkami")]
+    CzewrwonyPasCzarnaBelka2,
+    [Display(Name = "1 cup - czerwony pas z trzema czarnymi belkami")]
+    CzewrwonyPasCzarnaBelka3,
+}
+public enum UczniowskieSeniorskieOd13RokuŻycia
+{
+    [Display(Name = "10 cup - biały pas")]
+    BiałyPas = 1,
+    [Display(Name = "9 cup - biały pas z żółtą belka")]
+    BiałyPasŻółtaBelka,
+    [Display(Name = "8 cup - żółty pas")]
+    ŻółtyPas,
+    [Display(Name = "7 cup - żółty pas z zieloną belką")]
+    ŻółtyPasZielonaBelka,
+    [Display(Name = "6 cup - zielony pas")]
+    ZielnoyPas,
+    [Display(Name = "5 cup - zielony pas z niebieską belką")]
+    ZielonyPasNiebieskaBelka,
+    [Display(Name = "4 cup - niebieski pas")]
+    NiebieskiPas,
+    [Display(Name = "3 cup - niebieski pas z czerwoną belką")]
+    NiebieskiPasCzerwonaBelka,
+    [Display(Name = "2 cup - czerwony pas")]
+    CzewrwonyPas,
+    [Display(Name = "1 cup - czerwony pas z czarną belką")]
+    CzewrwonyPasCzarnaBelka
+}
+
 
 public enum KickBoxingAgeCategories
 {

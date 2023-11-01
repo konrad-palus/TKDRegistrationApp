@@ -36,7 +36,7 @@ namespace TKDRegistrationApp.Models.Entities
         public string PosterUrl { get; set; } = string.Empty;
         [DisplayName("Lokalny adres pliku załączonego plakatu")]
         public string PosterLocalFile { get; set; } = string.Empty;    
-        public ICollection<Registration> Registrations { get; set; } = new List<Registration>();
+        public ICollection<CompetitionRegistration> Registrations { get; set; } = new List<CompetitionRegistration>();
         public ICollection<Category> Categories { get; set; } = new List<Category>();
     }
 }

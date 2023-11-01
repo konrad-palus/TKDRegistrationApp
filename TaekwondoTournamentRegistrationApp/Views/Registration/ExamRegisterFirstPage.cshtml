@@ -1,0 +1,175 @@
+﻿@using TaekwondoTournamentRegistrationApp.Models.RequestModels;
+@model ExamRegistrationFirstPageRequestModel
+ <h1 class="text-white text-center mt-4 mb-4">Zapisz się na egzamin</h1>
+<div class="registration-container">
+    @if (ViewBag.Message != null)
+    {
+        <div class="w-100 mt-4">
+            <h5 class="text-center" style="color:red; margin-left:auto;">@ViewBag.Message</h5>
+        </div>
+    }
+    @if (Model.PosterUrl != null && Model.PosterUrl != string.Empty)
+    {
+        <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
+            <h5>@Model.ExamName @Model.ExamDate.ToString("g")</h5>
+            <div class="PosterImgContainerBig" style="background-image: url('@Model.PosterUrl')"></div>
+        </div>
+    }
+    else
+    {
+         <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
+            <h5>@Model.ExamName @Model.ExamDate.ToString("g")</h5>
+            <img class="PosterImgContainerBig" src="/CompetitionPosters/@Model.PosterLocalFile" />
+        </div>
+    }
+    <hr />
+    <form asp-action="ExamRegisterFirstPage" id="RegisterForm">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group mt-2">
+            <label asp-for="FirstName" class="control-label"></label>
+            <input asp-for="FirstName" class="form-control" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="LastName" class="control-label"></label>
+            <input asp-for="LastName" class="form-control" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="Email" class="control-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="ClubName" class="control-label"></label>
+            <input asp-for="ClubName" class="form-control" />
+            <span asp-validation-for="ClubName" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="Age" class="control-label"></label>
+            <input asp-for="Age" onkeydown="return event.keyCode !== 69" class="form-control" type="number">
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+       
+        <input type="hidden" asp-for="ExamId" value="@Model.ExamId" />
+        <input type="hidden" asp-for="ExamName"  value="@Model.ExamName" />
+        <input type="hidden" asp-for="ExamDate"  value="@Model.ExamDate" />
+        <input type="hidden" asp-for="RegistrationDeadline"  value="@Model.RegistrationDeadline" />
+        <input type="hidden" asp-for="PosterUrl" value="@Model.PosterUrl" />
+        <input type="hidden" asp-for="PosterLocalFile"  value="@Model.PosterLocalFile" />
+        <div class="form-group form-check-inline mt-2">
+            <label for="rodoCheckbox" class="control-label mt-3 mb-3">
+                <input type="checkbox" class="form-check-input" style="font-size:1.4rem;" asp-for="RodoAccepted" id="rodoCheckbox" />
+                &nbsp; Oświadczam, iż przeczytałem/am i akceptuję
+                <a style="color:white" asp-action="ViewRodoRegulations">zasady RODO</a>.
+                 <br /><span asp-validation-for="RodoAccepted" class="text-danger"></span>
+            </label>
+        </div>
+        <div class="form-group mt-3 mb-4">
+            <button type="submit" class="RegisterToCompetitionButton w-100">Przejdź dalej</button>
+        </div>
+    </form>
+    <h4 class="text-center mb-4 mt-4">Do końca zapisów pozostało</h4>
+    <div class="countdown-wrapper mb-4">
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlinedays"></span>
+            </div>
+            <div class="countdown-text">Dni</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlinehours"></span>
+            </div>
+            <div class="countdown-text">Godzin</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlineminutes"></span>
+            </div>
+            <div class="countdown-text">Minut</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlineseconds"></span>
+            </div>
+            <div class="countdown-text">Sekund</div>
+        </div>
+    </div>
+
+    <h4 class="text-center mb-4 mt-4">Do wydarzenia pozostało</h4>
+    <div class="countdown-wrapper mb-4">
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="days"></span>
+            </div>
+            <div class="countdown-text">Dni</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="hours"></span>
+            </div>
+            <div class="countdown-text">Godzin</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="minutes"></span>
+            </div>
+            <div class="countdown-text">Minut</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="seconds"></span>
+            </div>
+            <div class="countdown-text">Sekund</div>
+        </div>
+    </div>
+    <p class="event-status"></p>
+</div>
+<script>
+    var countDownDate = new Date("@Model.ExamDate.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
+    var x = setInterval(function () {
+        var now = new Date().getTime();
+        var distance = countDownDate - now;
+
+        if (distance < 0) {
+            document.querySelector(".countdown-wrapper").style.display = "none";
+        }
+
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+        document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+
+        if (distance < 0) {
+            clearInterval(x);
+            document.querySelector(".registration-container p").innerHTML = "Zawody już się odbyły";
+        }
+    }, 1000);
+
+     var countDownDateToDeadline = new Date("@Model.RegistrationDeadline.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
+    var y = setInterval(function () {
+        var now = new Date().getTime();
+        var distance = countDownDateToDeadline - now;
+
+        if (distance < 0) {
+            document.querySelector(".countdown-wrapper").style.display = "none";
+        }
+
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("Deadlinedays").innerHTML = days.toString().padStart(2, '0');
+        document.getElementById("Deadlinehours").innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById("Deadlineminutes").innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById("Deadlineseconds").innerHTML = seconds.toString().padStart(2, '0');
+
+    }, 1000);
+</script>

@@ -269,8 +269,13 @@ body {
     border-radius: 1rem;
     padding: 1rem;
 }
-.ManagePosterContainer{
-    margin-right:1rem;
+.ManagePosterContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
 }
 .ManageButtonsContainer {
     display: flex;

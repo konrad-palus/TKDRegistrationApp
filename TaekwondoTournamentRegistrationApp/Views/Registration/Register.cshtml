@@ -1,6 +1,6 @@
 ﻿@using TKDRegistrationApp.Models.RequestModels;
 @model RegistrationRequestModel
- <h1 class="text-white text-center mt-4 mb-4">Zapisz się na zawody</h1>
+<h1 class="text-white text-center mt-4 mb-4">Zapisz się na zawody</h1>
 <div class="registration-container">
     @if (ViewBag.Message != null)
     {
@@ -11,14 +11,14 @@
     @if (Model.PosterUrl != null && Model.PosterUrl != string.Empty)
     {
         <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
-            <h5>@Model.CompetitionName @Model.CompetitionDate.ToShortDateString()</h5>
+            <h5>@Model.CompetitionName @Model.CompetitionDate.ToString("g")</h5>
             <div class="PosterImgContainerBig" style="background-image: url('@Model.PosterUrl')"></div>
         </div>
     }
     else
     {
-         <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
-            <h5>@Model.CompetitionName @Model.CompetitionDate.ToShortDateString()</h5>
+        <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
+            <h5>@Model.CompetitionName @Model.CompetitionDate.ToString("g")</h5>
             <img class="PosterImgContainerBig" src="/CompetitionPosters/@Model.PosterLocalFile" />
         </div>
     }
@@ -66,42 +66,32 @@
             <input asp-for="Height" onkeydown="return event.keyCode !== 69" class="form-control" type="number">
             <span asp-validation-for="Height" class="text-danger"></span>
         </div>
-        @if (Model.CompetitionType == CompetitionType.Egzamin)
-        {
-            <div class="form-group mt-2">
-                <label asp-for="Level" class="control-label"></label>
-                <input asp-for="Level" onkeydown="return event.keyCode !== 69" class="form-control" type="number">
-                <span asp-validation-for="Level" class="text-danger"></span>
-            </div>
-        }else
-        {
-            <div class="form-group mt-2">
-                <label asp-for="AgeCategory" class="control-label"></label>
-                <br />
-                @if (Model.CompetitionType == CompetitionType.Taekwondo)
-                {
-                    <select asp-for="AgeCategory" asp-items="Html.GetEnumSelectList<TaekwondoAgeCategories>()" class="selectpicker w-100"></select>
-                }
-                else if (Model.CompetitionType == CompetitionType.Kickboxing)
-                {
-                    <select asp-for="AgeCategory" asp-items="Html.GetEnumSelectList<KickBoxingAgeCategories>()" class="selectpicker w-100"></select>
-                }
-                <span asp-validation-for="AgeCategory" class="text-danger"></span>
-            </div>
-            <div class="form-group mt-2">
-                <label asp-for="Categories" class="control-label"></label>
-                <br />
-                @if (Model.CompetitionType == CompetitionType.Taekwondo)
-                {
-                    <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>()" class="selectpicker w-100"></select>
-                }
-                else if (Model.CompetitionType == CompetitionType.Kickboxing)
-                {
-                    <select asp-for="Categories" asp-items="Html.GetEnumSelectList<KickBoxingCategories>()" class="selectpicker w-100" multiple></select>
-                }
-                <span asp-validation-for="Categories" class="text-danger"></span>
-            </div>
-        }
+        <div class="form-group mt-2">
+            <label asp-for="AgeCategory" class="control-label"></label>
+            <br />
+            @if (Model.CompetitionType == CompetitionType.Taekwondo)
+            {
+                <select asp-for="AgeCategory" asp-items="Html.GetEnumSelectList<TaekwondoAgeCategories>()" class="selectpicker w-100"></select>
+            }
+            else if (Model.CompetitionType == CompetitionType.Kickboxing)
+            {
+                <select asp-for="AgeCategory" asp-items="Html.GetEnumSelectList<KickBoxingAgeCategories>()" class="selectpicker w-100"></select>
+            }
+            <span asp-validation-for="AgeCategory" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="Categories" class="control-label"></label>
+            <br />
+            @if (Model.CompetitionType == CompetitionType.Taekwondo)
+            {
+                <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>()" class="selectpicker w-100"></select>
+            }
+            else if (Model.CompetitionType == CompetitionType.Kickboxing)
+            {
+                <select asp-for="Categories" asp-items="Html.GetEnumSelectList<KickBoxingCategories>()" class="selectpicker w-100" multiple></select>
+            }
+            <span asp-validation-for="Categories" class="text-danger"></span>
+        </div>
         <input type="hidden" asp-for="CompetitionId" class="form-control" value="@Model.CompetitionId" />
         <input type="hidden" asp-for="CompetitionType" class="form-control" value="@Model.CompetitionType" />
         <input type="hidden" asp-for="CompetitionName" class="form-control" value="@Model.CompetitionName" />
@@ -114,7 +104,7 @@
                 <input type="checkbox" class="form-check-input" style="font-size:1.4rem;" asp-for="RodoAccepted" id="rodoCheckbox" />
                 &nbsp; Oświadczam, iż przeczytałem/am i akceptuję
                 <a style="color:white" asp-action="ViewRodoRegulations">zasady RODO</a>.
-                 <br /><span asp-validation-for="RodoAccepted" class="text-danger"></span>
+                <br /><span asp-validation-for="RodoAccepted" class="text-danger"></span>
             </label>
         </div>
         <div class="form-group mt-3 mb-4">

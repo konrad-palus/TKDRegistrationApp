@@ -1,6 +1,7 @@
 ﻿using CsvHelper;
 using CsvHelper.Configuration;
 using System.Globalization;
+using TaekwondoTournamentRegistrationApp.Models.Entities;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TKDRegistrationApp.Models.Entities;
 
@@ -10,9 +11,9 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
     {
         private string _filePath = "wwwroot\\";
 
-        public string SaveRegistrationsToCsvFile(IEnumerable<Registration> registrations, string competitionName)
+        public string SaveCompetitionRegistrationsToCsvFile(IEnumerable<CompetitionRegistration> registrations, string competitionName)
         {
-            _filePath += $"zapisy-{competitionName}-{DateTime.Now.ToShortDateString()}.csv";
+            _filePath += $"zapisy-{competitionName}-{DateTime.Now.ToString("g")}.csv";
             if (File.Exists(_filePath))
             {
                 File.Delete(_filePath );
@@ -30,9 +31,9 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
             return _filePath;
         }
 
-        private CsvRecord MapRegistrationToCsvRecord(Registration registration)
+        private CsvCompetitionRegistrationRecord MapRegistrationToCsvRecord(CompetitionRegistration registration)
         {
-            return new CsvRecord
+            return new CsvCompetitionRegistrationRecord
             {
                 RodzajZawodow = registration.Competition.CompetitionType,
                 Imie = registration.FirstName,
@@ -68,7 +69,12 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
             };
         }
 
-        private class CsvRecord
+        public string SaveExamRegistrationsToCsvFile(IEnumerable<ExamRegistration> registrations, string examName)
+        {
+            throw new NotImplementedException(); //  TODO TR 
+        }
+
+        private class CsvCompetitionRegistrationRecord
         {
             public CompetitionType RodzajZawodow { get; set; }
             public string Imie { get; set; }
@@ -81,6 +87,17 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
             public string NazwaKlubu { get; set; }
             public string Kategoria { get; set; }
             public string KategoriaWiekowa { get; set; }
+        }
+
+        private class CsvExamRegistrationRecord
+        {
+            public string Imie { get; set; }
+            public string Nazwisko { get; set; }
+            public string Wiek { get; set; }
+            public string Plec { get; set; }
+            public string Email { get; set; }
+            public string NazwaKlubu { get; set; }
+            // tutraj jakies okreslenie jaki stopien i na ktory celuje zdawac
         }
     }
 }

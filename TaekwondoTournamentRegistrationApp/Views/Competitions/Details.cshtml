@@ -6,8 +6,6 @@
     ViewData["Title"] = "Details";
 }
 
-
-
 <section class="CompetitionSection">
     <container class="CompetitionContainer">
         @if (TempData["Message"] != null)
@@ -19,7 +17,7 @@
         <h1 class="text-white">Szczegóły :</h1>
         <div class="CompetitionManageViewCard">
             <div class="CompetitionTitleBlock">
-                <h4 class="text-white">@Model.Competition.CompetitionName - @Model.Competition.CompetitionDate.ToShortDateString()</h4>
+                <h4 class="text-white">@Model.Competition.CompetitionName - @Model.Competition.CompetitionDate.ToString("g")</h4>
             </div>
             <div class="ManageInnerContainer">
                 <div class="ManagePosterContainer">

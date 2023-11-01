@@ -37,7 +37,10 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Registration" asp-action="Index">Zapisy na Zawody</a>
+                            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Registration" asp-action="Index">Zapisy</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="About" asp-action="Index">Klub Mistral</a>
                         </li>
                     </ul>
                     <partial name="_LoginPartial" />
@@ -58,7 +61,7 @@
                 </div>
                 <div style="padding:1rem;">
                      <div class="FooterContentInfoContainer">
-                        <h4 class="FooterTitleHeader" style="">System Rejestracji Zawodników KS Mistral @DateTime.Now.Year</h4>
+                        <h4 class="FooterTitleHeader" style="">System Rejestracji Zawodników KS Mistral</h4>
                         <h4 style="margin-top:0; margin-bottom:0.3rem;">Kontakt</h4>
                         <p style="margin: 0.2rem 0;"><strong>Krzysztof Wiśniewski</strong></p>
                         <p style="margin: 0.2rem 0;">Prezes Klubu Sportowego Mistral</p>
@@ -72,12 +75,12 @@
                 @* <p style="margin: 0.2rem 0;"><a style="color:white" href="http://www.mistralcamp.pl">www.mistralcamp.pl</a></p> *@
                 @if(UserManager.Users.Any())
                 {
-                    <p style="color:grey">- Realizacja Code Blue Solutions -</p>
+                    <p style="color:grey">- Realizacja Code Blue Solutions @DateTime.Now.Year -</p>
                     <a style="color:grey;margin-top:3rem;text-decoration:none"  asp-area="Identity" asp-page="/Account/Login">Administracja</a>
                 }
                 else
                 {
-                    <p style="color:grey">- Realizacja Code Blue Solutions -</p>
+                    <p style="color:grey">- Realizacja Code Blue Solutions @DateTime.Now.Year -</p>
                     <a style="color:white;margin-top:3rem;text-decoration:none" asp-area="Identity" asp-page="/Account/Register">Załóż konto Administratora</a>
                 }
              </div>

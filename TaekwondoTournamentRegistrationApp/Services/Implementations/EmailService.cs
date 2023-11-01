@@ -29,7 +29,7 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
 
             if (!attachmentFilePath.IsNullOrEmpty())
             {
-                builder.Attachments.Add(attachmentFilePath).ContentId = $"Lista Zawodników {DateTime.Now.ToShortDateString()}.csv";
+                builder.Attachments.Add(attachmentFilePath).ContentId = $"Lista Zawodników {DateTime.Now.ToString("g")}.csv";
             }
             message.Body = builder.ToMessageBody();
 
