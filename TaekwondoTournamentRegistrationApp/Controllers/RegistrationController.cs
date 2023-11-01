@@ -70,6 +70,10 @@ namespace TKDRegistrationApp.Controllers
         [HttpPost]
         public async Task<IActionResult> RegisterAsync(RegistrationRequestModel requestModel)
         {
+            requestModel.Level = requestModel.CompetitionType == CompetitionType.Egzamin ? requestModel.Level : 0;
+            requestModel.AgeCategory = requestModel.CompetitionType == CompetitionType.Egzamin ? "egzamin" : requestModel.AgeCategory;
+            requestModel.CategoryId = requestModel.CompetitionType == CompetitionType.Egzamin ? 1 : requestModel.CategoryId;
+
             if (ModelState.IsValid && DateTime.Now < requestModel.RegistrationDeadline)
             {
                 var competition = await _context.Competitions.FindAsync(requestModel.CompetitionId) ?? throw new Exception("Zawody nie znalezione");
@@ -94,7 +98,7 @@ namespace TKDRegistrationApp.Controllers
                         {
                             _context.Registrations.Add(new Registration()
                             {
-                                CategoryId = categoryId,
+                                CategoryId = requestModel.CategoryId,
                                 ClubName = requestModel.ClubName,
                                 CompetitionId = requestModel.CompetitionId,
                                 Email = requestModel.Email,
@@ -106,6 +110,7 @@ namespace TKDRegistrationApp.Controllers
                                 Age = requestModel.Age,
                                 Gender = requestModel.Gender,
                                 RodoAccepted = requestModel.RodoAccepted,
+                                Poziom = requestModel.Level
                             });
                             successfulRegistrationCategoryIds.Add(categoryId);
                         }

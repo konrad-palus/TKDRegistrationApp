@@ -37,6 +37,7 @@ namespace TKDRegistrationApp.Models.Entities
         public int CompetitionId { get; set; }
         public Competition Competition { get; set; }
         public bool RodoAccepted { get; set; } = false;
+        public int Poziom { get; set; }
 
     }
 }

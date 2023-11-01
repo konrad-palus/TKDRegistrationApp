@@ -64,5 +64,7 @@ namespace TKDRegistrationApp.Models.RequestModels
 
         public string PosterUrl { get; set; }
         public string PosterLocalFile { get; set; }
+        [DisplayName("Cup ")]
+        public int Level { get; set; }
     }
 }
