@@ -1,0 +1,169 @@
+﻿@using TKDRegistrationApp.Models.RequestModels;
+@model RegistrationRequestModel
+<h1 class="text-white text-center mt-4 mb-4">Zapisz się na zawody</h1>
+<div class="registration-container">
+    @if (ViewBag.Message != null)
+    {
+        <div class="w-100 mt-4">
+            <h5 class="text-center" style="color:red; margin-left:auto;">@ViewBag.Message</h5>
+        </div>
+    }
+    @if (Model.PosterUrl != null && Model.PosterUrl != string.Empty)
+    {
+        <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
+            <h5>@Model.CompetitionName @Model.CompetitionDate.ToShortDateString()</h5>
+            <div class="PosterImgContainerBig" style="background-image: url('@Model.PosterUrl')"></div>
+        </div>
+    }
+    else
+    {
+        <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
+            <h5>@Model.CompetitionName @Model.CompetitionDate.ToShortDateString()</h5>
+            <img class="PosterImgContainerBig" src="/CompetitionPosters/@Model.PosterLocalFile" />
+        </div>
+    }
+    <hr />
+    <form asp-action="RegisterSecondPage" method="post" id="RegisterForm">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+
+
+
+        <div class="form-group mt-2">
+            <label asp-for="Categories" class="control-label"></label>
+            <br />
+            @if (Model.CompetitionType == CompetitionType.Taekwondo)
+            {
+                @if (Convert.ToInt32(Model.AgeCategory) == (int)TaekwondoAgeCategories.DzieckoMłodsze)
+                {
+                    <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>()" class="selectpicker w-100"></select>
+                }
+                else
+                {
+                    <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>().Skip(1)" class="selectpicker w-100"></select>
+                }
+
+            }
+            else
+            {
+                <select asp-for="Categories" asp-items="Html.GetEnumSelectList<KickBoxingCategories>()" class="selectpicker w-100"></select>
+            }
+            <span asp-validation-for="Categories" class="text-danger"></span>
+        </div>
+
+        @if (Model.CompetitionType == CompetitionType.Taekwondo)
+        {
+            <div class="form-group mt-2">
+                <label asp-for="HeightCategory" class="control-label"></label>
+                <br />
+                <select asp-for="HeightCategory" asp-items="Html.GetEnumSelectList<TaekwondoHeightCategories>()" class="selectpicker w-100"></select>
+                <span asp-validation-for="HeightCategory" class="text-danger"></span>
+            </div>
+        }
+
+        @if (Model.CompetitionType == CompetitionType.Kickboxing)
+        {
+            <div class="form-group mt-2">
+                <label asp-for="WeightCategory" class="control-label"></label>
+                <br />
+                @if (Convert.ToInt32(Model.FightType) == (int)FightType.Ring)
+                {
+                    @if ((Convert.ToInt32(Model.Gender) == (int)Gender.Kobieta))
+                    {
+                        switch (Convert.ToInt32(Model.AgeCategory))
+                        {
+                            case (int)KickBoxingAgeCategories.Juniorzy:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickboxingJuniorRingWomanWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                            default:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickboxingOlderJuniorAndYouthAndSeniorsRingWomanWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                        }
+
+                    }
+                    else
+                    {
+                        switch (Convert.ToInt32(Model.AgeCategory))
+                        {
+                            case (int)KickBoxingAgeCategories.Juniorzy:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickboxingRingJuniorMenWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                            default:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickboxingRingOlderJuniorAndYouthAndSeniorsMenWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                        }
+                    }
+                }
+                else
+                {
+                    @if ((Convert.ToInt32(Model.Gender) == (int)Gender.Kobieta))
+                    {
+                        switch (Convert.ToInt32(Model.AgeCategory))
+                        {
+                            case (int)KickBoxingAgeCategories.Dzieci:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickBoxingMatChildrenWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                            case (int)KickBoxingAgeCategories.KadeciMlodsi:
+                            case (int)KickBoxingAgeCategories.KadetStarszy:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickboxingMatYoungerCadetsWomansAndOlderCadetsWomansWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                            case (int)KickBoxingAgeCategories.Juniorzy:
+                            case (int)KickBoxingAgeCategories.Mlodziezowcy:
+                            case (int)KickBoxingAgeCategories.Seniorzy:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickBoxingMatJuniorsWomenAndYouthWomenAndSeniorsWomenWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                            default:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickBoxingMatVeteransWomanWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        switch (Convert.ToInt32(Model.AgeCategory))
+                        {
+                            case (int)KickBoxingAgeCategories.Dzieci:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickBoxingMatChildrenWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                            case (int)KickBoxingAgeCategories.KadeciMlodsi:
+                            case (int)KickBoxingAgeCategories.KadetStarszy:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickboxingMatYoungerCadetsMensAndOlderCadetsMensWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                            case (int)KickBoxingAgeCategories.Juniorzy:
+                            case (int)KickBoxingAgeCategories.Mlodziezowcy:
+                            case (int)KickBoxingAgeCategories.Seniorzy:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickBoxingMatJuniorsMensAndYouthMensAndSeniorsMensWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                            default:
+                                <select asp-for="WeightCategory" asp-items="Html.GetEnumSelectList<KickBoxingMatVeteransWeightCategories>()" class="selectpicker w-100"></select>
+                                break;
+                        }
+                    }
+                }
+                
+                <span asp-validation-for="AgeCategory" class="text-danger"></span>
+            </div>
+        }
+
+        <input type="hidden" asp-for="CompetitionId" class="form-control" value="@Model.CompetitionId" />
+        <input type="hidden" asp-for="CompetitionType" class="form-control" value="@Model.CompetitionType" />
+        <input type="hidden" asp-for="CompetitionName" class="form-control" value="@Model.CompetitionName" />
+        <input type="hidden" asp-for="CompetitionDate" class="form-control" value="@Model.CompetitionDate" />
+        <input type="hidden" asp-for="RegistrationDeadline" class="form-control" value="@Model.RegistrationDeadline" />
+        <input type="hidden" asp-for="PosterUrl" class="form-control" value="@Model.PosterUrl" />
+        <input type="hidden" asp-for="FirstName" class="form-control" value="@Model.FirstName" />
+        <input type="hidden" asp-for="LastName" class="form-control" value="@Model.LastName" />
+        <input type="hidden" asp-for="Gender" class="form-control" value="@Model.Gender" />
+        <input type="hidden" asp-for="FightType" class="form-control" value="@Model.FightType" />
+        <input type="hidden" asp-for="Email" class="form-control" value="@Model.Email" />
+        <input type="hidden" asp-for="ClubName" class="form-control" value="@Model.ClubName" />
+        <input type="hidden" asp-for="Age" class="form-control" value="@Model.Age" />
+        <input type="hidden" asp-for="Weight" class="form-control" value="@Model.Weight" />
+        <input type="hidden" asp-for="Height" class="form-control" value="@Model.Height" />
+        <input type="hidden" asp-for="AgeCategory" class="form-control" value="@Model.AgeCategory" />
+        <input type="hidden" asp-for="RodoAccepted" class="form-control" value="@Model.RodoAccepted" />
+
+        <div class="form-group mt-3 mb-4">
+            <button type="submit" class="RegisterToCompetitionButton w-100">Zapisz się</button>
+        </div>
+    </form>
+</div>
