@@ -4,25 +4,41 @@
 <section class="CompetitionSection">
     <container class="CompetitionContainer" style="display:flex;flex-direction:column;justify-content:center;justify-items:center;align-content:center;align-items:center">
         
-        @if (Model.IsPositive) //TODO TR zrobić podział na wracanie do zapisu na zawody i na egzamin
+        @if (Model.IsPositive)
         {
             <h1 class="mb-3 text-center" style="color:lawngreen">Sukces</h1>
             <h4 class="text-white" style="text-align:justify">@Html.Raw(Model.Message)</h4>
             <hr />
-
-            <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@ViewBag.CompetitionId" method="get">
-                <div class="CompetitionCardInner">
-                    <div class="DescriptionAndRegisterBtnContainer">
-                        <input type="hidden" value="@ViewBag.CompetitionId" name="competitionId" />
-                        <button type="submit" class="RegisterToCompetitionButton w-100 mt-4">
-                            Zarejestruj kolejnego uczestnika
-                        </button>
-                        <div class="mt-4">
-                            <a asp-action="Index" class="btn w-100 BackButton">Wróć do wszystkich wydarzeń</a>
+            if(ViewBag.CompetitionId != null)
+            {
+                <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@ViewBag.CompetitionId" method="get">
+                    <div class="CompetitionCardInner">
+                        <div class="DescriptionAndRegisterBtnContainer">
+                            <button type="submit" class="RegisterToCompetitionButton w-100 mt-4">
+                                Zarejestruj kolejnego uczestnika
+                            </button>
+                            <div class="mt-4">
+                                <a asp-action="Index" class="btn w-100 BackButton">Wróć do wszystkich wydarzeń</a>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </form>
+                </form>
+            }
+            if (ViewBag.ExamId != null)
+            {
+                <form class="OpenRegistrationPageForm" asp-action="ExamRegister" asp-controller="Registration" asp-route-Id="@ViewBag.ExamId" method="get">
+                    <div class="CompetitionCardInner">
+                        <div class="DescriptionAndRegisterBtnContainer">
+                            <button type="submit" class="RegisterToCompetitionButton w-100 mt-4">
+                                Zarejestruj kolejnego uczestnika
+                            </button>
+                            <div class="mt-4">
+                                <a asp-action="Index" class="btn w-100 BackButton">Wróć do wszystkich wydarzeń</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            }
         }
         else
         {

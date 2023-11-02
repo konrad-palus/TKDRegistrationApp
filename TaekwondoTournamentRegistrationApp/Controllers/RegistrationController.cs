@@ -107,6 +107,7 @@ namespace TKDRegistrationApp.Controllers
         {
             if (ModelState.IsValid)
             {
+                ViewBag.ExamId = model.ExamId;
                 if (!_context.ExaminationRegistrations.Where(x => x.ExamId == model.ExamId)
                     .Any(x => x.FirstName == model.FirstName
                     && x.LastName == model.LastName

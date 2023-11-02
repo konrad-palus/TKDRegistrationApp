@@ -24,7 +24,6 @@ namespace TaekwondoTournamentRegistrationApp.Models.Entities
         [DisplayName("Informuj zawodników o odwołaniu zawodów przy usunięciu przed przewidzianą datą wydarzenia")]
         public bool SendEventCancellationNotificationUponCompetitionDeletionPriorToEventDate { get; set; }
 
-
         [Required]
         [DisplayName("Informuj zawodników o zmianie daty egzaminu")]
         public bool SendExamDateChangedEmailNotification { get; set; }
