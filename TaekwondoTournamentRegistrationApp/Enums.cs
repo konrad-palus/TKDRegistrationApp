@@ -20,6 +20,7 @@ public enum CompetitionMode
 }
 
 // EXAMS
+
 public enum UczniowskieMłodzieżowe
 {
     [Display(Name = "10 cup - biały pas")]
@@ -55,13 +56,13 @@ public enum UczniowskieMłodzieżowe
     [Display(Name = "3.3 cup - niebieski pas z trzema czerwonymi belkami")]
     NiebieskiPasCzerwonaBelka3,
     [Display(Name = "2 cup - czerwony pas")]
-    CzewrwonyPas,
-    [Display(Name = "1 cup - czerwony pas z czarną belką")]
-    CzewrwonyPasCzarnaBelka,
-    [Display(Name = "1 cup - czerwony pas z dwiema czarnymi belkami")]
-    CzewrwonyPasCzarnaBelka2,
-    [Display(Name = "1 cup - czerwony pas z trzema czarnymi belkami")]
-    CzewrwonyPasCzarnaBelka3,
+    CzerwonyPas,
+    [Display(Name = "1.1 cup - czerwony pas z czarną belką")]
+    CzerwonyPasCzarnaBelka,
+    [Display(Name = "1.2 cup - czerwony pas z dwiema czarnymi belkami")]
+    CzerwonyPasCzarnaBelka2,
+    [Display(Name = "1.3 cup - czerwony pas z trzema czarnymi belkami")]
+    CzerwonyPasCzarnaBelka3,
 }
 public enum UczniowskieSeniorskieOd13RokuŻycia
 {

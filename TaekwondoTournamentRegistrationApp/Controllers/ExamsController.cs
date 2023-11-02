@@ -99,25 +99,25 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
         // GET: Competitions/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.Competitions == null)
+            if (id == null || _context.Exams == null)
             {
                 return NotFound();
             }
 
-            var competition = await _context.Competitions.FindAsync(id);
-            if (competition == null)
+            var exam = await _context.Exams.FindAsync(id);
+            if (exam == null)
             {
                 return NotFound();
             }
-            var viewModel = new CreateCompetitionRequestModel()
+            var viewModel = new CreateExamRequestModel()
             {
-                CompetitionPlaceAddress = competition.CompetitionPlaceAddress,
-                CompetitionDate = competition.CompetitionDate,
-                RegistrationDeadline = competition.RegistrationDeadline,
-                CompetitionName = competition.CompetitionName,
-                Description = competition.Description,
-                PosterUrl = competition.PosterUrl,
-                PosterLocalFile = competition.PosterLocalFile,
+                ExamPlaceAddress = exam.ExamPlaceAddress,
+                ExamDate = exam.ExamDate,
+                RegistrationDeadline = exam.RegistrationDeadline,
+                ExamName = exam.ExamName,
+                Description = exam.Description,
+                PosterUrl = exam.PosterUrl,
+                PosterLocalFile = exam.PosterLocalFile,
             };
             return View(viewModel);
         }
@@ -125,7 +125,7 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
         // POST: Competitions/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ExamName,ExamPlaceAddress,Description,PosterUrl,PosterFile,ExamDate,RegistrationDeadline")] CreateExamRequestModel model)
+        public async Task<IActionResult> Edit(int id, [Bind("ExamName,ExamPlaceAddress,Description,PosterUrl,PosterFile,PosterLocalFile,ExamDate,RegistrationDeadline")] CreateExamRequestModel model)
         {
             if (ModelState.IsValid)
             {
@@ -134,7 +134,7 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
                     var dbExam = await _context.Exams.FindAsync(id) ?? throw new Exception("Egzamin nie odnaleziony");
                     if (model.PosterFile != null)
                     {
-                        var oldLocalFilePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", dbExam.PosterLocalFile);
+                        var oldLocalFilePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", dbExam.PosterLocalFile ?? "x.jpg");
                         if (System.IO.File.Exists(oldLocalFilePath))
                         {
                             System.IO.File.Delete(oldLocalFilePath);
@@ -153,7 +153,7 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
                         var recipients = _context.Registrations.Where(x => x.CompetitionId == id).Select(x => x.Email).ToHashSet();
                         foreach (var registeredParticipant in recipients)
                         {
-                            await _emailService.SendEmailAsync(registeredParticipant, $"Zmiana terminu zawodów {model.ExamName}", $"<p style=\"font-size:1rem;\">Uprzejmie informujemy, że data odbycia się turnieju <strong>{model.ExamName}</strong> uległa zmianie. Aktualny termin to : <strong>{model.ExamDate:g}</strong>.<br> Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.</br></p>{EmailContentProvider.ProvideEmailFooter()}", null);
+                            await _emailService.SendEmailAsync(registeredParticipant, $"Zmiana terminu egzaminu {model.ExamName}", $"<p style=\"font-size:1rem;\">Uprzejmie informujemy, że data odbycia się egzaminu <strong>{model.ExamName}</strong> uległa zmianie. Aktualny termin to : <strong>{model.ExamDate:g}</strong>.<br> Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.</br></p>{EmailContentProvider.ProvideEmailFooter()}", null);
                         }
                     }
                     if (_settings.SendExamAddressChangedEmailNotification
@@ -161,7 +161,7 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
                     {
                         foreach (var registeredParticipant in _context.Registrations.Where(x => x.CompetitionId == id).Select(x => x.Email).ToHashSet())
                         {
-                            await _emailService.SendEmailAsync(registeredParticipant, $"Zmiana miejsca odbycia zawodów {model.ExamName}", $"<p style=\"font-size:1rem;\">Uprzejmie informujemy, że miejsce odbycia się turnieju <strong>{model.ExamName}</strong> uległo zmianie.<br> Aktualny adres to : <strong>{model.ExamPlaceAddress}</strong>.<br> Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.</br></p>{EmailContentProvider.ProvideEmailFooter()}", null);
+                            await _emailService.SendEmailAsync(registeredParticipant, $"Zmiana adresu egzaminu {model.ExamName}", $"<p style=\"font-size:1rem;\">Uprzejmie informujemy, że miejsce odbycia się egzaminu <strong>{model.ExamName}</strong> uległo zmianie.<br> Aktualny adres to : <strong>{model.ExamPlaceAddress}</strong>.<br> Aby dowiedzieć się więcej skontaktuj się z nami poprzez email lub telefon.</br></p>{EmailContentProvider.ProvideEmailFooter()}", null);
                         }
                     }
 
@@ -247,15 +247,16 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SendCurrentCompetitionDataToEmail(int id)
+        public async Task<IActionResult> SendCurrentExamDataToEmail(int id)
         {
             var exam = _context.Exams.Find(id)
                 ?? throw new Exception("Egzamin nie znaleziony");
 
-            var allRegistrationsForCompetition = _context.Registrations
-                .Where(x => x.CompetitionId == id)
+            var allRegistrationsForCompetition = _context.ExaminationRegistrations
+                .Where(x => x.ExamId == id)
                 .ToList();
-            var filePath = _csvService.SaveCompetitionRegistrationsToCsvFile(allRegistrationsForCompetition, exam.ExamName);
+
+            var filePath = _csvService.SaveExamRegistrationsToCsvFile(allRegistrationsForCompetition, exam.ExamName);
             await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Zapisy na egzamin {exam.ExamName}", "Plik zawierający zapisy jest w załączniku", filePath);
             System.IO.File.Delete(filePath);
             TempData["Message"] = "Email z listą rejestracji został wysłany pomyślnie. Sprawdź skrzynkę mailową Konta Administratora.";

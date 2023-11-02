@@ -243,6 +243,7 @@ tinymce.addI18n('pl',{
 "Background color": "Kolor t\u0142a",
 "Custom...": "Niestandardowy...",
 "Custom color": "Kolor niestandardowy",
+"Current Window": "Obecne okno",
 "No color": "Bez koloru",
 "Table of Contents": "Spis tre\u015bci",
 "Show blocks": "Poka\u017c bloki",

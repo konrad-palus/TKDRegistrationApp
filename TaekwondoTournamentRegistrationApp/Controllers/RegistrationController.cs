@@ -57,12 +57,12 @@ namespace TKDRegistrationApp.Controllers
             return View(viewModel);
         }
 
+        // EXAMS
 
-        // EXAMS 
         [HttpGet]
         public IActionResult ExamRegister(int id)
         {
-            var exam = _context.Exams.FirstOrDefault(x => x.Id == id) 
+            var exam = _context.Exams.Find(id) 
                 ?? throw new Exception("Egzamin nie znaleziony");
 
             return View("ExamRegisterFirstPage", new ExamRegistrationFirstPageRequestModel()
@@ -107,24 +107,40 @@ namespace TKDRegistrationApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.ExaminationRegistrations.Add(new ExamRegistration
+                if (!_context.ExaminationRegistrations.Where(x => x.ExamId == model.ExamId)
+                    .Any(x => x.FirstName == model.FirstName
+                    && x.LastName == model.LastName
+                    && x.ClubName == model.ClubName
+                    && x.TargetedBeltLevel == model.TargetedBeltLevel))
                 {
-                    ClubName = model.ClubName,
-                    ExamId = model.ExamId,
-                    Email = model.Email,
-                    FirstName = model.FirstName,
-                    LastName = model.LastName,
-                    TargetedBeltLevel = model.TargetedBeltLevel,
-                    CurrentBeltLevel = model.CurrentBeltLevel,
-                });
-                _context.SaveChanges();
+                    _context.ExaminationRegistrations.Add(new ExamRegistration
+                    {
+                        ClubName = model.ClubName,
+                        ExamId = model.ExamId,
+                        Email = model.Email,
+                        Age = model.Age,
+                        FirstName = model.FirstName,
+                        LastName = model.LastName,
+                        TargetedBeltLevel = model.TargetedBeltLevel,
+                        CurrentBeltLevel = model.CurrentBeltLevel,
+                    });
+                    _context.SaveChanges();
 
-                _emailService.SendEmailAsync(model.Email, "Potwierdzenie rejestracji na egzamin",$"< h3 class=\"mb-2\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszego egzaminu,&nbsp;{model.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{model.ExamName}</strong>.<br>Twoja rejestracja obejmuje stopień egzaminu: {model.TargetedBeltLevel}</strong><br><br>Termin egzaminu to: <strong>{model.ExamDate.ToString("g")}</strong>. <br>Adres egzaminu to: <strong>{model.ExamPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
-                return View("Result", new ResultMessageViewModel()
+                    _emailService.SendEmailAsync(model.Email, "Potwierdzenie rejestracji na egzamin", $"<h3 style=\"margin-bottom:2rem;\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszego egzaminu,&nbsp;{model.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{model.ExamName}</strong>.<br>Twoja rejestracja obejmuje stopień egzaminu: <br><strong>{model.TargetedBeltLevel}</strong><br><br>Termin egzaminu to: <strong>{model.ExamDate.ToString("g")}</strong>. <br>Adres egzaminu to: <strong>{model.ExamPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
+                    return View("Result", new ResultMessageViewModel()
+                    {
+                        IsPositive = true,
+                        Message = $"<p>{model.FirstName} {model.LastName} zapisał/a się pomyślnie na egzamin : <br><br> {model.ExamName}<br> <br> Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
+                    });
+                }
+                else
                 {
-                    IsPositive = true,
-                    Message = $"<p>{model.FirstName} {model.LastName} zapisał/a się pomyślnie na egzamin : <br><br> {model.ExamName}<br> <br> Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
-                });
+                    return View("Result", new ResultMessageViewModel()
+                    {
+                        IsPositive = false,
+                        Message = $"<p>{model.FirstName} {model.LastName} jest już zapisany/a na <br><br> {model.ExamName}<br> na stopień {model.TargetedBeltLevel} <br> Rejestracja została pominięta.</p>"
+                    });
+                }
             }
             return View("ExamRegisterSecondPage", model);
         }

@@ -1,8 +1,10 @@
 ﻿using CsvHelper;
 using CsvHelper.Configuration;
+using NuGet.Versioning;
 using System.Globalization;
 using TaekwondoTournamentRegistrationApp.Models.Entities;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
+using TaekwondoTournamentRegistrationApp.Services.Static;
 using TKDRegistrationApp.Models.Entities;
 
 namespace TaekwondoTournamentRegistrationApp.Services.Implementations
@@ -13,10 +15,10 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
 
         public string SaveCompetitionRegistrationsToCsvFile(IEnumerable<CompetitionRegistration> registrations, string competitionName)
         {
-            _filePath += $"zapisy-{competitionName}-{DateTime.Now.ToString("g")}.csv";
-            if (File.Exists(_filePath))
+            var fullPath = _filePath + $"zapisy-{competitionName.Replace(' ', '-')}-{DateTime.Now.ToShortDateString()}.csv";
+            if (File.Exists(fullPath))
             {
-                File.Delete(_filePath );
+                File.Delete(fullPath);
             }
 
             var sortedRegistrations = registrations.OrderBy(r => r.AgeCategory)
@@ -24,11 +26,11 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
                 .ThenBy(r => r.Weight)         
                 .ThenBy(r => r.Height);
 
-            using var writer = new StreamWriter(_filePath);
+            using var writer = new StreamWriter(fullPath);
             using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture));
             csv.WriteRecords(sortedRegistrations.Select(MapRegistrationToCsvRecord));
 
-            return _filePath;
+            return fullPath;
         }
 
         private CsvCompetitionRegistrationRecord MapRegistrationToCsvRecord(CompetitionRegistration registration)
@@ -71,7 +73,49 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
 
         public string SaveExamRegistrationsToCsvFile(IEnumerable<ExamRegistration> registrations, string examName)
         {
-            throw new NotImplementedException(); //  TODO TR 
+            var fullPath = _filePath + $"zapisy-{examName.Replace(' ','-')}-{DateTime.Now.ToShortDateString()}.csv";
+
+            var examRegistrationsCsvRows = registrations
+                .OrderBy(x => x.Age)
+                .ThenBy(x => GetOrderOfBeltLevel(x.TargetedBeltLevel))
+                .ToList()
+                .ConvertAll(x => new CsvExamRegistrationRecord(x));
+
+            using var writer = new StreamWriter(fullPath);
+            using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture));
+            csv.WriteRecords(examRegistrationsCsvRows);
+
+            return fullPath;
+        }
+
+        private int GetOrderOfBeltLevel(string beltLevel)
+        {
+            var under13EnumDisplayNames = Enum.GetValues<UczniowskieMłodzieżowe>().ToList().ConvertAll(x => x.GetDisplayName());
+            var over13EnumDisplayNames = Enum.GetValues<UczniowskieSeniorskieOd13RokuŻycia>().ToList().ConvertAll(x => x.GetDisplayName());
+
+            var under13CupOrderDictionary = new Dictionary<string, int>();
+            var over13CupOrderDictionary = new Dictionary<string, int>();
+
+            for (int i = 0; i < under13EnumDisplayNames.Count; i++)
+            {
+                under13CupOrderDictionary.Add(under13EnumDisplayNames[i], i);
+            }
+            for (int i = 0; i < over13CupOrderDictionary.Count; i++)
+            {
+                over13CupOrderDictionary.Add(over13EnumDisplayNames[i], i);
+            }
+            if (under13CupOrderDictionary.ContainsKey(beltLevel))
+            {
+                return under13CupOrderDictionary[beltLevel];
+            }
+            else if (over13CupOrderDictionary.ContainsKey(beltLevel))
+            {
+                return over13CupOrderDictionary[beltLevel];
+            }
+            else
+            {
+                throw new Exception("Belt level not found");
+            }
         }
 
         private class CsvCompetitionRegistrationRecord
@@ -91,13 +135,24 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
 
         private class CsvExamRegistrationRecord
         {
-            public string Imie { get; set; }
+            public string Imię { get; set; }
             public string Nazwisko { get; set; }
-            public string Wiek { get; set; }
-            public string Plec { get; set; }
             public string Email { get; set; }
+            public string Wiek { get; set; }
             public string NazwaKlubu { get; set; }
-            // tutraj jakies okreslenie jaki stopien i na ktory celuje zdawac
+            public string ObecnyStopień { get; set; }
+            public string StopieńEgzaminu { get; set; }
+
+            public CsvExamRegistrationRecord(ExamRegistration registration)
+            {
+                Imię = registration.FirstName;
+                Nazwisko = registration.LastName;
+                Email = registration.Email;
+                Wiek = registration.Age.ToString();
+                NazwaKlubu = registration.ClubName;
+                ObecnyStopień = registration.CurrentBeltLevel;
+                StopieńEgzaminu = registration.TargetedBeltLevel;
+            }
         }
     }
 }

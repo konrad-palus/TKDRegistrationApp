@@ -51,7 +51,7 @@
                 <form asp-action="Edit" method="get" class="mt-2 w-100" asp-route-id="@Model.Exam.Id">
                     <button type="submit" class="btn w-100 EditButton">Edytuj</button>
                 </form>
-                <form class="mt-2 w-100"  asp-action="SendCurrentCompetitionDataToEmail" asp-route-id="@Model.Exam.Id">
+                <form class="mt-2 w-100" asp-action="SendCurrentExamDataToEmail" asp-route-id="@Model.Exam.Id">
                     <button type="submit" class="btn w-100 DetailsButton">Pobierz zgłoszenia</button>
                 </form>
                 <form method="get" class="mt-2 w-100"  asp-action="SendGroupEmail" asp-route-id="@Model.Exam.Id">

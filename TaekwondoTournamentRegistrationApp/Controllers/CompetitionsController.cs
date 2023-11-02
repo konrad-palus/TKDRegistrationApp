@@ -138,7 +138,7 @@ namespace TKDRegistrationApp.Controllers
                     var dbCompetition = await _context.Competitions.FindAsync(id) ?? throw new Exception("Zawody nie odnalezione");
                     if (model.PosterFile != null)
                     {
-                        var oldLocalFilePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", dbCompetition.PosterLocalFile);
+                        var oldLocalFilePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", dbCompetition.PosterLocalFile ?? "X.jpg");
                         if (System.IO.File.Exists(oldLocalFilePath))
                         {
                             System.IO.File.Delete(oldLocalFilePath);
