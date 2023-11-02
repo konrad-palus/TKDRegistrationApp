@@ -156,7 +156,7 @@ namespace TKDRegistrationApp.Controllers
 
             var categoryOptions = new SelectList(competition.Categories, "Id", "FullName");
 
-            var viewModel = new RegistrationRequestModel()
+            var viewModel = new RegistrationFirstPageRequestModel()
             {
                 CompetitionId = competitionId,
                 CompetitionName = competition.CompetitionName,
@@ -167,13 +167,90 @@ namespace TKDRegistrationApp.Controllers
                 PosterLocalFile = competition.PosterLocalFile,
             };
 
-            ViewBag.CategoryOptions = categoryOptions;
+            return View("RegisterFirstPage", viewModel);
+        }
 
-            return View(viewModel);
+
+        [HttpPost]
+        public async Task<IActionResult> RegisterFirstPage(RegistrationFirstPageRequestModel registrationFirstPageRequestModel)
+        {
+            if (ModelState.IsValid && DateTime.Now < registrationFirstPageRequestModel.RegistrationDeadline)
+            {
+                var competition = await _context.Competitions.FindAsync(registrationFirstPageRequestModel.CompetitionId) ?? throw new Exception("Zawody nie znalezione");
+
+                var viewModel = new RegistrationRequestModel()
+                {
+                    CompetitionName = competition.CompetitionName,
+                    CompetitionDate = competition.CompetitionDate,
+                    RegistrationDeadline = competition.RegistrationDeadline,
+                    CompetitionType = competition.CompetitionType,
+                    PosterUrl = competition.PosterUrl,
+                    PosterLocalFile = competition.PosterLocalFile,
+                    ClubName = registrationFirstPageRequestModel.ClubName,
+                    CompetitionId = registrationFirstPageRequestModel.CompetitionId,
+                    Email = registrationFirstPageRequestModel.Email,
+                    FirstName = registrationFirstPageRequestModel.FirstName,
+                    LastName = registrationFirstPageRequestModel.LastName,
+                    Weight = registrationFirstPageRequestModel.Weight,
+                    Height = registrationFirstPageRequestModel.Height,
+                    AgeCategory = registrationFirstPageRequestModel.AgeCategory,
+                    Age = registrationFirstPageRequestModel.Age,
+                    Gender = registrationFirstPageRequestModel.Gender,
+                    RodoAccepted = registrationFirstPageRequestModel.RodoAccepted,
+                    FightType = registrationFirstPageRequestModel.FightType,
+                };
+
+                return View("RegisterSecondPage", viewModel);
+
+            }
+            else
+            {
+                ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
+                return View(registrationFirstPageRequestModel);
+            }
         }
 
         [HttpPost]
-        public async Task<IActionResult> RegisterAsync(RegistrationRequestModel requestModel)
+        public async Task<IActionResult> RegisterSecondPage(RegistrationRequestModel registrationSecondPageRequestModel)
+        {
+            if (ModelState.IsValid && DateTime.Now < registrationSecondPageRequestModel.RegistrationDeadline)
+            {
+                var competition = await _context.Competitions.FindAsync(registrationSecondPageRequestModel.CompetitionId) ?? throw new Exception("Zawody nie znalezione");
+
+                var viewModel = new RegistrationRequestModel()
+                {
+                    CompetitionName = competition.CompetitionName,
+                    CompetitionDate = competition.CompetitionDate,
+                    RegistrationDeadline = competition.RegistrationDeadline,
+                    CompetitionType = competition.CompetitionType,
+                    PosterUrl = competition.PosterUrl,
+                    PosterLocalFile = competition.PosterLocalFile,
+                    FirstName = registrationSecondPageRequestModel.FirstName,
+                    LastName = registrationSecondPageRequestModel.LastName,
+                    Gender = registrationSecondPageRequestModel.Gender,
+                    FightType = registrationSecondPageRequestModel.FightType,
+                    Email = registrationSecondPageRequestModel.Email,
+                    ClubName = registrationSecondPageRequestModel.ClubName,
+                    Age = registrationSecondPageRequestModel.Age,
+                    Weight = registrationSecondPageRequestModel.Weight,
+                    Height = registrationSecondPageRequestModel.Height,
+                    AgeCategory = registrationSecondPageRequestModel.AgeCategory,
+                    CompetitionId = registrationSecondPageRequestModel.CompetitionId,
+                    RodoAccepted = registrationSecondPageRequestModel.RodoAccepted,
+                    Categories = registrationSecondPageRequestModel.Categories,
+                };
+
+                return await RegisterAsync(viewModel);
+
+            }
+            else
+            {
+                ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
+                return View(registrationSecondPageRequestModel);
+            }
+        }
+
+        private async Task<IActionResult> RegisterAsync(RegistrationRequestModel requestModel)
         {
             if (ModelState.IsValid && DateTime.Now < requestModel.RegistrationDeadline)
             {
@@ -186,6 +263,7 @@ namespace TKDRegistrationApp.Controllers
                 foreach (var category in requestModel.Categories)
                 {
                     int categoryId;
+
                     if (int.TryParse(category, out categoryId))
                     {
                         bool isAlreadyRegistered = _context.Registrations
@@ -199,7 +277,7 @@ namespace TKDRegistrationApp.Controllers
                         {
                             _context.Registrations.Add(new CompetitionRegistration()
                             {
-                                CategoryId = requestModel.CategoryId,
+                                CategoryId = categoryId,
                                 ClubName = requestModel.ClubName,
                                 CompetitionId = requestModel.CompetitionId,
                                 Email = requestModel.Email,
@@ -211,13 +289,13 @@ namespace TKDRegistrationApp.Controllers
                                 Age = requestModel.Age,
                                 Gender = requestModel.Gender,
                                 RodoAccepted = requestModel.RodoAccepted,
-                                Poziom = requestModel.Level
                             });
+
                             successfulRegistrationCategoryIds.Add(categoryId);
                         }
                         else
                         {
-                           failedRegistrationCategoryIds.Add(categoryId);
+                            failedRegistrationCategoryIds.Add(categoryId);
                         }
                     }
                 }
@@ -241,7 +319,7 @@ namespace TKDRegistrationApp.Controllers
                         Message = $"<p>{genderSpecificSuccessMessageBeginning} na turniej : <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}.<br><hr /> </p><p style\"font-size:0.8rem;font-weight:400;\">Rejestracja w kategoriach:<br> <strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br> została przeprowadzona pomyślnie.<br> <br> Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
                     });
                 }
-                if(successfulRegistrationCategoryNames.Any() && failedRegistrationCategoryNames.Any())
+                if (successfulRegistrationCategoryNames.Any() && failedRegistrationCategoryNames.Any())
                 {
                     return View("Result", new ResultMessageViewModel()
                     {
@@ -260,13 +338,13 @@ namespace TKDRegistrationApp.Controllers
                 else
                 {
                     ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
-                    return View(requestModel);
+                    return View("RegisterSecondPage", requestModel);
                 }
             }
             else
             {
                 ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
-                return View(requestModel);
+                return View("RegisterSecondPage", requestModel);
             }
         }
 
