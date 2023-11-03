@@ -2,6 +2,7 @@
 using CsvHelper.Configuration;
 using NuGet.Versioning;
 using System.Globalization;
+using System.Text;
 using TaekwondoTournamentRegistrationApp.Models.Entities;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TaekwondoTournamentRegistrationApp.Services.Static;
@@ -23,11 +24,11 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
 
             var sortedRegistrations = registrations.OrderBy(r => r.AgeCategory)
                 .ThenBy(r => r.CategoryId)
-                .ThenBy(r => r.Weight)         
+                .ThenBy(r => r.Weight)
                 .ThenBy(r => r.Height);
 
             using var writer = new StreamWriter(fullPath);
-            using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture));
+            using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture) { Delimiter = ";", Encoding = Encoding.UTF8 });
             csv.WriteRecords(sortedRegistrations.Select(MapRegistrationToCsvRecord));
 
             return fullPath;
@@ -45,7 +46,7 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
                 Email = registration.Email,
                 NazwaKlubu = registration.ClubName,
                 Kategoria = MapCategoryIdToCategoryName(registration.CategoryId, registration.Competition.CompetitionType),
-                Wiek =  registration.Age.ToString(),
+                Wiek = registration.Age.ToString(),
                 Plec = Enum.GetName(typeof(Gender), Convert.ToInt32(registration.Gender)),
                 KategoriaWiekowa = MapCategoryAgeIdToCategoryName(Convert.ToInt32(registration.AgeCategory), registration.Competition.CompetitionType)
             };
@@ -73,7 +74,7 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
 
         public string SaveExamRegistrationsToCsvFile(IEnumerable<ExamRegistration> registrations, string examName)
         {
-            var fullPath = _filePath + $"zapisy-{examName.Replace(' ','-')}-{DateTime.Now.ToShortDateString()}.csv";
+            var fullPath = _filePath + $"zapisy-{examName.Replace(' ', '-')}-{DateTime.Now.ToShortDateString()}.csv";
 
             var examRegistrationsCsvRows = registrations
                 .OrderBy(x => x.Age)
@@ -82,7 +83,7 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
                 .ConvertAll(x => new CsvExamRegistrationRecord(x));
 
             using var writer = new StreamWriter(fullPath);
-            using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture));
+            using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture) { Delimiter = ";", Encoding = Encoding.UTF8 });
             csv.WriteRecords(examRegistrationsCsvRows);
 
             return fullPath;
