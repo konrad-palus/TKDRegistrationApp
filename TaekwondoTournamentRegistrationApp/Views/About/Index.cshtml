@@ -12,7 +12,83 @@
 
 @* SECTION2 - O KLUBIE I TRENERACH *@
 <section class="ClubInfoSection">
-
+    <div class="container min-vh-100 align-center justify-center">
+        <h1 class="ClubInfoSubtitle mt-4 ArriveLeft">
+        <span class="Highlight-yellow-black">Klub Sportowy Mistral</span> to szkoła sztuk walki dla przedszkolaków, dzieci, młodzieży oraz dorosłych.<br /><br /></h1>
+        <h1 class="ClubInfoSubtitle ArriveLeft">Zajęcia prowadzi profesjonalna, doświadczona i utytułowana kadra trenerska.<br /><br /></h1>
+        <h1 class="ClubInfoSubtitle ArriveLeft">Prowadzimy treningi z zakresu sportów walki <span class="Highlight-White-Blue">Kickboxing</span> i <span class="Highlight-White-Blue">Taekwondo</span>, a także zajęcia samoobrony, treningu funkcjonalnego dla dzieci, młodzieży oraz dorosłych.</h1>
+    </div>
+    @* DRUGI DIV*@
+    <div class="container min-vh-100">
+        <h1 class="ClubInfoSubtitle text-center QuiteLarge">NASI TRENERZY</h1>
+        <div class="flex-xl-column mt-4">
+            <div class="CoachCard">
+                <div id="FirstCoach" class="CoachPhoto"></div>
+                <div class="MainCoachDescriptionContainer">
+                    <h1 class="ArriveRight">Krzystof Wiśniewski</h1>
+                    <h2 class="ArriveRight">Trener Główny</h2>
+                </div>
+            </div>
+            <div>
+                <h1 class="ClubInfoSubtitle ArriveBottom">
+                    <span class="Highlight-yellow-black">Dwukrotny Mistrz Świata Taekwondo</span>
+                    <br /> Czarne Pasy – Walia 2005r, Anglia 2007r.
+                    <br />
+                    </h1>
+                    <h1 class="ClubInfoSubtitle ArriveBottom">
+                    <br />
+                    <span class="Highlight-yellow-black">Wicemistrz Europy</span><br />
+                    Czarne Pasy – Szwajcaria 2006r.
+                    <br />
+                    </h1>
+                    <h1 class="ClubInfoSubtitle ArriveBottom">
+                    <br />
+                    Jako założyciel i Główny Trener przekazuje najmłodszym adeptom swoją wiedzę i doświadczenie.
+                </h1>
+            </div>
+            <div class="CoachCard">
+                <div class="CoachPhoto"></div>
+                <div class="MainCoachDescriptionContainer">
+                    <h1>Krzystof Wiśniewski</h1>
+                    <h2>Trener Główny</h2>
+                </div>
+            </div>
+            <div>
+                <h1 class="ClubInfoSubtitle">
+                    <span class="Highlight-yellow-black">Dwukrotny Mistrz Świata Taekwondo</span>
+                    <br /> Czarne Pasy – Walia 2005r, Anglia 2007r.
+                    <br />
+                    <br /><span class="Highlight-yellow-black">Wicemistrz Europy</span><br />
+                    Czarne Pasy – Szwajcaria 2006r.
+                    <br />
+                    <br />
+                    Jako założyciel i Główny Trener przekazuje najmłodszym adeptom swoją wiedzę i doświadczenie.
+                </h1>
+            </div>
+        </div>
+    </div>
+    @* Trzeci DIV*@
+    <div class="container min-vh-100">
+        <h1 class="ClubInfoSubtitle">
+            <span class="Highlight-yellow-black">Klub Sportowy Mistral</span> to szkoła sztuk walki dla przedszkolaków, dzieci, młodzieży oraz dorosłych.<br /><br />
+        </h1>
+        <h1 class="ClubInfoSubtitle">Zajęcia prowadzi profesjonalna, doświadczona i utytułowana kadra trenerska.<br /><br /></h1>
+        <h1 class="ClubInfoSubtitle">Prowadzimy treningi z zakresu sportów walki Kickboxing i Taekwondo, a także zajęcia samoobrony, treningu funkcjonalnego dla dzieci, młodzieży oraz dorosłych.</h1>
+        <div class="flex-xl-row">
+            <div class="CoachCard">
+                <div class="CoachPhoto"></div>
+                <div class="MainCoachDescriptionContainer">
+                    <h1>Krzystof Wiśniewski</h1>
+                    <h2>Trener Główny</h2>
+                    <p>Opis Krzyśka ugułem długi jakiś tam se ten go ten teges kurwa Opis Krzyśka ugułem długi jakiś tam se ten go ten teges kurwaOpis Krzyśka ugułem długi jakiś tam se ten go ten teges kurwaOpis Krzyśka ugułem długi jakiś tam se ten go ten teges kurwaOpis Krzyśka ugułem długi jakiś tam se ten go ten teges kurwa </p>
+                </div>
+            </div>
+            <div>
+            </div>
+            <div>
+            </div>
+        </div>
+    </div>
 </section>
 
 @* SECTION3 - OSIĄGNIĘCIA *@
@@ -57,10 +133,12 @@
                markers: false,
            },
            opacity:0,
-           stagger:0.07
+           stagger:0.07,
+           scale:1.4,
         })
-
     })
+
+    
 
      const titleText = new SplitType.create('#target')
 
@@ -77,7 +155,81 @@
            delay:1.4,
     })
 
+
+    const leftIntros = document.querySelectorAll('.ArriveLeft')
+  
+    leftIntros.forEach((element, i) => {
+
+           gsap.from(element, {
+           scrollTrigger : {
+               trigger: element,
+               start: 'top 90%',
+               end: 'top 60%',
+               scrub: true,
+               markers: false,
+           },
+           opacity:0,
+           stagger:0.1,
+           scale:1,
+           x:-120,
+        })
+    })
+
     
+
+     const rightIntros = document.querySelectorAll('.ArriveRight')
+  
+    rightIntros.forEach((element, i) => {
+
+           gsap.from(element, {
+           scrollTrigger : {
+               trigger: element,
+               start: 'top 90%',
+               end: 'top 60%',
+               scrub: true,
+               markers: false,
+           },
+           opacity:0,
+           stagger:0.1,
+           scale:1,
+           x:120,
+        })
+    })
+
+    const bottomIntros = document.querySelectorAll('.ArriveBottom')
+  
+    bottomIntros.forEach((element, i) => {
+
+           gsap.from(element, {
+           scrollTrigger : {
+               trigger: element,
+               start: 'top 90%',
+               end: 'top 60%',
+               scrub: true,
+               markers: false,
+           },
+           opacity:0,
+           stagger:0.1,
+           scale:1,
+           y:-120,
+        })
+    })
+
+    const firstCoach = document.getElementById('FirstCoach')
+
+    gsap.from(firstCoach,{
+        scrollTrigger : {
+               trigger: firstCoach,
+               start: 'top 80%',
+               end: 'bottom 20%',
+               scrub: true,
+               markers: false,
+           },
+           opacity:0,
+           scale:0.7,
+           y:-150,
+    })
+
 
     function raf(time) {
       lenis.raf(time)

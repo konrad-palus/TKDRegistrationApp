@@ -763,18 +763,78 @@ html.lenis {
 .SuperLarge {
     font-size: 30vh;
 }
+.QuiteLarge {
+    font-size: 12vh;
+    font-weight:bolder;
+}
 
 /*CLUBINFOSECTION*/
 .ClubInfoSection {
     background-image:linear-gradient(rgb(21 21 21),rgb(14, 0, 28));
-    background-repeat: no-repeat;
-    background-size: cover;
-    font-family: 'Tilt Warp', sans-serif;
+    font-family: 'Bebas Neue', sans-serif;
     color: white;
-    height: 100vh;
+    height: 500vh;
     width: 100%;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-content: center;
     flex-direction: column;
+}
+.Highlight-yellow-black {
+    font-family: 'Tilt Warp', sans-serif;
+    background-color: yellow;
+    color: black;
+    padding: 0rem 0.6rem;
+    border-radius: 0.15rem;
+}
+.ClubInfoSubtitle{
+    text-align:justify;
+    padding:1rem 6rem;
+}
+.CoachCard{
+    border-radius:3rem;
+    color:white;
+    padding:3rem;
+    display:flex;
+    align-content:center;
+    justify-content:center;
+    align-items:center;
+    justify-self:center;    
+    gap:3rem;
+    margin:3rem 1rem;
+}
+.CoachPhoto {
+    height: 36rem;
+    width: 36rem;
+    background-image: url('../mainc.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-radius: 50rem;
+    background-size:105%;
+    background-position:center;
+    /*margin:5rem 2rem;*/
+}
+.MainCoachDescriptionContainer{
+}
+.Highlight-White-Blue {
+    font-family: 'Tilt Warp', sans-serif;
+    background-color: white;
+    color: black;
+    padding: 0.2rem 0.8rem;
+    border-radius: 0.15rem;
+}
+.ClubInfoSubtitle-Invert {
+    text-align: justify;
+    padding: 1.6rem 1.6rem;
+    color:black;
+    background-color:white;
+    border-radius:1rem;
+    font-weight:bolder;
+}
+
+.ArriveLeft{
+}
+.ArriveRight {
+}
+.ArriveBottom {
 }
