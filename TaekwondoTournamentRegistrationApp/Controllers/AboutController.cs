@@ -14,7 +14,6 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
 
         public IActionResult Index()
         {
-            var viewModel = _context.About.Single();
             return View();
         }
     }

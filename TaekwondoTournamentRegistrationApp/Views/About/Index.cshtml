@@ -1,0 +1,55 @@
+﻿@{
+    Layout = "_SimpleLayout";
+ }
+<head>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+
+    @* SECTION1 - TITLE *@
+    <div class="TitleSection">
+        <h1 class="text-center AboutTitle">KLUB SPORTOWY</h1>
+        <h1 class="text-center AboutTitle SuperLarge">MISTRAL</h1>
+
+    </div>
+
+
+    @* SECTION2 - O KLUBIE I TRENERACH *@
+     <section>
+
+    </section>
+
+    @* SECTION3 - OSIĄGNIĘCIA *@
+     <section>
+
+    </section>
+
+    @* SECTION4 - MAŁE MISTRALE I KOLONIE *@
+     <section>
+
+    </section>
+
+     @* SECTION4 - OPOWIADAJĄCA O SYSTEMIE + ZACHĘTA DO ZAPISÓW -> PRZEKIEROWANIE GUZIOLEM NA ZAPISY *@
+     <section>
+
+    </section>
+
+
+<script>
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+    })
+
+    function raf(time) {
+      lenis.raf(time)
+      requestAnimationFrame(raf)
+    }
+    
+
+    requestAnimationFrame(raf)
+
+</script>
