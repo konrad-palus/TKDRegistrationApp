@@ -99,6 +99,7 @@ namespace TKDRegistrationApp.Controllers
                 
                 return View("ExamRegisterSecondPage", secondPageViewModel);
             }
+            ViewBag.Message = "Upewnij się, że wszystkie pola formularza są wypełnione poprawnie.";
             return View(model);
         }
 
@@ -143,6 +144,7 @@ namespace TKDRegistrationApp.Controllers
                     });
                 }
             }
+            ViewBag.Message = "Upewnij się, że wszystkie pola formularza są wypełnione poprawnie.";
             return View("ExamRegisterSecondPage", model);
         }
 

@@ -26,7 +26,67 @@
     <form asp-action="RegisterSecondPage" method="post" id="RegisterForm">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
+        <div class="form-group mt-2">
+            <label asp-for="FirstName" class="control-label"></label>
+            <input disabled asp-for="FirstName" class="form-disabled" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="LastName" class="control-label"></label>
+            <input disabled asp-for="LastName" class="form-disabled" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="Gender" class="control-label"></label>
+            <br />
+            <select disabled asp-for="Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="selectpicker w-100 form-disabled"></select>
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
 
+        @if (Model.CompetitionType == CompetitionType.Kickboxing)
+        {
+            <div class="form-group mt-2">
+                <label asp-for="FightType" class="control-label"></label>
+                <br />
+                <select disabled asp-for="FightType" asp-items="Html.GetEnumSelectList<FightType>()" value="@Model.FightType" class="selectpicker w-100 form-disabled"></select>
+                <span asp-validation-for="FightType" class="text-danger"></span>
+            </div>
+        }else
+        {
+            <input type="hidden" asp-for="FightType" class="form-control" value=1 />
+        }
+
+        <div class="form-group mt-2">
+            <label asp-for="Email" class="control-label"></label>
+            <input disabled asp-for="Email" class="form-disabled" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="ClubName" class="control-label"></label>
+            <input disabled asp-for="ClubName" class="form-disabled" />
+            <span asp-validation-for="ClubName" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="Age" class="control-label"></label>
+            <input disabled asp-for="Age" onkeydown="return event.keyCode !== 69" class="form-disabled" type="number">
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="Weight" class="control-label"></label>
+            <input disabled asp-for="Weight" onkeydown="return event.keyCode !== 69" class="form-disabled" type="number">
+            <span asp-validation-for="Weight" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="Height" class="control-label"></label>
+            <input disabled asp-for="Height" onkeydown="return event.keyCode !== 69" class="form-disabled" type="number">
+            <span asp-validation-for="Height" class="text-danger"></span>
+        </div>
+        <div class="form-group mt-2">
+            <label asp-for="AgeCategory" class="control-label"></label>
+            <br />
+            <select disabled asp-for="AgeCategory" asp-items="Html.GetEnumSelectList<TaekwondoAgeCategories>()" class="selectpicker w-100 form-disabled"></select>
+            <span asp-validation-for="AgeCategory" class="text-danger"></span>
+        </div>
 
 
         <div class="form-group mt-2">
