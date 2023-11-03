@@ -235,7 +235,7 @@ body {
     /*border-width: 1px;*/
 }
 
-/*LandingPage i lista nadchodz¹cych zawodów*/
+/*LandingPage i lista nadchodzï¿½cych zawodï¿½w*/
 .CompetitionSection {
     min-height:40rem;
     padding-left: 10rem;
@@ -741,26 +741,40 @@ html.lenis {
 .lenis.lenis-scrolling iframe {
     pointer-events: none;
 }
-
-.TitleSection{
-    background-color:rgb(5, 3, 20);
-    font-family:sans-serif;
-    font-weight:900;
-    color:white;
-    height:300vh;
-    width:100%;
-    display:flex;
-    justify-content:center;
-    align-content:center;
-    flex-direction:column;
+/*TITLESECTION*/
+.TitleSection {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(21, 21, 21, 1)), url('../TitleBg.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: 'Tilt Warp', sans-serif;
+    font-weight: 900;
+    color: white;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
 }
 .AboutTitle {
-    font-family: 'Tilt Warp', sans-serif;
+    font-kerning: none;
+    padding: 2rem 5rem;
 }
 .SuperLarge {
-    padding:0px;
-    margin:0px;
-    margin-top:1rem;
-    mix-blend-mode: difference;
-    font-size: 20rem;
+    font-size: 30vh;
+}
+
+/*CLUBINFOSECTION*/
+.ClubInfoSection {
+    background-image:linear-gradient(rgb(21 21 21),rgb(14, 0, 28));
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: 'Tilt Warp', sans-serif;
+    color: white;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
 }

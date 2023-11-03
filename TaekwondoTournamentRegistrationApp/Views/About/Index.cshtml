@@ -1,55 +1,90 @@
 ﻿@{
     Layout = "_SimpleLayout";
  }
-<head>
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script> 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-</head>
+
+@* SECTION1 - TITLE *@
+
+<section class="TitleSection">
+    <h1 class="text-center AboutTitle">POZNAJ KLUB SPORTOWY</h1>
+    <p id="target" class="text-center SuperLarge">MISTRAL</p>
+</section>
 
 
-    @* SECTION1 - TITLE *@
-    <div class="TitleSection">
-        <h1 class="text-center AboutTitle">KLUB SPORTOWY</h1>
-        <h1 class="text-center AboutTitle SuperLarge">MISTRAL</h1>
+@* SECTION2 - O KLUBIE I TRENERACH *@
+<section class="ClubInfoSection">
 
-    </div>
+</section>
 
+@* SECTION3 - OSIĄGNIĘCIA *@
+<section>
 
-    @* SECTION2 - O KLUBIE I TRENERACH *@
-     <section>
+</section>
 
-    </section>
+@* SECTION4 - MAŁE MISTRALE I KOLONIE *@
+<section>
 
-    @* SECTION3 - OSIĄGNIĘCIA *@
-     <section>
+</section>
 
-    </section>
+@* SECTION4 - OPOWIADAJĄCA O SYSTEMIE + ZACHĘTA DO ZAPISÓW -> PRZEKIEROWANIE GUZIOLEM NA ZAPISY *@
+<section>
 
-    @* SECTION4 - MAŁE MISTRALE I KOLONIE *@
-     <section>
+</section>
 
-    </section>
-
-     @* SECTION4 - OPOWIADAJĄCA O SYSTEMIE + ZACHĘTA DO ZAPISÓW -> PRZEKIEROWANIE GUZIOLEM NA ZAPISY *@
-     <section>
-
-    </section>
-
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/split-type"></script>
 
 <script>
-
-    gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger)
 
     const lenis = new Lenis({
     })
+   
+
+    const splitTypes = document.querySelectorAll('.AboutTitle')
+  
+    splitTypes.forEach((char, i) => {
+
+           const text = new SplitType(char, { types: 'chars, words'})
+
+           gsap.from(text.chars, {
+           scrollTrigger : {
+               trigger: char,
+               start: 'top 80%',
+               end: 'top 20%',
+               scrub: false,
+               markers: false,
+           },
+           opacity:0,
+           stagger:0.07
+        })
+
+    })
+
+     const titleText = new SplitType.create('#target')
+
+    gsap.from(titleText.chars,{
+     scrollTrigger : {
+               trigger: titleText.words[0],
+               start: 'top 50%',
+               end: 'top 80%',
+               scrub: false,
+               markers: false,
+           },
+           opacity:0,
+           stagger:0.23,
+           delay:1.4,
+    })
+
+    
 
     function raf(time) {
       lenis.raf(time)
       requestAnimationFrame(raf)
     }
-    
 
     requestAnimationFrame(raf)
+
 
 </script>
