@@ -172,22 +172,20 @@ body {
 }
 
 .lightHoverBtn {
+    margin-bottom:0.2rem;
     margin-right: 0.5rem;
     border-radius: 0.6rem;
     transition: 300ms;
-  /*  border-style: solid;
-    border-color: dimgray;
-    border-width: 1px;*/
     background-color: #252525;
-    padding: 1.6rem;
+    padding: 1.8rem;
     text-align: center;
     color: white;
     font-weight: 600;
-    font-size: larger;
+    font-size: 5vw;
 }
 
 .lightHoverBtn:hover {
-    background-color: #373737;
+    background-color: #747474;
     color: white;
     /*border-width: 1px;*/
 }
@@ -586,7 +584,7 @@ body {
     border: white;
     color: white;
     border-radius: 0.4rem;
-    font-size: 1.8rem;
+    font-size: 9vw;
     font-family: Calibri;
     font-weight: bold;
 }
@@ -599,7 +597,7 @@ body {
     background-color: rgb(19, 168, 20);
     color: white;
     border-radius: 0.4rem;
-    font-size: 1.8rem;
+    font-size: 9vw;
     font-family: Calibri;
     font-weight: bold;
 }
@@ -616,7 +614,7 @@ body {
     color: black;
     font-family: Calibri;
     font-weight: bold;
-    font-size: 1rem;
+    font-size: 4.6vw;
 }
 
 .SingleCountdownItemContainer {

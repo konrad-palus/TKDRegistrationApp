@@ -17,13 +17,12 @@ namespace TKDRegistrationApp.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly IEmailService _emailService;
-        private readonly ApplicationSettings _settings; 
+        
 
         public RegistrationController(ApplicationDbContext context, IEmailService emailService)
         {
             _context = context;
             _emailService = emailService;
-            _settings = _context.ApplicationSettings.Single();
         }
 
         public ActionResult Index()
