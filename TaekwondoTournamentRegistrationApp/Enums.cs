@@ -142,7 +142,7 @@ public enum TaekwondoCategories
     Pointfighting
 }
 
-public enum TaekwondoHeightCategories
+public enum TaekwondoHeightSmallChildrensAndRegularChildrensCategories
 {
     [Display(Name = "-105cm")]
     Under105 = 1,
@@ -162,12 +162,36 @@ public enum TaekwondoHeightCategories
     Under140 = 8,
     [Display(Name = "+140cm")]
     Over140 = 9,
+}
+
+public enum TaekwondoHeightYoungerCadetsWomanCategories
+{
+    [Display(Name = "-140cm")]
+    Under140 = 1,
     [Display(Name = "-145cm")]
-    Under145 = 10,
+    Under145 = 2,
     [Display(Name = "-150cm")]
-    Under150 = 11,
+    Under150 = 2,
     [Display(Name = "-155cm")]
-    Under155 = 12,
+    Under155 = 2,
+    [Display(Name = "+155cm")]
+    Over150 = 2
+}
+
+public enum TaekwondoHeightYoungerCadetsMenCategories
+{
+    [Display(Name = "-135cm")]
+    Under135 = 1,
+    [Display(Name = "-140cm")]
+    Under140,
+    [Display(Name = "-145cm")]
+    Under145,
+    [Display(Name = "-150cm")]
+    Under150,
+    [Display(Name = "-155cm")]
+    Under155,
+    [Display(Name = "+155cm")]
+    Over150,
 }
 
 //dzieci młodsze no point

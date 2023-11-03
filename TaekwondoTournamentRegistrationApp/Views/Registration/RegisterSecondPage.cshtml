@@ -51,7 +51,8 @@
                 <select disabled asp-for="FightType" asp-items="Html.GetEnumSelectList<FightType>()" value="@Model.FightType" class="selectpicker w-100 form-disabled"></select>
                 <span asp-validation-for="FightType" class="text-danger"></span>
             </div>
-        }else
+        }
+        else
         {
             <input type="hidden" asp-for="FightType" class="form-control" value=1 />
         }
@@ -96,7 +97,7 @@
             {
                 @if (Convert.ToInt32(Model.AgeCategory) == (int)TaekwondoAgeCategories.DzieckoMłodsze)
                 {
-                    <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>()" class="selectpicker w-100"></select>
+                    <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>().SkipLast(1)" class="selectpicker w-100"></select>
                 }
                 else
                 {
@@ -116,7 +117,23 @@
             <div class="form-group mt-2">
                 <label asp-for="HeightCategory" class="control-label"></label>
                 <br />
-                <select asp-for="HeightCategory" asp-items="Html.GetEnumSelectList<TaekwondoHeightCategories>()" class="selectpicker w-100"></select>
+                @switch (Convert.ToInt32(Model.AgeCategory))
+                {
+                    case (int)TaekwondoAgeCategories.DzieckoMłodsze:
+                    case (int)TaekwondoAgeCategories.DzieckoStarsze:
+                        <select asp-for="HeightCategory" asp-items="Html.GetEnumSelectList<TaekwondoHeightSmallChildrensAndRegularChildrensCategories>()" class="selectpicker w-100"></select>
+                        break;
+                    case (int)TaekwondoAgeCategories.KadetMłodszy:
+                        if (Convert.ToInt32(Model.Gender) == (int)Gender.Mężczyzna)
+                        {
+                            <select asp-for="HeightCategory" asp-items="Html.GetEnumSelectList<TaekwondoHeightYoungerCadetsMenCategories>()" class="selectpicker w-100"></select>
+                        }
+                        else
+                        {
+                            <select asp-for="HeightCategory" asp-items="Html.GetEnumSelectList<TaekwondoHeightYoungerCadetsWomanCategories>()" class="selectpicker w-100"></select>
+                        }
+                        break;
+                }
                 <span asp-validation-for="HeightCategory" class="text-danger"></span>
             </div>
         }
@@ -199,7 +216,7 @@
                         }
                     }
                 }
-                
+
                 <span asp-validation-for="AgeCategory" class="text-danger"></span>
             </div>
         }
