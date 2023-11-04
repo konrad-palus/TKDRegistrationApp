@@ -74,11 +74,14 @@
                 @if(UserManager.Users.Any())
                 {
                     <p style="color:grey">- Realizacja Code Blue Solutions @DateTime.Now.Year -</p>
+                    <p style="color:grey">-  kontakt@@codebluesolutions.pl -</p>
+
                     <a style="color:grey;margin-top:3rem;text-decoration:none"  asp-area="Identity" asp-page="/Account/Login">Administracja</a>
                 }
                 else
                 {
                     <p style="color:grey">- Realizacja Code Blue Solutions @DateTime.Now.Year -</p>
+                    <p style="color:grey">-  kontakt@@codebluesolutions.pl -</p>
                     <a style="color:white;margin-top:3rem;text-decoration:none" asp-area="Identity" asp-page="/Account/Register">Załóż konto Administratora</a>
                 }
              </div>
