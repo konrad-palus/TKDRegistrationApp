@@ -1,12 +1,4 @@
-html {
-    font-size: 14px;
-}
 
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
-}
 /* Chrome, Safari, Edge, Opera */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
@@ -42,14 +34,14 @@ input[type=number] {
 }
 
 html {
-    position: relative;
     min-height: 100%;
     width: 100%;
     overscroll-behavior: none;
 }
-
+body, html { overflow-x:hidden; }
 body {
     background-color: rgb(30 30 30);
+    width:100%;
 }
 
 
@@ -756,6 +748,19 @@ html.lenis {
     gap: 3rem;
     margin: 3rem 1rem;
 }
+.CoachCard-Reverted {
+    border-radius: 3rem;
+    color: white;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    justify-self: center;
+    gap: 3rem;
+    margin: 3rem 1rem;
+}
 
 .CoachPhoto {
     height: 16rem;
@@ -796,7 +801,6 @@ html.lenis {
     flex-direction:column-reverse;
 }
 
-
 .ClubInfoSubtitle-Invert {
     text-align: justify;
     padding: 1.6rem 1.6rem;
@@ -831,8 +835,9 @@ html.lenis {
 }
 /*Osiągnięcia klubowe*/
 .ClubAchievementsSection {
-    height: 300vh;
+    height: auto;
     background: black;
+    width:100%;
 }
 
 .ClubInfoSubtitle {
@@ -855,25 +860,33 @@ html.lenis {
     align-items: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(21, 21, 21, 1)), url('../medale.jpg');
 }
+.AchievementsContent{
+    width:100%;
+}
 
 .LineAchievements {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    margin: 8rem 2rem;
+    margin: 1rem 1rem;
     color: white;
-    padding: 0 2rem 0 0;
 }
 
 .PhotoAchievements {
-    width: 50vw;
-    height: 40vh;
+    width: 80vw;
+    height: 80vw;
     background-repeat: no-repeat;
-    background-size: 110%;
+    background-size:cover;
     background-position: left;
-    margin-right: 5rem;
-    border: 2px solid white;
+    border: 0.4rem solid white;
     border-radius: 0.6rem;
+}
+.TextAchievments {
+    width: 100%;
+    margin-top:2rem;
+    text-align: justify;
+    line-height: 1.8rem;
 }
 
 .FirstPhotoAchievements {
@@ -923,21 +936,20 @@ html.lenis {
 .SmallMistralsSequence {
     background-repeat: no-repeat;
     background-size: cover;
-    background-size: 103%;
     background-position: center center;
     border-radius: 1rem;
-    margin: 1rem;
-    border: solid white 0.8rem;
+    margin: 0.4rem;
+    border: solid white 0.2rem;
 }
 
 .Photo-Medium {
-    height: 17rem;
-    width: 24rem;
+    height: 80vw;
+    width: 80vw;
 }
 
 .Photo-Large {
-    height: 17rem;
-    width: 24rem;
+    height: 80vw;
+    width: 80vw;
 }
 
 .SmallMistrals1 {
