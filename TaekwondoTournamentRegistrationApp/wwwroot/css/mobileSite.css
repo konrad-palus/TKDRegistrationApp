@@ -576,7 +576,7 @@ body {
     border: white;
     color: white;
     border-radius: 0.4rem;
-    font-size: 9vw;
+    font-size: 7.5vw;
     font-family: Calibri;
     font-weight: bold;
 }
@@ -589,7 +589,7 @@ body {
     background-color: rgb(19, 168, 20);
     color: white;
     border-radius: 0.4rem;
-    font-size: 9vw;
+    font-size: 7.5vw;
     font-family: Calibri;
     font-weight: bold;
 }
@@ -606,7 +606,7 @@ body {
     color: black;
     font-family: Calibri;
     font-weight: bold;
-    font-size: 4.6vw;
+    font-size: 4vw;
 }
 
 .SingleCountdownItemContainer {
@@ -671,7 +671,7 @@ html.lenis {
 }
 
 .SuperLarge {
-    font-size: 12vh;
+    font-size: 10vh;
 }
 
 .QuiteLarge {
