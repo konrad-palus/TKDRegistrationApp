@@ -996,7 +996,6 @@ html.lenis {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    margin: 1rem 1rem;
     color: white;
     padding: 1rem 1rem;
 }
@@ -1133,27 +1132,24 @@ html.lenis {
 /*5. ta*/
 
 .FirstButton {
-    border-radius: 2rem;
+    border-radius: 30rem;
     border-style: none;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-    background-color: forestgreen;
-    color: white;
-    font: 400;
+    padding: 3rem 5rem;
+    background-color: white;
+    color: black;
+    font-weight: 800;
+    font-size: 2.5rem;
     text-align: center;
-    width: 68.4rem;
     align-content: center;
     margin-top: 2rem;
 }
 
 .HeaderSectionLast {
-    width: 68.4rem;
     text-align: justify;
     display: flex;
     align-items: center;
     justify-content: center;
+    align-content: center;
 }
 
 .wrapLastSection {
@@ -1162,4 +1158,5 @@ html.lenis {
     text-align: justify;
     align-items: center;
     flex-direction: column;
+
 }

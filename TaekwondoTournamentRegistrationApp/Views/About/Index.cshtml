@@ -12,7 +12,7 @@
 <div class="SummerCampsSection">
     <div class="container">
         <h1 class="ClubInfoSubtitle mt-4 ArriveLeft">
-        <span class="Highlight-yellow-black">Klub Sportowy Mistral</span> to szkoła sztuk walki dla przedszkolaków, dzieci, młodzieży oraz dorosłych.<br /><br />
+            <span class="Highlight-yellow-black">Klub Sportowy Mistral</span> to szkoła sztuk walki dla przedszkolaków, dzieci, młodzieży oraz dorosłych.<br /><br />
         </h1>
         <h1 class="ClubInfoSubtitle ArriveLeft">Zajęcia prowadzi profesjonalna, doświadczona i utytułowana kadra trenerska.<br /><br /></h1>
         <h1 class="ClubInfoSubtitle ArriveLeft">Prowadzimy treningi z zakresu sportów walki <span class="Highlight-White-Black">Kickboxing</span> i <span class="Highlight-White-Black">Taekwondo</span>, a także zajęcia samoobrony oraz treningu funkcjonalnego dla wszystkich grup wiekowych.</h1>
@@ -158,8 +158,12 @@
     <div class="flex-xl-column mt-2">
             <h1 class=" ClubInfoSubtitle ArriveLeft" ><span class="Highlight-yellow-black">Małe Mistrale</span> 
             to autorski program sztuk walki stworzony w oparciu o wiedzę i doświadczenie
-            zdobyte na przestrzeni lat pracy z dziećmi w różnym wieku.</h1>
-            <h1 class=" ClubInfoSubtitle ArriveLeft" >Ułożony i usystematyzowany w ciągu metodycznym, pomaga kształtować charakter dzieci.</h1>
+            zdobyte na przestrzeni lat pracy z dziećmi w różnym wieku.
+        </h1>
+        <h1 class=" ClubInfoSubtitle ArriveLeft">Ułożony i usystematyzowany w ciągu metodycznym, pomaga kształtować charakter dzieci.</h1>
+        <br />
+        <h1 class="ClubInfoSubtitle ArriveLeft" style="text-align:justify">
+            Dzieci osiągają rozwój poprzez sport, angażujemy je, edukujemy i inspirujemy do działania. <br />
             <br />
             <h1 class="ClubInfoSubtitle ArriveLeft" >Dzieci osiągają rozwój poprzez sport, angażujemy je, edukujemy i inspirujemy do działania. <br />
                 <br />
@@ -205,19 +209,40 @@
                 <div class="SmallMistralsSequence Photo-Large SummerCamp5 ArriveBottom mb-4"></div>
             </div>
         </div>
+        <div class="SequenceMistralsPhotoHolder">
+            <div class="SmallMistralsSequence Photo-Medium SmallMistrals4 Half-Down Arrive-BottomRight-Rotate"></div>
+            <div class="SmallMistralsSequence Photo-Medium SmallMistrals3 Arrive-BottomLeft-Rotate"></div>
+        </div>
+        <div class="SmallMistralsSequence Photo-Large SmallMistrals5 ArriveBottom mb-4"></div>
+        <br />
+        <h1 class="ClubInfoSubtitle ArriveLeft mt-4">
+            <br />
+            <span class="Highlight-yellow-black">Jesteśmy organizatorem Obozów Mistral Camp</span>
+            Z pasją organizujemy obozy letnie i zimowe dla dzieci i młodzieży
+        </h1>
+
+        <div class="SequenceMistralsPhotoHolder Half-Up">
+            <div class="SmallMistralsSequence Photo-Medium SummerCamp1  Arrive-TopRight-Rotate"></div>
+            <div class="SmallMistralsSequence Photo-Medium SummerCamp2 Half-Down Arrive-TopLeft-Rotate"></div>
+        </div>
+        <div class="SequenceMistralsPhotoHolder">
+            <div class="SmallMistralsSequence Photo-Medium SummerCamp3  Arrive-TopRight-Rotate"></div>
+            <div class="SmallMistralsSequence Photo-Medium SummerCamp4 Half-Down Arrive-TopLeft-Rotate"></div>
+        </div>
+        <div class="SmallMistralsSequence Photo-Large SummerCamp5 ArriveBottom mb-4"></div>
+    </div>
 
     @* SECTION4 - OPOWIADAJĄCA O SYSTEMIE + ZACHĘTA DO ZAPISÓW -> PRZEKIEROWANIE GUZIOLEM NA ZAPISY *@
 
-    <div class="wrapLastSection">
+    <div class="wrapLastSection text-center">
+        <h1 class="ClubInfoSubtitle ArriveBottom">
+            System z którego Państwo korzystają powstał w celu usprawnienia procesu rejestracji na zawody.<br /><br />
+            Serdecznie zachęcamy do skorzystania z jego możliwości i przejścia przez proces rejestracyjny.<br />
+        </h1>
         <div>
-            <h1 class="HeaderSectionLast ArriveBottom">
-                System z którego Państwo korzystają powstał w celu usprawnienia procesu rejestracji na zawody.<br/>
-                Serdecznie zachęcam do skorzystania z jego możliwości i przejścia przez proces rejestracyjny.<br/>
-            </h1>
-            <div>
-                <button type="submit" class="FirstButton ArriveBottom">Przejdź do rejestracji</button>
-            </div>
-
+            <form asp-action="Index" asp-controller="Registration" method="get" id="RegisterForm">
+                <button type="submit" class="FirstButton ArriveBottom">Przejdź do rejestracji</button>         
+            </form>
         </div>
     </div>
 </section>
@@ -257,462 +282,462 @@
     })
 
     ScrollTrigger.matchMedia({
-        "(min-width: 1000px)": function() {
-                    const titleText = new SplitType.create('#target')
+        "(min-width: 1000px)": function () {
+            const titleText = new SplitType.create('#target')
 
-        gsap.from(titleText.chars, {
-            scrollTrigger: {
-                trigger: titleText.words[0],
-                start: 'top 50%',
-                end: 'top 80%',
-                scrub: false,
-                markers: false,
-            },
-            opacity: 0,
-            stagger: 0.23,
-            delay: 1.4,
-        })
-
-
-        const leftIntros = document.querySelectorAll('.ArriveLeft')
-
-        leftIntros.forEach((element, i) => {
-
-            gsap.from(element, {
+            gsap.from(titleText.chars, {
                 scrollTrigger: {
-                    trigger: element,
-                    start: 'top 90%',
-                    end: 'top 60%',
-                    scrub: true,
-                    markers: false,
-                },
-                opacity: 0,
-                stagger: 0.1,
-                scale: 1,
-                x: -120,
-            })
-        })
-
-        const bottomLeftRotateIntros = document.querySelectorAll('.Arrive-BottomLeft-Rotate')
-
-        bottomLeftRotateIntros.forEach((element, i) => {
-
-            gsap.from(element, {
-                scrollTrigger: {
-                    trigger: element,
-                    start: 'top 90%',
-                    end: 'top 60%',
-                    scrub: true,
-                    markers: false,
-                },
-                opacity: 0,
-                stagger: 0.1,
-                scale: 1,
-                x: -220,
-                y:300,
-                rotation: 45,
-            })
-        })
-
-        const bottomRightRotateIntros = document.querySelectorAll('.Arrive-BottomRight-Rotate')
-
-        bottomRightRotateIntros.forEach((element, i) => {
-
-            gsap.from(element, {
-                scrollTrigger: {
-                    trigger: element,
-                    start: 'top 90%',
-                    end: 'top 60%',
-                    scrub: true,
-                    markers: false,
-                },
-                opacity: 0,
-                stagger: 0.1,
-                scale: 1,
-                x: 220,
-                y:300,
-                rotation: -45,
-            })
-        })
-
-         const topLeftRotateIntros = document.querySelectorAll('.Arrive-TopLeft-Rotate')
-
-        topLeftRotateIntros.forEach((element, i) => {
-
-            gsap.from(element, {
-                scrollTrigger: {
-                    trigger: element,
+                    trigger: titleText.words[0],
                     start: 'top 50%',
-                    end: 'bottom 60%',
-                    scrub: true,
+                    end: 'top 80%',
+                    scrub: false,
                     markers: false,
                 },
                 opacity: 0,
-                stagger: 0.1,
-                scale: 1,
-                x: -220,
-                y:-150,
-                rotation: 45,
+                stagger: 0.23,
+                delay: 1.4,
             })
-        })
-
-         const topRightRotateIntros = document.querySelectorAll('.Arrive-TopRight-Rotate')
-
-        topRightRotateIntros.forEach((element, i) => {
-
-            gsap.from(element, {
-                scrollTrigger: {
-                    trigger: element,
-                    start: 'top 50%',
-                    end: 'bottom 60%',
-                    scrub: true,
-                    markers: false,
-                },
-                opacity: 0,
-                stagger: 0.1,
-                scale: 1,
-                x: 220,
-                y:-150,
-                rotation: -45,
-            })
-        })
-
-        const leftTitleSlides = document.querySelectorAll('.TitleSlideLeft')
-
-        leftTitleSlides.forEach((element, i) => {
-
-            gsap.from(element, {
-                scrollTrigger: {
-                    trigger: element,
-                    start: 'top 60%',
-                    end: 'bottom 50%',
-                    scrub: true,
-                    markers: false,
-                },
-                opacity: 0,
-                stagger: 0.1,
-                scale: 1,
-                x: -120,
-                duration:1.1,
-            })
-        })
-         const rightTitleSlides = document.querySelectorAll('.TitleSlideRight')
-
-        rightTitleSlides.forEach((element, i) => {
-
-            gsap.from(element, {
-                scrollTrigger: {
-                    trigger: element,
-                    start: 'top 60%',
-                    end: 'bottom 50%',
-                    scrub: true,
-                    markers: false,
-                },
-                opacity: 0,
-                stagger: 0.1,
-                scale: 1,
-                x: 120,
-                duration:1.1,
-            })
-        })
 
 
+            const leftIntros = document.querySelectorAll('.ArriveLeft')
 
-        const rightIntros = document.querySelectorAll('.ArriveRight')
-
-        rightIntros.forEach((element, i) => {
-
-            gsap.from(element, {
-                scrollTrigger: {
-                    trigger: element,
-                    start: 'top 90%',
-                    end: 'top 60%',
-                    scrub: true,
-                    markers: false,
-                },
-                opacity: 0,
-                stagger: 0.1,
-                scale: 1,
-                x: 120,
-            })
-        })
-
-        const bottomIntros = document.querySelectorAll('.ArriveBottom')
-
-        bottomIntros.forEach((element, i) => {
-
-            gsap.from(element, {
-                scrollTrigger: {
-                    trigger: element,
-                    start: 'top 90%',
-                    end: 'top 60%',
-                    scrub: true,
-                    markers: false,
-                },
-                opacity: 0,
-                stagger: 0.1,
-                scale: 1,
-                y: -120,
-            })
-        })
-
-        const topIntros = document.querySelectorAll('.ArriveTop')
-
-        topIntros.forEach((element, i) => {
+            leftIntros.forEach((element, i) => {
 
                 gsap.from(element, {
                     scrollTrigger: {
-                    trigger: element,
-                    start: 'top 80%',
-                    end: 'bottom 20%',
-                    scrub: true,
-                    markers: false,
-                },
-                opacity: 0,
-                scale: 0.7,
-                y: -150,
+                        trigger: element,
+                        start: 'top 90%',
+                        end: 'top 60%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: -120,
+                })
             })
-        })
 
-         // Fix mobile version
+            const bottomLeftRotateIntros = document.querySelectorAll('.Arrive-BottomLeft-Rotate')
+
+            bottomLeftRotateIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 90%',
+                        end: 'top 60%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: -220,
+                    y: 300,
+                    rotation: 45,
+                })
+            })
+
+            const bottomRightRotateIntros = document.querySelectorAll('.Arrive-BottomRight-Rotate')
+
+            bottomRightRotateIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 90%',
+                        end: 'top 60%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: 220,
+                    y: 300,
+                    rotation: -45,
+                })
+            })
+
+            const topLeftRotateIntros = document.querySelectorAll('.Arrive-TopLeft-Rotate')
+
+            topLeftRotateIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 50%',
+                        end: 'bottom 60%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: -220,
+                    y: -150,
+                    rotation: 45,
+                })
+            })
+
+            const topRightRotateIntros = document.querySelectorAll('.Arrive-TopRight-Rotate')
+
+            topRightRotateIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 50%',
+                        end: 'bottom 60%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: 220,
+                    y: -150,
+                    rotation: -45,
+                })
+            })
+
+            const leftTitleSlides = document.querySelectorAll('.TitleSlideLeft')
+
+            leftTitleSlides.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 60%',
+                        end: 'bottom 50%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: -120,
+                    duration: 1.1,
+                })
+            })
+            const rightTitleSlides = document.querySelectorAll('.TitleSlideRight')
+
+            rightTitleSlides.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 60%',
+                        end: 'bottom 50%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: 120,
+                    duration: 1.1,
+                })
+            })
+
+
+
+            const rightIntros = document.querySelectorAll('.ArriveRight')
+
+            rightIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 90%',
+                        end: 'top 60%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: 120,
+                })
+            })
+
+            const bottomIntros = document.querySelectorAll('.ArriveBottom')
+
+            bottomIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 90%',
+                        end: 'top 60%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    y: -120,
+                })
+            })
+
+            const topIntros = document.querySelectorAll('.ArriveTop')
+
+            topIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 80%',
+                        end: 'bottom 20%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    scale: 0.7,
+                    y: -150,
+                })
+            })
+
+            // Fix mobile version
             ScrollTrigger.observe({
                 trigger: 'body',
                 type: "touch,pointer", // comma-delimited list of what to listen for ("wheel,touch,scroll,pointer")
                 onUp: () => { ScrollTrigger.update(); },
             });
         },
-        "(max-width: 500px)": function() { // -----------MOBILE TRIGGER DEFINITIONS---------- 
-     const titleText = new SplitType.create('#target')
+        "(max-width: 500px)": function () { // -----------MOBILE TRIGGER DEFINITIONS----------
+            const titleText = new SplitType.create('#target')
 
-    gsap.from(titleText.chars, {
-        scrollTrigger: {
-            trigger: titleText.words[0],
-            start: 'top 50%',
-            end: 'top 80%',
-            scrub: false,
-            markers: false,
+            gsap.from(titleText.chars, {
+                scrollTrigger: {
+                    trigger: titleText.words[0],
+                    start: 'top 50%',
+                    end: 'top 80%',
+                    scrub: false,
+                    markers: false,
+                },
+                opacity: 0,
+                stagger: 0.23,
+                delay: 1.4,
+            })
+
+
+            const leftIntros = document.querySelectorAll('.ArriveLeft')
+
+            leftIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        end: 'bottom 50%',
+                        start: 'top 100%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: -120,
+                })
+            })
+
+            const bottomLeftRotateIntros = document.querySelectorAll('.Arrive-BottomLeft-Rotate')
+
+            bottomLeftRotateIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        end: 'bottom 50%',
+                        start: 'top 100%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: -220,
+                    y: -150,
+                    rotation: 45,
+                })
+            })
+
+            const bottomRightRotateIntros = document.querySelectorAll('.Arrive-BottomRight-Rotate')
+
+            bottomRightRotateIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        end: 'bottom 50%',
+                        start: 'top 100%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: 220,
+                    y: -150,
+                    rotation: -45,
+                })
+            })
+
+            const topLeftRotateIntros = document.querySelectorAll('.Arrive-TopLeft-Rotate')
+
+            topLeftRotateIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        end: 'bottom 50%',
+                        start: 'top 100%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: -220,
+                    y: -150,
+                    rotation: 45,
+                })
+            })
+
+            const topRightRotateIntros = document.querySelectorAll('.Arrive-TopRight-Rotate')
+
+            topRightRotateIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        end: 'bottom 50%',
+                        start: 'top 100%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: 220,
+                    y: -150,
+                    rotation: -45,
+                })
+            })
+
+            const leftTitleSlides = document.querySelectorAll('.TitleSlideLeft')
+
+            leftTitleSlides.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        end: 'bottom 50%',
+                        start: 'top 100%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: -120,
+                    duration: 1.1,
+                })
+            })
+            const rightTitleSlides = document.querySelectorAll('.TitleSlideRight')
+
+            rightTitleSlides.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        end: 'bottom 50%',
+                        start: 'top 100%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: 120,
+                    duration: 1.1,
+                })
+            })
+
+
+
+            const rightIntros = document.querySelectorAll('.ArriveRight')
+
+            rightIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        end: 'bottom 50%',
+                        start: 'top 100%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    x: 120,
+                })
+            })
+
+            const bottomIntros = document.querySelectorAll('.ArriveBottom')
+
+            bottomIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        end: 'bottom 50%',
+                        start: 'top 100%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    stagger: 0.1,
+                    scale: 1,
+                    y: -120,
+                })
+            })
+
+            const topIntros = document.querySelectorAll('.ArriveTop')
+
+            topIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                        trigger: element,
+                        end: 'bottom 50%',
+                        start: 'top 100%',
+                        scrub: true,
+                        markers: false,
+                    },
+                    opacity: 0,
+                    scale: 0.7,
+                    y: -150,
+                })
+            })
+
+            // Fix mobile version
+            ScrollTrigger.observe({
+                trigger: 'body',
+                type: "touch,pointer", // comma-delimited list of what to listen for ("wheel,touch,scroll,pointer")
+                onUp: () => { ScrollTrigger.update(); },
+            });
         },
-        opacity: 0,
-        stagger: 0.23,
-        delay: 1.4,
-    })
-
-
-    const leftIntros = document.querySelectorAll('.ArriveLeft')
-
-    leftIntros.forEach((element, i) => {
-
-        gsap.from(element, {
-            scrollTrigger: {
-                trigger: element,
-                end: 'bottom 50%',
-                 start: 'top 100%',
-                scrub: true,
-                markers: false,
-            },
-            opacity: 0,
-            stagger: 0.1,
-            scale: 1,
-            x: -120,
-        })
-    })
-
-    const bottomLeftRotateIntros = document.querySelectorAll('.Arrive-BottomLeft-Rotate')
-
-    bottomLeftRotateIntros.forEach((element, i) => {
-
-        gsap.from(element, {
-            scrollTrigger: {
-                trigger: element,
-                  end: 'bottom 50%',
-                 start: 'top 100%',
-                scrub: true,
-                markers: false,
-            },
-            opacity: 0,
-            stagger: 0.1,
-            scale: 1,
-            x: -220,
-            y:-150,
-            rotation: 45,
-        })
-    })
-
-    const bottomRightRotateIntros = document.querySelectorAll('.Arrive-BottomRight-Rotate')
-
-    bottomRightRotateIntros.forEach((element, i) => {
-
-        gsap.from(element, {
-            scrollTrigger: {
-                trigger: element,
-                 end: 'bottom 50%',
-                 start: 'top 100%',
-                scrub: true,
-                markers: false,
-            },
-            opacity: 0,
-            stagger: 0.1,
-            scale: 1,
-            x: 220,
-            y:-150,
-            rotation: -45,
-        })
-    })
-
-     const topLeftRotateIntros = document.querySelectorAll('.Arrive-TopLeft-Rotate')
-
-    topLeftRotateIntros.forEach((element, i) => {
-
-        gsap.from(element, {
-            scrollTrigger: {
-                trigger: element,
-                  end: 'bottom 50%',
-                 start: 'top 100%',
-                scrub: true,
-                markers: false,
-            },
-            opacity: 0,
-            stagger: 0.1,
-            scale: 1,
-            x: -220,
-            y:-150,
-            rotation: 45,
-        })
-    })
-
-     const topRightRotateIntros = document.querySelectorAll('.Arrive-TopRight-Rotate')
-
-    topRightRotateIntros.forEach((element, i) => {
-
-        gsap.from(element, {
-            scrollTrigger: {
-                trigger: element,
-                 end: 'bottom 50%',
-                 start: 'top 100%',
-                scrub: true,
-                markers: false,
-            },
-            opacity: 0,
-            stagger: 0.1,
-            scale: 1,
-            x: 220,
-            y:-150,
-            rotation: -45,
-        })
-    })
-
-    const leftTitleSlides = document.querySelectorAll('.TitleSlideLeft')
-
-    leftTitleSlides.forEach((element, i) => {
-
-        gsap.from(element, {
-            scrollTrigger: {
-                trigger: element,
-                  end: 'bottom 50%',
-                 start: 'top 100%',
-                scrub: true,
-                markers: false,
-            },
-            opacity: 0,
-            stagger: 0.1,
-            scale: 1,
-            x: -120,
-            duration: 1.1,
-        })
-    })
-    const rightTitleSlides = document.querySelectorAll('.TitleSlideRight')
-
-    rightTitleSlides.forEach((element, i) => {
-
-        gsap.from(element, {
-            scrollTrigger: {
-                trigger: element,
-                 end: 'bottom 50%',
-                 start: 'top 100%',
-                scrub: true,
-                markers: false,
-            },
-            opacity: 0,
-            stagger: 0.1,
-            scale: 1,
-            x: 120,
-            duration: 1.1,
-        })
-    })
-
-
-
-    const rightIntros = document.querySelectorAll('.ArriveRight')
-
-    rightIntros.forEach((element, i) => {
-
-        gsap.from(element, {
-            scrollTrigger: {
-                trigger: element,
-                  end: 'bottom 50%',
-                 start: 'top 100%',
-                scrub: true,
-                markers: false,
-            },
-            opacity: 0,
-            stagger: 0.1,
-            scale: 1,
-            x: 120,
-        })
-    })
-
-    const bottomIntros = document.querySelectorAll('.ArriveBottom')
-
-    bottomIntros.forEach((element, i) => {
-
-        gsap.from(element, {
-            scrollTrigger: {
-                trigger: element,
-                  end: 'bottom 50%',
-                 start: 'top 100%',
-                scrub: true,
-                markers: false,
-            },
-            opacity: 0,
-            stagger: 0.1,
-            scale: 1,
-            y: -120,
-        })
-    })
-
-    const topIntros = document.querySelectorAll('.ArriveTop')
-
-    topIntros.forEach((element, i) => {
-
-        gsap.from(element, {
-            scrollTrigger: {
-                trigger: element,
-                  end: 'bottom 50%',
-                 start: 'top 100%',
-                scrub: true,
-                markers: false,
-            },
-            opacity: 0,
-            scale: 0.7,
-            y: -150,
-        })
-    })
-
-     // Fix mobile version
-        ScrollTrigger.observe({
-            trigger: 'body',
-            type: "touch,pointer", // comma-delimited list of what to listen for ("wheel,touch,scroll,pointer")
-            onUp: () => { ScrollTrigger.update(); },
-        });
-        },
-        "all": function() { // COMMON TRIGGERS
-		// ScrollTriggers created here aren't associated with a particular media query,
-		// so they persist.
-	}
+        "all": function () { // COMMON TRIGGERS
+            // ScrollTriggers created here aren't associated with a particular media query,
+            // so they persist.
+        }
 
     });
 
-    
+
 
     function raf(time) {
         lenis.raf(time)
