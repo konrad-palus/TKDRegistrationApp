@@ -44,11 +44,11 @@ input[type=number] {
 html {
     position: relative;
     min-height: 100%;
+    width: 100%;
+    overscroll-behavior: none;
 }
 
 body {
-    margin-top: 0rem;
-    padding-top: 0rem;
     background-color: rgb(30 30 30);
 }
 
@@ -635,7 +635,7 @@ body {
 }
 
 
-/*ABOUT PAGE NIGGA*/
+/*ABOUT PAGE NIGGA ----------------------------------------------------------------------------------------------------------------------------------*/
 
 html.lenis {
     height: auto;
@@ -645,9 +645,9 @@ html.lenis {
     scroll-behavior: auto;
 }
 
-    .lenis.lenis-smooth [data-lenis-prevent] {
-        overscroll-behavior: contain;
-    }
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
 
 .lenis.lenis-stopped {
     overflow: hidden;
@@ -660,6 +660,7 @@ html.lenis {
 .TitleSection {
     background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(21, 21, 21, 1)), url('../TitleBg.jpg');
     background-repeat: no-repeat;
+    background-position:center;
     background-size: cover;
     font-family: 'Tilt Warp', sans-serif;
     font-weight: 900;
@@ -674,15 +675,15 @@ html.lenis {
 
 .AboutTitle {
     font-kerning: none;
-    padding: 2rem 5rem;
+    padding: 0.5rem 1rem;
 }
 
 .SuperLarge {
-    font-size: 30vh;
+    font-size: 12vh;
 }
 
 .QuiteLarge {
-    font-size: 12vh;
+    font-size: 2vh;
     font-weight: bolder;
 }
 
@@ -691,7 +692,7 @@ html.lenis {
 .CoachesTitleSectionPhoto {
     background-repeat: no-repeat;
     background-size: cover;
-    background-position: center 35%;
+    background-position: 60% 80%;
     font-family: 'Tilt Warp', sans-serif;
     font-weight: 900;
     color: white;
@@ -719,24 +720,27 @@ html.lenis {
 }
 
 .Highlight-yellow-black {
-    font-family: 'Tilt Warp', sans-serif;
+    font-family: 'Bebas Neue', sans-serif;
     background-color: yellow;
     color: black;
-    padding: 0rem 0.6rem;
-    border-radius: 0.15rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 0.8rem;
+    font-weight: 700;
 }
 
 .Highlight-White-Black {
-    font-family: 'Tilt Warp', sans-serif;
+    font-family: 'Bebas Neue', sans-serif;
     background-color: white;
     color: black;
-    padding: 0rem 0.6rem;
-    border-radius: 0.15rem;
+    padding:0.2rem 0.8rem;
+    border-radius: 0.8rem;
+    font-weight:700;
 }
 
 .ClubInfoSubtitle {
-    text-align: justify;
-    padding: 1rem 6rem;
+    text-align: left;
+    padding: 1.2rem 2rem;
+    font-size:1.8rem;
 }
 
 .CoachCard {
@@ -744,6 +748,7 @@ html.lenis {
     color: white;
     padding: 3rem;
     display: flex;
+    flex-direction:column;
     align-content: center;
     justify-content: center;
     align-items: center;
@@ -753,26 +758,26 @@ html.lenis {
 }
 
 .CoachPhoto {
-    height: 34rem;
-    width: 34rem;
+    height: 16rem;
+    width: 16rem;
     background-image: url('../mainc.jpg');
     background-repeat: no-repeat;
     background-size: contain;
     border-radius: 50rem;
     background-size: 105%;
     background-position: center;
-    border: solid 0.6rem white;
+    border: solid 0.2rem white;
 }
 
 .CoachPhoto-Secondary {
-    height: 28rem;
-    width: 28rem;
+    height: 16rem;
+    width: 16rem;
     background-repeat: no-repeat;
     background-size: contain;
     border-radius: 50rem;
     background-size: 105%;
     background-position: center;
-    border: solid 0.6rem white;
+    border: solid 0.2rem white;
 }
 
 .KatarzynaPhoto {
@@ -788,6 +793,7 @@ html.lenis {
 }
 
 .MainCoachDescriptionContainer {
+    flex-direction:column-reverse;
 }
 
 
@@ -889,13 +895,12 @@ html.lenis {
     font-family: 'Bebas Neue', sans-serif;
     color: white;
     height: auto;
-    width: 100%;
+    width: 100vw;
     display: flex;
     justify-content: flex-start;
     align-content: center;
     flex-direction: column;
-    padding-bottom: 20vh;
-    border:solid red 1px;
+    padding-bottom: 30vh;
 }
 
 .SummerCampSubtitlePhoto {
@@ -920,19 +925,19 @@ html.lenis {
     background-size: cover;
     background-size: 103%;
     background-position: center center;
-    border-radius: 0.6rem;
+    border-radius: 1rem;
     margin: 1rem;
-    border: solid white 0.6rem;
+    border: solid white 0.8rem;
 }
 
 .Photo-Medium {
-    height: 23rem;
-    width: 35rem;
+    height: 17rem;
+    width: 24rem;
 }
 
 .Photo-Large {
-    height: 40rem;
-    width: 68.4rem;
+    height: 17rem;
+    width: 24rem;
 }
 
 .SmallMistrals1 {
@@ -978,15 +983,17 @@ html.lenis {
 
 .SequenceMistralsPhotoHolder {
     display: flex;
-    justify-content: space-around;
+    flex-direction:column;
+    justify-content: center;
+    align-content:center;
 }
 
 .Half-Down {
-    margin-top: -5rem;
+    margin-top: 0rem;
 }
 
 .Half-Up {
-    margin-top: 10rem;
+    margin-top: 5rem;
 }
 
 

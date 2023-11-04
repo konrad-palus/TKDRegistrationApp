@@ -44,11 +44,11 @@
                     Jako założyciel i Główny Trener przekazuje najmłodszym adeptom swoją wiedzę i doświadczenie.
                 </h1>
             </div>
-            <div class="CoachCard">
+            <div class="CoachCard-Reverted">
+                <div class="CoachPhoto-Secondary KatarzynaPhoto ArriveTop"></div>
                 <div class="MainCoachDescriptionContainer">
                     <h1 class="ArriveLeft">Katarzyna Wiśniewska</h1>
                 </div>
-                <div class="CoachPhoto-Secondary KatarzynaPhoto ArriveTop"></div>
             </div>
             <div>
                 <h1 class="ClubInfoSubtitle ArriveBottom">
@@ -85,11 +85,11 @@
                     Medalista zmagań międzynarodowych
                 </h1>
             </div>
-            <div class="CoachCard">
+            <div class="CoachCard-Reverted">
+                <div class="CoachPhoto-Secondary RomekPhoto ArriveTop"></div>
                 <div class="MainCoachDescriptionContainer">
                     <h1 class="ArriveLeft">Roman Bushchak</h1>
                 </div>
-                <div class="CoachPhoto-Secondary RomekPhoto ArriveTop"></div>
             </div>
             <div>
                 <h1 class="ClubInfoSubtitle ArriveBottom">
@@ -140,27 +140,27 @@
     <div class="SummerCampSubtitlePhoto">
         <h1 class="ClubInfoSubtitle text-center QuiteLarge TitleSlideLeft">OFERTA DLA DZIECI I MŁODZIEŻY</h1>
     </div>
-    <div class="container min-vh-100 ClubInfoSubtitle">
-            <h1 class="ArriveLeft" style="text-align:justify"><span class="Highlight-yellow-black">Małe Mistrale</span> 
+    <div class="ClubInfoSubtitle container min-vh-100 ClubInfoSubtitle">
+            <h1 class=" ClubInfoSubtitle ArriveLeft" style="text-align:justify"><span class="Highlight-yellow-black">Małe Mistrale</span> 
             to autorski program sztuk walki stworzony w oparciu o wiedzę i doświadczenie
             zdobyte na przestrzeni lat pracy z dziećmi w różnym wieku.</h1>
-            <h1 class="ArriveLeft" >Ułożony i usystematyzowany w ciągu metodycznym, pomaga kształtować charakter dzieci.</h1>
+            <h1 class=" ClubInfoSubtitle ArriveLeft" >Ułożony i usystematyzowany w ciągu metodycznym, pomaga kształtować charakter dzieci.</h1>
             <br />
-            <h1 class="ArriveLeft" style="text-align:justify">Dzieci osiągają rozwój poprzez sport, angażujemy je, edukujemy i inspirujemy do działania. <br />
+            <h1 class="ClubInfoSubtitle ArriveLeft" style="text-align:justify">Dzieci osiągają rozwój poprzez sport, angażujemy je, edukujemy i inspirujemy do działania. <br />
                 <br />
             Uczymy dzieci <span class="Highlight-White-Black">pewności siebie, cierpliwości, wytrwałości, systematyczności, uczciwości i uprzejmości.</span> 
             </h1>
             <br />
-            <h1 class="ArriveLeft" style="text-align:justify">Wartości te przekazujemy w atrakcyjnej formie -  <br />
+            <h1 class="ClubInfoSubtitle ArriveLeft" style="text-align:justify">Wartości te przekazujemy w atrakcyjnej formie -  <br />
             trening grup dziecięcych to głównie : <br />
             <br />
 
             </h1>
-            <h1 class="text-center ArriveRight"><span class="Highlight-yellow-black">Gry</span></h1>
-            <h1 class="text-center ArriveRight"><span class="Highlight-yellow-black">Zabawy Grupowe</span></h1>
-            <h1 class="text-center ArriveRight"><span class="Highlight-yellow-black text-center">Ćwiczenia Ogólnorozwojowe</span></h1>
+            <h1 class="text-center ArriveRight" style="margin-bottom:2rem;"><span class="Highlight-yellow-black">Gry</span></h1>
+            <h1 class="text-center ArriveRight" style="margin-bottom:2rem;"><span class="Highlight-yellow-black">Zabawy Grupowe</span></h1>
+            <h1 class="text-center ArriveRight" style="margin-bottom:2rem;"><span class="Highlight-yellow-black text-center">Ćwiczenia Ogólnorozwojowe</span></h1>
 
-            <h1 class="ArriveBottom mb-4" style="text-align:justify"><br />
+            <h1 class="ClubInfoSubtitle ArriveBottom mb-4"><br />
                 Wszystko to połączone z gimnastyką korekcyjną oraz elementami Taekwondo i Kickboxingu stanowi doskonały sposób na utrzymanie zdrowego, aktywnego i szczęśliwego dziecka.</h1>
             <div class="SequenceMistralsPhotoHolder Half-Up">
                 <div class="SmallMistralsSequence Photo-Medium SmallMistrals2 Half-Down Arrive-BottomRight-Rotate"></div>
@@ -172,7 +172,7 @@
             </div>
             <div class="SmallMistralsSequence Photo-Large SmallMistrals5 ArriveBottom mb-4"></div>
             <br />
-            <h1 class="ArriveLeft mt-4" style="text-align:justify;margin-top:5rem;"><br />
+            <h1 class="ClubInfoSubtitle ArriveLeft mt-4"><br />
                 <span class="Highlight-yellow-black">Jesteśmy organizatorem Obozów Mistral Camp</span> 
             Z pasją organizujemy obozy letnie i zimowe dla dzieci i młodzieży</h1>
 
@@ -227,8 +227,233 @@
         })
     })
 
+    ScrollTrigger.matchMedia({
+        "(min-width: 1000px)": function() {
+                    const titleText = new SplitType.create('#target')
 
-    const titleText = new SplitType.create('#target')
+        gsap.from(titleText.chars, {
+            scrollTrigger: {
+                trigger: titleText.words[0],
+                start: 'top 50%',
+                end: 'top 80%',
+                scrub: false,
+                markers: false,
+            },
+            opacity: 0,
+            stagger: 0.23,
+            delay: 1.4,
+        })
+
+
+        const leftIntros = document.querySelectorAll('.ArriveLeft')
+
+        leftIntros.forEach((element, i) => {
+
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 90%',
+                    end: 'top 60%',
+                    scrub: true,
+                    markers: false,
+                },
+                opacity: 0,
+                stagger: 0.1,
+                scale: 1,
+                x: -120,
+            })
+        })
+
+        const bottomLeftRotateIntros = document.querySelectorAll('.Arrive-BottomLeft-Rotate')
+
+        bottomLeftRotateIntros.forEach((element, i) => {
+
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 90%',
+                    end: 'top 60%',
+                    scrub: true,
+                    markers: false,
+                },
+                opacity: 0,
+                stagger: 0.1,
+                scale: 1,
+                x: -220,
+                y:300,
+                rotation: 45,
+            })
+        })
+
+        const bottomRightRotateIntros = document.querySelectorAll('.Arrive-BottomRight-Rotate')
+
+        bottomRightRotateIntros.forEach((element, i) => {
+
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 90%',
+                    end: 'top 60%',
+                    scrub: true,
+                    markers: false,
+                },
+                opacity: 0,
+                stagger: 0.1,
+                scale: 1,
+                x: 220,
+                y:300,
+                rotation: -45,
+            })
+        })
+
+         const topLeftRotateIntros = document.querySelectorAll('.Arrive-TopLeft-Rotate')
+
+        topLeftRotateIntros.forEach((element, i) => {
+
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 50%',
+                    end: 'bottom 60%',
+                    scrub: true,
+                    markers: false,
+                },
+                opacity: 0,
+                stagger: 0.1,
+                scale: 1,
+                x: -220,
+                y:-150,
+                rotation: 45,
+            })
+        })
+
+         const topRightRotateIntros = document.querySelectorAll('.Arrive-TopRight-Rotate')
+
+        topRightRotateIntros.forEach((element, i) => {
+
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 50%',
+                    end: 'bottom 60%',
+                    scrub: true,
+                    markers: false,
+                },
+                opacity: 0,
+                stagger: 0.1,
+                scale: 1,
+                x: 220,
+                y:-150,
+                rotation: -45,
+            })
+        })
+
+        const leftTitleSlides = document.querySelectorAll('.TitleSlideLeft')
+
+        leftTitleSlides.forEach((element, i) => {
+
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 60%',
+                    end: 'bottom 50%',
+                    scrub: true,
+                    markers: false,
+                },
+                opacity: 0,
+                stagger: 0.1,
+                scale: 1,
+                x: -120,
+                duration:1.1,
+            })
+        })
+         const rightTitleSlides = document.querySelectorAll('.TitleSlideRight')
+
+        rightTitleSlides.forEach((element, i) => {
+
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 60%',
+                    end: 'bottom 50%',
+                    scrub: true,
+                    markers: false,
+                },
+                opacity: 0,
+                stagger: 0.1,
+                scale: 1,
+                x: 120,
+                duration:1.1,
+            })
+        })
+
+
+
+        const rightIntros = document.querySelectorAll('.ArriveRight')
+
+        rightIntros.forEach((element, i) => {
+
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 90%',
+                    end: 'top 60%',
+                    scrub: true,
+                    markers: false,
+                },
+                opacity: 0,
+                stagger: 0.1,
+                scale: 1,
+                x: 120,
+            })
+        })
+
+        const bottomIntros = document.querySelectorAll('.ArriveBottom')
+
+        bottomIntros.forEach((element, i) => {
+
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: 'top 90%',
+                    end: 'top 60%',
+                    scrub: true,
+                    markers: false,
+                },
+                opacity: 0,
+                stagger: 0.1,
+                scale: 1,
+                y: -120,
+            })
+        })
+
+        const topIntros = document.querySelectorAll('.ArriveTop')
+
+        topIntros.forEach((element, i) => {
+
+                gsap.from(element, {
+                    scrollTrigger: {
+                    trigger: element,
+                    start: 'top 80%',
+                    end: 'bottom 20%',
+                    scrub: true,
+                    markers: false,
+                },
+                opacity: 0,
+                scale: 0.7,
+                y: -150,
+            })
+        })
+
+         // Fix mobile version
+            ScrollTrigger.observe({
+                trigger: 'body',
+                type: "touch,pointer", // comma-delimited list of what to listen for ("wheel,touch,scroll,pointer")
+                onUp: () => { ScrollTrigger.update(); },
+            });
+        },
+        "(max-width: 500px)": function() { // -----------MOBILE TRIGGER DEFINITIONS---------- 
+     const titleText = new SplitType.create('#target')
 
     gsap.from(titleText.chars, {
         scrollTrigger: {
@@ -251,8 +476,8 @@
         gsap.from(element, {
             scrollTrigger: {
                 trigger: element,
-                start: 'top 90%',
-                end: 'top 60%',
+                end: 'bottom 100%',
+                 start: 'top 100%',
                 scrub: true,
                 markers: false,
             },
@@ -270,8 +495,8 @@
         gsap.from(element, {
             scrollTrigger: {
                 trigger: element,
-                start: 'top 90%',
-                end: 'top 60%',
+                  end: 'top -20%',
+                 start: 'bottom 50%',
                 scrub: true,
                 markers: false,
             },
@@ -291,8 +516,8 @@
         gsap.from(element, {
             scrollTrigger: {
                 trigger: element,
-                start: 'top 90%',
-                end: 'top 60%',
+                 end: 'bottom 100%',
+                 start: 'top 100%',
                 scrub: true,
                 markers: false,
             },
@@ -312,8 +537,8 @@
         gsap.from(element, {
             scrollTrigger: {
                 trigger: element,
-                start: 'top 50%',
-                end: 'bottom 60%',
+                  end: 'bottom 100%',
+                 start: 'top 100%',
                 scrub: true,
                 markers: false,
             },
@@ -333,8 +558,8 @@
         gsap.from(element, {
             scrollTrigger: {
                 trigger: element,
-                start: 'top 50%',
-                end: 'bottom 60%',
+                 end: 'bottom 100%',
+                 start: 'top 100%',
                 scrub: true,
                 markers: false,
             },
@@ -354,8 +579,8 @@
         gsap.from(element, {
             scrollTrigger: {
                 trigger: element,
-                start: 'top 60%',
-                end: 'bottom 50%',
+                  end: 'bottom 100%',
+                 start: 'top 100%',
                 scrub: true,
                 markers: false,
             },
@@ -373,8 +598,8 @@
         gsap.from(element, {
             scrollTrigger: {
                 trigger: element,
-                start: 'top 60%',
-                end: 'bottom 50%',
+                 end: 'bottom 100%',
+                 start: 'top 100%',
                 scrub: true,
                 markers: false,
             },
@@ -395,8 +620,8 @@
         gsap.from(element, {
             scrollTrigger: {
                 trigger: element,
-                start: 'top 90%',
-                end: 'top 60%',
+                  end: 'bottom 100%',
+                 start: 'top 100%',
                 scrub: true,
                 markers: false,
             },
@@ -414,8 +639,8 @@
         gsap.from(element, {
             scrollTrigger: {
                 trigger: element,
-                start: 'top 90%',
-                end: 'top 60%',
+                  end: 'bottom 100%',
+                 start: 'top 100%',
                 scrub: true,
                 markers: false,
             },
@@ -433,8 +658,8 @@
             gsap.from(element, {
                 scrollTrigger: {
                 trigger: element,
-                start: 'top 80%',
-                end: 'bottom 20%',
+                  end: 'bottom 100%',
+                 start: 'top 100%',
                 scrub: true,
                 markers: false,
             },
@@ -444,6 +669,21 @@
         })
     })
 
+     // Fix mobile version
+        ScrollTrigger.observe({
+            trigger: 'body',
+            type: "touch,pointer", // comma-delimited list of what to listen for ("wheel,touch,scroll,pointer")
+            onUp: () => { ScrollTrigger.update(); },
+        });
+        },
+        "all": function() { // COMMON TRIGGERS
+		// ScrollTriggers created here aren't associated with a particular media query,
+		// so they persist.
+	}
+
+    });
+
+    
 
     function raf(time) {
         lenis.raf(time)

@@ -838,17 +838,19 @@ html.lenis {
 }
 
 .Highlight-yellow-black {
-    font-family: 'Tilt Warp', sans-serif;
+    font-family: 'Bebas Neue', sans-serif;
     background-color: yellow;
     color: black;
-    padding: 0rem 0.6rem;
+    padding: 0.2rem 0.6rem;
     border-radius: 0.15rem;
+    font-weight:700;
 }
 .Highlight-White-Black {
-    font-family: 'Tilt Warp', sans-serif;
+    font-family: 'Bebas Neue', sans-serif;
     background-color: white;
     color: black;
-    padding: 0rem 0.6rem;
+    padding: 0.2rem 0.6rem;
+    font-weight: 700;
     border-radius: 0.15rem;
 }
 
@@ -862,6 +864,19 @@ html.lenis {
     color: white;
     padding: 3rem;
     display: flex;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    justify-self: center;
+    gap: 3rem;
+    margin: 3rem 1rem;
+}
+.CoachCard-Reverted {
+    border-radius: 3rem;
+    color: white;
+    padding: 3rem;
+    display: flex;
+    flex-direction:row-reverse;
     align-content: center;
     justify-content: center;
     align-items: center;
