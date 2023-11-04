@@ -811,7 +811,7 @@ html.lenis {
     background-image: linear-gradient(rgb(21 21 21),rgb(14, 0, 28));
     font-family: 'Bebas Neue', sans-serif;
     color: white;
-    height: 500vh;
+    height: 680vh;
     width: 100%;
     display: flex;
     justify-content: flex-start;
@@ -822,6 +822,13 @@ html.lenis {
 .Highlight-yellow-black {
     font-family: 'Tilt Warp', sans-serif;
     background-color: yellow;
+    color: black;
+    padding: 0rem 0.6rem;
+    border-radius: 0.15rem;
+}
+.Highlight-White-Black {
+    font-family: 'Tilt Warp', sans-serif;
+    background-color: white;
     color: black;
     padding: 0rem 0.6rem;
     border-radius: 0.15rem;
@@ -846,8 +853,8 @@ html.lenis {
 }
 
 .CoachPhoto {
-    height: 36rem;
-    width: 36rem;
+    height: 34rem;
+    width: 34rem;
     background-image: url('../mainc.jpg');
     background-repeat: no-repeat;
     background-size: contain;
@@ -856,17 +863,31 @@ html.lenis {
     background-position: center;
     /*margin:5rem 2rem;*/
 }
+.CoachPhoto-Secondary {
+    height: 28rem;
+    width: 28rem;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-radius: 50rem;
+    background-size: 105%;
+    background-position: center;
+    /*margin:5rem 2rem;*/
+}
+.KatarzynaPhoto {
+    background-image: url('../Katarzyna.jpg');
+}
+.MateuszPhoto {
+    background-image: url('../Mateusz.jpg');
+}
+.RomekPhoto {
+    background-image: url('../RomekProfil.jpg');
+}
+
 
 .MainCoachDescriptionContainer {
 }
 
-.Highlight-White-Blue {
-    font-family: 'Tilt Warp', sans-serif;
-    background-color: white;
-    color: black;
-    padding: 0.2rem 0.8rem;
-    border-radius: 0.15rem;
-}
+
 
 .ClubInfoSubtitle-Invert {
     text-align: justify;
@@ -885,6 +906,9 @@ html.lenis {
 
 .ArriveBottom {
 }
+.ArriveTop{
+
+}
 
 /*Osiągnięcia klubowe*/
 .ClubAchievementsSection {
@@ -897,7 +921,6 @@ html.lenis {
 }
 
 .ClubInfoSubtitlePhoto {
-    background-image: url('../medale.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center center;
@@ -945,4 +968,34 @@ html.lenis {
 
 .ThirdPhotoAchievements {
     background-image: url('../Romek.jpg');
+}
+
+/*SUMMER CAMPS */
+
+.SummerCampsSection {
+    background-image: linear-gradient(rgb(21 21 21),rgb(27, 0, 33));
+    font-family: 'Bebas Neue', sans-serif;
+    color: white;
+    height: 680vh;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-content: center;
+    flex-direction: column;
+}
+.SummerCampSubtitlePhoto {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    font-family: 'Tilt Warp', sans-serif;
+    font-weight: 900;
+    color: white;
+    height: 75vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
+    align-items: center;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(21, 21, 21, 1)), url('../smallMistrals2.png');
 }
