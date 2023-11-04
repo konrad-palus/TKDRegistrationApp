@@ -946,6 +946,8 @@ html.lenis {
 .ClubAchievementsSection {
     height: 300vh;
     background: black;
+    background-image: linear-gradient(rgb(21 21 21),rgb(27, 0, 33));
+    font-family: 'Bebas Neue', sans-serif;
 }
 
 .ClubInfoSubtitle {
@@ -1018,7 +1020,7 @@ html.lenis {
     justify-content: flex-start;
     align-content: center;
     flex-direction: column;
-    padding-bottom:20vh;
+    padding-bottom: 8vh;
 }
 
 .SummerCampSubtitlePhoto {
@@ -1042,7 +1044,6 @@ html.lenis {
     width: 45%;
     margin-right: 5rem;
     text-align: justify;
-    line-height: 2.2rem;
 }
 .SmallMistralsSequence {
     background-repeat: no-repeat;
@@ -1103,4 +1104,38 @@ html.lenis {
 }
 .Half-Up {
     margin-top: 10rem;
+}
+
+/*5. ta*/
+
+.FirstButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    background-color: forestgreen;
+    color: white;
+    font: 400;
+    text-align: center;
+    width: 68.4rem;
+    align-content: center;
+    margin-top: 2rem;
+}
+
+.HeaderSectionLast {
+    width: 68.4rem;
+    text-align: justify;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wrapLastSection {
+    margin-top: 10vh;
+    display: flex;
+    text-align: justify;
+    align-items: center;
+    flex-direction: column;
 }
