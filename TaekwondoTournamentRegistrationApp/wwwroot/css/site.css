@@ -827,6 +827,7 @@ html.lenis {
     padding: 0rem 0.6rem;
     border-radius: 0.15rem;
 }
+
 .Highlight-White-Black {
     font-family: 'Tilt Warp', sans-serif;
     background-color: white;
@@ -864,6 +865,7 @@ html.lenis {
     background-position: center;
     border: solid 0.6rem white;
 }
+
 .CoachPhoto-Secondary {
     height: 28rem;
     width: 28rem;
@@ -874,12 +876,15 @@ html.lenis {
     background-position: center;
     border:solid 0.6rem white;
 }
+
 .KatarzynaPhoto {
     background-image: url('../Katarzyna.jpg');
 }
+
 .MateuszPhoto {
     background-image: url('../Mateusz.jpg');
 }
+
 .RomekPhoto {
     background-image: url('../RomekProfil.jpg');
 }
@@ -905,8 +910,8 @@ html.lenis {
 
 .ArriveBottom {
 }
-.ArriveTop{
 
+.ArriveTop {
 }
 .Arrive-BottomLeft-Rotate{
 
@@ -947,8 +952,7 @@ html.lenis {
     background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(21, 21, 21, 1)), url('../medale.jpg');
 }
 
-.LineAchievements
-{
+.LineAchievements {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -962,9 +966,10 @@ html.lenis {
     height: 40vh;
     background-repeat: no-repeat;
     background-size: 110%;
+    background-size: cover;
     background-position: left;
     margin-right: 5rem;
-    border: 2px solid white;
+    border: 0.6rem solid white;
     border-radius: 0.6rem;
 }
 
@@ -977,7 +982,11 @@ html.lenis {
 }
 
 .ThirdPhotoAchievements {
-    background-image: url('../Romek.jpg');
+    background-image: url('../sedziowie.jpg');
+}
+
+.FourthPhotoAchievements {
+    background-image: url('../Krzychu.jpg');
 }
 
 /*SUMMER CAMPS */
@@ -994,6 +1003,7 @@ html.lenis {
     flex-direction: column;
     padding-bottom:20vh;
 }
+
 .SummerCampSubtitlePhoto {
     background-repeat: no-repeat;
     background-size: cover;
@@ -1009,6 +1019,13 @@ html.lenis {
     flex-direction: column;
     align-items: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(21, 21, 21, 1)), url('../smallMistrals2.png');
+}
+
+.TextAchievments {
+    width: 45%;
+    margin-right: 5rem;
+    text-align: justify;
+    line-height: 2.2rem;
 }
 .SmallMistralsSequence {
     background-repeat: no-repeat;
