@@ -1,6 +1,6 @@
 ﻿@{
     Layout = "_SimpleLayout";
- }
+}
 
 @* SECTION1 - TITLE *@
 
@@ -14,7 +14,8 @@
 <section class="ClubInfoSection">
     <div class="container min-vh-100 align-center justify-center">
         <h1 class="ClubInfoSubtitle mt-4 ArriveLeft">
-        <span class="Highlight-yellow-black">Klub Sportowy Mistral</span> to szkoła sztuk walki dla przedszkolaków, dzieci, młodzieży oraz dorosłych.<br /><br /></h1>
+            <span class="Highlight-yellow-black">Klub Sportowy Mistral</span> to szkoła sztuk walki dla przedszkolaków, dzieci, młodzieży oraz dorosłych.<br /><br />
+        </h1>
         <h1 class="ClubInfoSubtitle ArriveLeft">Zajęcia prowadzi profesjonalna, doświadczona i utytułowana kadra trenerska.<br /><br /></h1>
         <h1 class="ClubInfoSubtitle ArriveLeft">Prowadzimy treningi z zakresu sportów walki <span class="Highlight-White-Blue">Kickboxing</span> i <span class="Highlight-White-Blue">Taekwondo</span>, a także zajęcia samoobrony, treningu funkcjonalnego dla dzieci, młodzieży oraz dorosłych.</h1>
     </div>
@@ -34,14 +35,14 @@
                     <span class="Highlight-yellow-black">Dwukrotny Mistrz Świata Taekwondo</span>
                     <br /> Czarne Pasy – Walia 2005r, Anglia 2007r.
                     <br />
-                    </h1>
-                    <h1 class="ClubInfoSubtitle ArriveBottom">
+                </h1>
+                <h1 class="ClubInfoSubtitle ArriveBottom">
                     <br />
                     <span class="Highlight-yellow-black">Wicemistrz Europy</span><br />
                     Czarne Pasy – Szwajcaria 2006r.
                     <br />
-                    </h1>
-                    <h1 class="ClubInfoSubtitle ArriveBottom">
+                </h1>
+                <h1 class="ClubInfoSubtitle ArriveBottom">
                     <br />
                     Jako założyciel i Główny Trener przekazuje najmłodszym adeptom swoją wiedzę i doświadczenie.
                 </h1>
@@ -92,21 +93,39 @@
 </section>
 
 @* SECTION3 - OSIĄGNIĘCIA *@
-<section>
 
+<section class="ClubAchievementsSection">
+    <div class="ClubInfoSubtitlePhoto">
+        <h1 class="ClubInfoSubtitle text-center QuiteLarge ArriveRight">OSIĄGNIĘCIA KLUBOWE</h1>
+    </div>
+    <div class="container min-vh-100">
+        <div class="AchievementsContent">
+            <div class="LineAchievements ArriveLeft">
+                <div id="FirstPhoto" class="FirstPhotoAchievements PhotoAchievements"></div>
+                <h3>Tekst bla bla pierwszy obrazek osiągnięcia mocne fajne</h3>
+            </div>
+            <div class="LineAchievements ArriveRight">
+                <h3>Tekst bla bla drugi  obrazek osiągnięcia mocne fajne</h3>
+                <div id="SecondPhoto" class="SecondPhotoAchievements PhotoAchievements"></div>
+            </div>
+            <div class="LineAchievements ArriveLeft">
+                <div id="ThirdPhoto" class="ThirdPhotoAchievements PhotoAchievements"></div>
+                <h3>Tekst bla bla trzeci  obrazek osiągnięcia mocne fajne</h3>
+            </div>
+        </div>
+
+    </div>
 </section>
 
 @* SECTION4 - MAŁE MISTRALE I KOLONIE *@
 <section>
-
 </section>
 
 @* SECTION4 - OPOWIADAJĄCA O SYSTEMIE + ZACHĘTA DO ZAPISÓW -> PRZEKIEROWANIE GUZIOLEM NA ZAPISY *@
 <section>
-
 </section>
 
-<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script> 
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/split-type"></script>
@@ -116,124 +135,124 @@
 
     const lenis = new Lenis({
     })
-   
+
 
     const splitTypes = document.querySelectorAll('.AboutTitle')
-  
+
     splitTypes.forEach((char, i) => {
 
-           const text = new SplitType(char, { types: 'chars, words'})
+        const text = new SplitType(char, { types: 'chars, words' })
 
-           gsap.from(text.chars, {
-           scrollTrigger : {
-               trigger: char,
-               start: 'top 80%',
-               end: 'top 20%',
-               scrub: false,
-               markers: false,
-           },
-           opacity:0,
-           stagger:0.07,
-           scale:1.4,
+        gsap.from(text.chars, {
+            scrollTrigger: {
+                trigger: char,
+                start: 'top 80%',
+                end: 'top 20%',
+                scrub: false,
+                markers: false,
+            },
+            opacity: 0,
+            stagger: 0.07,
+            scale: 1.4,
         })
     })
 
-    
 
-     const titleText = new SplitType.create('#target')
 
-    gsap.from(titleText.chars,{
-     scrollTrigger : {
-               trigger: titleText.words[0],
-               start: 'top 50%',
-               end: 'top 80%',
-               scrub: false,
-               markers: false,
-           },
-           opacity:0,
-           stagger:0.23,
-           delay:1.4,
+    const titleText = new SplitType.create('#target')
+
+    gsap.from(titleText.chars, {
+        scrollTrigger: {
+            trigger: titleText.words[0],
+            start: 'top 50%',
+            end: 'top 80%',
+            scrub: false,
+            markers: false,
+        },
+        opacity: 0,
+        stagger: 0.23,
+        delay: 1.4,
     })
 
 
     const leftIntros = document.querySelectorAll('.ArriveLeft')
-  
+
     leftIntros.forEach((element, i) => {
 
-           gsap.from(element, {
-           scrollTrigger : {
-               trigger: element,
-               start: 'top 90%',
-               end: 'top 60%',
-               scrub: true,
-               markers: false,
-           },
-           opacity:0,
-           stagger:0.1,
-           scale:1,
-           x:-120,
+        gsap.from(element, {
+            scrollTrigger: {
+                trigger: element,
+                start: 'top 90%',
+                end: 'top 60%',
+                scrub: true,
+                markers: false,
+            },
+            opacity: 0,
+            stagger: 0.1,
+            scale: 1,
+            x: -120,
         })
     })
 
-    
 
-     const rightIntros = document.querySelectorAll('.ArriveRight')
-  
+
+    const rightIntros = document.querySelectorAll('.ArriveRight')
+
     rightIntros.forEach((element, i) => {
 
-           gsap.from(element, {
-           scrollTrigger : {
-               trigger: element,
-               start: 'top 90%',
-               end: 'top 60%',
-               scrub: true,
-               markers: false,
-           },
-           opacity:0,
-           stagger:0.1,
-           scale:1,
-           x:120,
+        gsap.from(element, {
+            scrollTrigger: {
+                trigger: element,
+                start: 'top 90%',
+                end: 'top 60%',
+                scrub: true,
+                markers: false,
+            },
+            opacity: 0,
+            stagger: 0.1,
+            scale: 1,
+            x: 120,
         })
     })
 
     const bottomIntros = document.querySelectorAll('.ArriveBottom')
-  
+
     bottomIntros.forEach((element, i) => {
 
-           gsap.from(element, {
-           scrollTrigger : {
-               trigger: element,
-               start: 'top 90%',
-               end: 'top 60%',
-               scrub: true,
-               markers: false,
-           },
-           opacity:0,
-           stagger:0.1,
-           scale:1,
-           y:-120,
+        gsap.from(element, {
+            scrollTrigger: {
+                trigger: element,
+                start: 'top 90%',
+                end: 'top 60%',
+                scrub: true,
+                markers: false,
+            },
+            opacity: 0,
+            stagger: 0.1,
+            scale: 1,
+            y: -120,
         })
     })
 
     const firstCoach = document.getElementById('FirstCoach')
 
-    gsap.from(firstCoach,{
-        scrollTrigger : {
-               trigger: firstCoach,
-               start: 'top 80%',
-               end: 'bottom 20%',
-               scrub: true,
-               markers: false,
-           },
-           opacity:0,
-           scale:0.7,
-           y:-150,
+    gsap.from(firstCoach, {
+        scrollTrigger: {
+            trigger: firstCoach,
+            start: 'top 80%',
+            end: 'bottom 20%',
+            scrub: true,
+            markers: false,
+        },
+        opacity: 0,
+        scale: 0.7,
+        y: -150,
     })
 
 
     function raf(time) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
+        lenis.raf(time)
+        requestAnimationFrame(raf)
     }
 
     requestAnimationFrame(raf)
