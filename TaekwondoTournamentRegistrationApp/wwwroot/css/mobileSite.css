@@ -891,24 +891,14 @@ html.lenis {
 }
 .TextAchievments {
     width: auto;
-    margin-top: 2rem;
-    text-align: justify;
+    text-align: left;
     line-height: 1.8rem;
     margin-right: 0rem;
     margin-left: 0rem;
+    margin-top:2rem;
+    margin-bottom:2rem;
 }
 
-.FirstPhotoAchievements {
-    background-image: url('../mistralZawody.jpg');
-}
-
-.SecondPhotoAchievements {
-    background-image: url('../Emilka.jpg');
-}
-
-.ThirdPhotoAchievements {
-    background-image: url('../Romek.jpg');
-}
 
 /*SUMMER CAMPS */
 
@@ -1017,6 +1007,18 @@ html.lenis {
 
 .Half-Up {
     margin-top: 5rem;
+}
+
+.FirstButton {
+    border-radius: 30rem;
+    padding: 1rem 2rem;
+    background-color: white;
+    color: black;
+    font-weight: 800;
+    font-size: 1.8rem;
+    text-align: center;
+    align-content: center;
+    margin-top: 2rem;
 }
 
 

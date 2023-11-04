@@ -993,11 +993,15 @@ html.lenis {
     justify-items:center;
 }
 .LineAchievements {
+    width: 90%;
     display: flex;
+    justify-content: space-around;
+    align-content: center;
+    justify-items: center;
     align-items: center;
-    justify-content: flex-start;
-    color: white;
-    padding: 1rem 1rem;
+    margin-left:auto;
+    margin-right:auto;
+    margin-bottom:3rem;
 }
 
 .PhotoAchievements {
@@ -1006,8 +1010,7 @@ html.lenis {
     background-repeat: no-repeat;
     background-size: 110%;
     background-size: cover;
-    background-position: left;
-    margin-right: 5rem;
+    background-position: center;
     border: 0.6rem solid white;
     border-radius: 0.6rem;
 }
