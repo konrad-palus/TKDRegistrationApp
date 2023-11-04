@@ -635,3 +635,358 @@ body {
 }
 
 
+/*ABOUT PAGE NIGGA*/
+
+html.lenis {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto;
+}
+
+    .lenis.lenis-smooth [data-lenis-prevent] {
+        overscroll-behavior: contain;
+    }
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none;
+}
+/*TITLESECTION*/
+.TitleSection {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(21, 21, 21, 1)), url('../TitleBg.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: 'Tilt Warp', sans-serif;
+    font-weight: 900;
+    color: white;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
+}
+
+.AboutTitle {
+    font-kerning: none;
+    padding: 2rem 5rem;
+}
+
+.SuperLarge {
+    font-size: 30vh;
+}
+
+.QuiteLarge {
+    font-size: 12vh;
+    font-weight: bolder;
+}
+
+/*CLUBINFOSECTION*/
+
+.CoachesTitleSectionPhoto {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center 35%;
+    font-family: 'Tilt Warp', sans-serif;
+    font-weight: 900;
+    color: white;
+    height: 75vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
+    align-items: center;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(21, 21, 21, 1)), url('../coachesSectionBg.jpg');
+}
+
+.ClubInfoSection {
+    background-image: linear-gradient(rgb(21 21 21),rgb(14, 0, 28));
+    font-family: 'Bebas Neue', sans-serif;
+    color: white;
+    height: auto;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-content: center;
+    flex-direction: column;
+    padding-bottom: 30vh;
+}
+
+.Highlight-yellow-black {
+    font-family: 'Tilt Warp', sans-serif;
+    background-color: yellow;
+    color: black;
+    padding: 0rem 0.6rem;
+    border-radius: 0.15rem;
+}
+
+.Highlight-White-Black {
+    font-family: 'Tilt Warp', sans-serif;
+    background-color: white;
+    color: black;
+    padding: 0rem 0.6rem;
+    border-radius: 0.15rem;
+}
+
+.ClubInfoSubtitle {
+    text-align: justify;
+    padding: 1rem 6rem;
+}
+
+.CoachCard {
+    border-radius: 3rem;
+    color: white;
+    padding: 3rem;
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    justify-self: center;
+    gap: 3rem;
+    margin: 3rem 1rem;
+}
+
+.CoachPhoto {
+    height: 34rem;
+    width: 34rem;
+    background-image: url('../mainc.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-radius: 50rem;
+    background-size: 105%;
+    background-position: center;
+    border: solid 0.6rem white;
+}
+
+.CoachPhoto-Secondary {
+    height: 28rem;
+    width: 28rem;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-radius: 50rem;
+    background-size: 105%;
+    background-position: center;
+    border: solid 0.6rem white;
+}
+
+.KatarzynaPhoto {
+    background-image: url('../Katarzyna.jpg');
+}
+
+.MateuszPhoto {
+    background-image: url('../Mateusz.jpg');
+}
+
+.RomekPhoto {
+    background-image: url('../RomekProfil.jpg');
+}
+
+.MainCoachDescriptionContainer {
+}
+
+
+.ClubInfoSubtitle-Invert {
+    text-align: justify;
+    padding: 1.6rem 1.6rem;
+    color: black;
+    background-color: white;
+    border-radius: 1rem;
+    font-weight: bolder;
+}
+
+.ArriveLeft {
+}
+
+.ArriveRight {
+}
+
+.ArriveBottom {
+}
+
+.ArriveTop {
+}
+
+.Arrive-BottomLeft-Rotate {
+}
+
+.Arrive-BottomRight-Rotate {
+}
+
+.Arrive-TopLeft-Rotate {
+}
+
+.Arrive-TopRight-Rotate {
+}
+/*Osiągnięcia klubowe*/
+.ClubAchievementsSection {
+    height: 300vh;
+    background: black;
+}
+
+.ClubInfoSubtitle {
+    color: white;
+}
+
+.ClubInfoSubtitlePhoto {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    font-family: 'Tilt Warp', sans-serif;
+    font-weight: 900;
+    color: white;
+    height: 75vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
+    align-items: center;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(21, 21, 21, 1)), url('../medale.jpg');
+}
+
+.LineAchievements {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 8rem 2rem;
+    color: white;
+    padding: 0 2rem 0 0;
+}
+
+.PhotoAchievements {
+    width: 50vw;
+    height: 40vh;
+    background-repeat: no-repeat;
+    background-size: 110%;
+    background-position: left;
+    margin-right: 5rem;
+    border: 2px solid white;
+    border-radius: 0.6rem;
+}
+
+.FirstPhotoAchievements {
+    background-image: url('../mistralZawody.jpg');
+}
+
+.SecondPhotoAchievements {
+    background-image: url('../Emilka.jpg');
+}
+
+.ThirdPhotoAchievements {
+    background-image: url('../Romek.jpg');
+}
+
+/*SUMMER CAMPS */
+
+.SummerCampsSection {
+    background-image: linear-gradient(rgb(21 21 21),rgb(27, 0, 33));
+    font-family: 'Bebas Neue', sans-serif;
+    color: white;
+    height: auto;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-content: center;
+    flex-direction: column;
+    padding-bottom: 20vh;
+    border:solid red 1px;
+}
+
+.SummerCampSubtitlePhoto {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    font-family: 'Tilt Warp', sans-serif;
+    font-weight: 900;
+    color: white;
+    height: 75vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
+    align-items: center;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(21, 21, 21, 1)), url('../smallMistrals2.png');
+}
+
+.SmallMistralsSequence {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-size: 103%;
+    background-position: center center;
+    border-radius: 0.6rem;
+    margin: 1rem;
+    border: solid white 0.6rem;
+}
+
+.Photo-Medium {
+    height: 23rem;
+    width: 35rem;
+}
+
+.Photo-Large {
+    height: 40rem;
+    width: 68.4rem;
+}
+
+.SmallMistrals1 {
+    background-image: url('../smallMistrals1.png');
+}
+
+.SmallMistrals2 {
+    background-image: url('../smallMistrals3.png');
+}
+
+.SmallMistrals3 {
+    background-image: url('../smallMistrals4.png');
+}
+
+.SmallMistrals4 {
+    background-image: url('../smallMistrals6.png');
+}
+
+.SmallMistrals5 {
+    background-image: url('../smallMistrals5.png');
+}
+
+.SummerCamp1 {
+    background-image: url('../summerCamps1.png');
+}
+
+.SummerCamp2 {
+    background-image: url('../summerCamps2.png');
+}
+
+.SummerCamp3 {
+    background-image: url('../summerCamps3.png');
+}
+
+.SummerCamp4 {
+    background-image: url('../summerCamps4.png');
+}
+
+.SummerCamp5 {
+    background-image: url('../summerCamps5.png');
+}
+
+
+.SequenceMistralsPhotoHolder {
+    display: flex;
+    justify-content: space-around;
+}
+
+.Half-Down {
+    margin-top: -5rem;
+}
+
+.Half-Up {
+    margin-top: 10rem;
+}
+
+
