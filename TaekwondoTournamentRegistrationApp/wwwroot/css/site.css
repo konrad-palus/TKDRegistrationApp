@@ -71,8 +71,6 @@ body {
     background-color: rgb(30 30 30);
 }
 
-
-
 .formContainer {
     display: flex;
     flex-direction: column;
@@ -245,7 +243,6 @@ body {
     min-height: 40rem;
     padding-left: 10rem;
     padding-right: 10rem;
-    width: 100%;
 }
 
 .SectionTitleH1 {
@@ -794,7 +791,7 @@ html.lenis {
 
 .AboutTitle {
     font-kerning: none;
-    padding: 2rem 5rem;
+    padding: 2rem 1rem;
 }
 
 .SuperLarge {
@@ -838,24 +835,29 @@ html.lenis {
 }
 
 .Highlight-yellow-black {
-    font-family: 'Tilt Warp', sans-serif;
+    font-family: 'Bebas Neue', sans-serif;
     background-color: yellow;
     color: black;
-    padding: 0rem 0.6rem;
+    padding: 0.2rem 0.6rem;
     border-radius: 0.15rem;
+    font-weight:700;
 }
 
 .Highlight-White-Black {
-    font-family: 'Tilt Warp', sans-serif;
+    font-family: 'Bebas Neue', sans-serif;
     background-color: white;
     color: black;
-    padding: 0rem 0.6rem;
+    padding: 0.2rem 0.6rem;
+    font-weight: 700;
     border-radius: 0.15rem;
 }
 
 .ClubInfoSubtitle {
     text-align: justify;
-    padding: 1rem 6rem;
+    padding: 1rem 1rem;
+    max-width:65vw;
+    margin-left:auto;
+    margin-right:auto;
 }
 
 .CoachCard {
@@ -863,6 +865,19 @@ html.lenis {
     color: white;
     padding: 3rem;
     display: flex;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    justify-self: center;
+    gap: 3rem;
+    margin: 3rem 1rem;
+}
+.CoachCard-Reverted {
+    border-radius: 3rem;
+    color: white;
+    padding: 3rem;
+    display: flex;
+    flex-direction:row-reverse;
     align-content: center;
     justify-content: center;
     align-items: center;
@@ -944,7 +959,8 @@ html.lenis {
 }
 /*Osiągnięcia klubowe*/
 .ClubAchievementsSection {
-    height: 300vh;
+    height: auto;
+    padding-bottom:30vh;
     background: black;
     background-image: linear-gradient(rgb(21 21 21),rgb(27, 0, 33));
     font-family: 'Bebas Neue', sans-serif;
@@ -970,19 +986,24 @@ html.lenis {
     align-items: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(21, 21, 21, 1)), url('../medale.jpg');
 }
-
+.AchievementsContent{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-items:center;
+}
 .LineAchievements {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    margin: 8rem 2rem;
+    margin: 1rem 1rem;
     color: white;
-    padding: 0 2rem 0 0;
+    padding: 1rem 1rem;
 }
 
 .PhotoAchievements {
-    width: 50vw;
-    height: 40vh;
+    width: 40rem;
+    height: 26rem;
     background-repeat: no-repeat;
     background-size: 110%;
     background-size: cover;
@@ -1060,7 +1081,9 @@ html.lenis {
 }
 .Photo-Large {
     height: 40rem;
-    width: 68.4rem;
+    width: 72rem;
+    margin-left:auto;
+    margin-right:auto;
 }
 
 .SmallMistrals1  {
@@ -1097,7 +1120,8 @@ html.lenis {
 
 .SequenceMistralsPhotoHolder {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    align-content:center;
 }
 .Half-Down{
     margin-top:-5rem;
