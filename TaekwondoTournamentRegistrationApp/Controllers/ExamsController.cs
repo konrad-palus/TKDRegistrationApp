@@ -7,7 +7,6 @@ using TaekwondoTournamentRegistrationApp.Models.ViewModels;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TaekwondoTournamentRegistrationApp.Services.Static;
 using TKDRegistrationApp.Data;
-using TKDRegistrationApp.Models.Entities;
 
 namespace TaekwondoTournamentRegistrationApp.Controllers
 {
@@ -224,7 +223,7 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
                     var allRegistrations = _context.ExaminationRegistrations
                     .Where(x => x.ExamId == id)
                     .ToList();
-                    var filePath = _csvService.SaveExamRegistrationsToCsvFile(allRegistrations, exam.ExamName);
+                    var filePath = _csvService.SaveExamRegistrationsToCsvFile(allRegistrations, _webHostEnvironment.WebRootPath, exam.ExamName);
                     await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Kopia zapasowa wykonana podczas usunięcia egzaminu - Zapisy na egzamin {exam.ExamName}", $"Podczas usuwania egzaminu dostaniesz kopię zapasową ostatniej aktualnej wersji listy uczestników. Aby zmienić to ustawienie udaj się do panelu Ustawienia na swoim koncie Administratora.Plik zawierający zapisy jest w załączniku", filePath);
 
                     System.IO.File.Delete(filePath);
@@ -256,7 +255,7 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
                 .Where(x => x.ExamId == id)
                 .ToList();
 
-            var filePath = _csvService.SaveExamRegistrationsToCsvFile(allRegistrationsForCompetition, exam.ExamName);
+            var filePath = _csvService.SaveExamRegistrationsToCsvFile(allRegistrationsForCompetition,_webHostEnvironment.WebRootPath , exam.ExamName);
             await _emailService.SendEmailAsync(_context.Users.First()!.Email, $"Zapisy na egzamin {exam.ExamName}", "Plik zawierający zapisy jest w załączniku", filePath);
             System.IO.File.Delete(filePath);
             TempData["Message"] = "Email z listą rejestracji został wysłany pomyślnie. Sprawdź skrzynkę mailową Konta Administratora.";
@@ -273,8 +272,7 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SendGroupEmail([Bind("ExamId,Subject,Content")] GroupExamEmailModel model)
+        public async Task<IActionResult> SendGroupEmail(GroupExamEmailModel model)
         {
             if (!ModelState.IsValid)
             {

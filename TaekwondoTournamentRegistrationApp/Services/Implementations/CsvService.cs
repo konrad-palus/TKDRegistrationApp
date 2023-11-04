@@ -14,9 +14,9 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
     {
         private string _filePath = "wwwroot\\";
 
-        public string SaveCompetitionRegistrationsToCsvFile(IEnumerable<CompetitionRegistration> registrations, string competitionName)
+        public string SaveCompetitionRegistrationsToCsvFile(IEnumerable<CompetitionRegistration> registrations,string webrootPath, string competitionName)
         {
-            var fullPath = _filePath + $"zapisy-{competitionName.Replace(' ', '-')}-{DateTime.Now.ToShortDateString()}.csv";
+            var fullPath = Path.Combine(webrootPath, $"zapisy-{competitionName.Replace(' ','-')}-{DateTime.Now.Month}-{DateTime.Now.Day}.csv");
             if (File.Exists(fullPath))
             {
                 File.Delete(fullPath);
@@ -72,9 +72,9 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
             };
         }
 
-        public string SaveExamRegistrationsToCsvFile(IEnumerable<ExamRegistration> registrations, string examName)
+        public string SaveExamRegistrationsToCsvFile(IEnumerable<ExamRegistration> registrations, string webrootPath, string examName)
         {
-            var fullPath = _filePath + $"zapisy-{examName.Replace(' ', '-')}-{DateTime.Now.ToShortDateString()}.csv";
+            var fullPath = Path.Combine(webrootPath, $"zapisy-{examName.Replace(' ', '-')}-{DateTime.Now.Month}-{DateTime.Now.Day}.csv");
 
             var examRegistrationsCsvRows = registrations
                 .OrderBy(x => x.Age)
