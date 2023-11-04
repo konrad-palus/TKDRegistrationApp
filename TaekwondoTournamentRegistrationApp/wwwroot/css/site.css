@@ -811,12 +811,13 @@ html.lenis {
     background-image: linear-gradient(rgb(21 21 21),rgb(14, 0, 28));
     font-family: 'Bebas Neue', sans-serif;
     color: white;
-    height: 680vh;
+    height: auto;
     width: 100%;
     display: flex;
     justify-content: flex-start;
     align-content: center;
     flex-direction: column;
+    padding-bottom:30vh;
 }
 
 .Highlight-yellow-black {
@@ -861,7 +862,7 @@ html.lenis {
     border-radius: 50rem;
     background-size: 105%;
     background-position: center;
-    /*margin:5rem 2rem;*/
+    border: solid 0.6rem white;
 }
 .CoachPhoto-Secondary {
     height: 28rem;
@@ -871,7 +872,7 @@ html.lenis {
     border-radius: 50rem;
     background-size: 105%;
     background-position: center;
-    /*margin:5rem 2rem;*/
+    border:solid 0.6rem white;
 }
 .KatarzynaPhoto {
     background-image: url('../Katarzyna.jpg');
@@ -883,10 +884,8 @@ html.lenis {
     background-image: url('../RomekProfil.jpg');
 }
 
-
 .MainCoachDescriptionContainer {
 }
-
 
 
 .ClubInfoSubtitle-Invert {
@@ -909,7 +908,18 @@ html.lenis {
 .ArriveTop{
 
 }
+.Arrive-BottomLeft-Rotate{
 
+}
+.Arrive-BottomRight-Rotate{
+
+}
+.Arrive-TopLeft-Rotate{
+
+}
+.Arrive-TopRight-Rotate{
+
+}
 /*Osiągnięcia klubowe*/
 .ClubAchievementsSection {
     height: 300vh;
@@ -976,12 +986,13 @@ html.lenis {
     background-image: linear-gradient(rgb(21 21 21),rgb(27, 0, 33));
     font-family: 'Bebas Neue', sans-serif;
     color: white;
-    height: 680vh;
+    height: auto;
     width: 100%;
     display: flex;
     justify-content: flex-start;
     align-content: center;
     flex-direction: column;
+    padding-bottom:20vh;
 }
 .SummerCampSubtitlePhoto {
     background-repeat: no-repeat;
@@ -998,4 +1009,65 @@ html.lenis {
     flex-direction: column;
     align-items: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(21, 21, 21, 1)), url('../smallMistrals2.png');
+}
+.SmallMistralsSequence {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-size: 103%;
+    background-position: center center;
+    border-radius: 0.6rem;
+    margin: 1rem;
+    border: solid white 0.6rem;
+}
+.Photo-Medium {
+    height: 23rem;
+    width: 35rem;
+}
+.Photo-Large {
+    height: 40rem;
+    width: 68.4rem;
+}
+
+.SmallMistrals1  {
+    background-image: url('../smallMistrals1.png');
+}
+.SmallMistrals2  {
+    background-image: url('../smallMistrals3.png');
+}
+.SmallMistrals3  {
+    background-image: url('../smallMistrals4.png');
+}
+.SmallMistrals4 {
+    background-image: url('../smallMistrals6.png');
+}
+.SmallMistrals5 {
+    background-image: url('../smallMistrals5.png');
+}
+
+.SummerCamp1 {
+    background-image: url('../summerCamps1.png');
+}
+.SummerCamp2 {
+    background-image: url('../summerCamps2.png');
+}
+.SummerCamp3 {
+    background-image: url('../summerCamps3.png');
+}
+.SummerCamp4 {
+    background-image: url('../summerCamps4.png');
+}
+.SummerCamp5 {
+    background-image: url('../summerCamps5.png');
+}
+
+
+.SequenceMistralsPhotoHolder {
+    display: flex;
+    justify-content: space-around;
+}
+.Half-Down{
+    margin-top:-5rem;
+}
+.Half-Up {
+    margin-top: 10rem;
 }
