@@ -99,8 +99,6 @@ public enum KickBoxingAgeCategories
     KadetStarszy,
     [Display(Name = "Juniorzy 16-18 lat")]
     Juniorzy,
-    [Display(Name = "Młodzieżowcy 19-23 lat")]
-    Mlodziezowcy,
     [Display(Name = "Seniorzy 19-40 lat")]
     Seniorzy,
     [Display(Name = "Mastersi 41-55 lat")]
