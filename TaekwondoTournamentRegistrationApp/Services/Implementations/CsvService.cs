@@ -1,6 +1,5 @@
 ﻿using CsvHelper;
 using CsvHelper.Configuration;
-using NuGet.Versioning;
 using System.Globalization;
 using System.Text;
 using TaekwondoTournamentRegistrationApp.Models.Entities;
@@ -27,7 +26,7 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
                 .ThenBy(r => r.Weight)
                 .ThenBy(r => r.Height);
 
-            using var writer = new StreamWriter(fullPath);
+            using var writer = new StreamWriter(fullPath, true, new UTF8Encoding(true));
             using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture) { Delimiter = ";", Encoding = Encoding.UTF8 });
             csv.WriteRecords(sortedRegistrations.Select(MapRegistrationToCsvRecord));
 
@@ -82,7 +81,7 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
                 .ToList()
                 .ConvertAll(x => new CsvExamRegistrationRecord(x));
 
-            using var writer = new StreamWriter(fullPath);
+            using var writer = new StreamWriter(fullPath, true, new UTF8Encoding(true));
             using var csv = new CsvWriter(writer, new CsvConfiguration(CultureInfo.InvariantCulture) { Delimiter = ";", Encoding = Encoding.UTF8 });
             csv.WriteRecords(examRegistrationsCsvRows);
 
