@@ -1,4 +1,8 @@
 
+
+html , body {
+    box-sizing:border-box;
+}
 /* Chrome, Safari, Edge, Opera */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
@@ -332,14 +336,14 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     border-radius: 0.6rem;
-    box-shadow: 2px,20px, 20px;
+    box-shadow: 2px, 20px, 20px;
 }
 
 .PosterImgContainerBig {
     min-width: 33rem;
-    min-height: 50rem;
+    min-height: 46rem;
     max-width: 35rem;
-    max-height: 48rem;
+    max-height: 49rem;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -1033,7 +1037,7 @@ html.lenis {
 
 /*SUMMER CAMPS */
 
-.SummerCampsSection {
+.AboutSection {
     background-image: linear-gradient(rgb(21 21 21),rgb(27, 0, 33));
     font-family: 'Bebas Neue', sans-serif;
     color: white;
