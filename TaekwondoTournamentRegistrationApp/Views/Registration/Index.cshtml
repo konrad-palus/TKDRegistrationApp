@@ -21,7 +21,7 @@
                         <div class="CompetitionCardInner">
                             @if (competition.CompetitionPosterUrl != string.Empty)
                             {
-                                <div class="PosterImgContainer" style="background-image:url('@competition.CompetitionPosterUrl')"></div>
+                                <img class="PosterImgContainer" src="@competition.CompetitionPosterUrl" />
                             }
                             else
                             {
@@ -56,7 +56,7 @@
                         <div class="CompetitionCardInner">
                             @if (exam.ExamPosterUrl != string.Empty)
                             {
-                                <div class="PosterImgContainer" style="background-image:url('@exam.ExamPosterUrl')"></div>
+                                <img class="PosterImgContainer" src="@exam.ExamPosterUrl" />
                             }
                             else
                             {

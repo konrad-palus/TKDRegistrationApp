@@ -276,7 +276,7 @@ body {
 
 .PosterImgContainer {
     width: 100%;
-    min-width: 6rem;
+    min-width: 8rem;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -284,8 +284,10 @@ body {
     box-shadow: 2px,20px, 20px;
 }
 .PosterImgContainerBig {
-    min-width: 80vw;
-    min-height: 120vw;
+    min-width: 60vw;
+    min-height: 110vw;
+    width:contain;
+    height:auto;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -297,7 +299,7 @@ body {
     min-width: 10rem;
     min-height: 15rem;
     max-width: 11rem;
-    max-height: 12rem;
+    max-height: 16.5rem;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
