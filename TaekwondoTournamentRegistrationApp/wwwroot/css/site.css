@@ -332,7 +332,7 @@ body {
     max-width:24rem;
     min-height: 21rem;
     width: contain;
-    height: auto;
+    height: fit-content;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -344,7 +344,7 @@ body {
     min-width: 26rem;
     max-width: 36rem;
     width:contain;
-    height:auto;
+    height:fit-content;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
