@@ -106,6 +106,10 @@
                 {
                     <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>().SkipLast(1)" class="selectpicker w-100"></select>
                 }
+                else if (Convert.ToInt32(Model.AgeCategory) == (int)TaekwondoAgeCategories.DzieckoStarsze)
+                {
+                    <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>()" class="selectpicker w-100"></select>
+                }
                 else
                 {
                     <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>().Skip(1)" class="selectpicker w-100"></select>
