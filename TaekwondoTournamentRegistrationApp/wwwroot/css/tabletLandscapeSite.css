@@ -1083,9 +1083,9 @@ html.lenis {
     background-size: cover;
     background-size: 103%;
     background-position: center center;
-    border-radius: 0.6rem;
+    border-radius: 0.1rem;
     margin: 1rem;
-    border: solid white 0.6rem;
+    border: solid white 0.1rem;
 }
 
 .Photo-Medium {
