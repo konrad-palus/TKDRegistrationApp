@@ -149,8 +149,8 @@ namespace TKDRegistrationApp.Controllers
 
         // COMPETITIONS
 
-        public IActionResult Register([FromQuery] int competitionId)
-        {
+        public IActionResult Register(int competitionId)
+       {
             var competition = _context.Competitions
                                        .Include(c => c.Categories)
                                        .FirstOrDefault(c => c.Id == competitionId)
