@@ -18,7 +18,7 @@
                     <h4 class="CompetitionNameHeader">@Enum.GetName(typeof(CompetitionType), competition.CompetitionType)</h4> 
                     <h5 class="CompetitionDateHeader">@competition.CompetitionDate.ToString("dd.M.yyyy hh:mm") - @competition.CompetitionAddress</h5>
                     <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
-                        <div class="CompetitionCardInner">
+                        <div class="CompetitionCardInner" >
                             @if (competition.CompetitionPosterUrl != string.Empty)
                             {
                                 <img class="PosterImgContainer" src="@competition.CompetitionPosterUrl" />
@@ -27,22 +27,20 @@
                             {
                                 <img class="PosterImgContainer"  src="/CompetitionPosters/@competition.CompetitionLocalPosterFile" />
                             }
-                            <div class="DescriptionAndRegisterBtnContainer">
-                                <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</p>
-                                <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
-                                @if(competition.RegistrationDeadline > DateTime.Now)
-                                {
-                                    <button type="submit" class="RegisterToCompetitionButton w-100">
-                                        Zapisz się
-                                    </button>
-                                }
-                                else
-                                {
-                                    <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled>
-                                        Termin zapisów upłynął
-                                    </button>
-                                }
-                            </div>
+                            <span class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</span>
+                            <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
+                            @if(competition.RegistrationDeadline > DateTime.Now)
+                            {
+                                <button type="submit" class="RegisterToCompetitionButton w-100">
+                                    Zapisz się
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled>
+                                    Termin zapisów upłynął
+                                </button>
+                            }
                         </div>
                     </form>
                 </div>
@@ -62,22 +60,21 @@
                             {
                                 <img class="PosterImgContainer" src="/CompetitionPosters/@exam.ExamLocalPosterFile" />
                             }
-                            <div class="DescriptionAndRegisterBtnContainer">
-                                <p class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(exam.Description))</p>
-                                <input type="hidden" value="@exam.ExamId" name="examId" />
-                                @if (exam.RegistrationDeadline > DateTime.Now)
-                                {
-                                    <button type="submit" class="RegisterToCompetitionButton w-100">
-                                        Zapisz się
-                                    </button>
-                                }
-                                else
-                                {
-                                    <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled>
-                                        Termin zapisów upłynął
-                                    </button>
-                                }
-                            </div>
+                            <span class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(exam.Description))</span>
+                            <input type="hidden" value="@exam.ExamId" name="examId" />
+                            @if (exam.RegistrationDeadline > DateTime.Now)
+                            {
+                                <button type="submit" class="RegisterToCompetitionButton w-100">
+                                    Zapisz się
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled>
+                                    Termin zapisów upłynął
+                                </button>
+                            }
+                           
                         </div>
                     </form>
                 </div>
