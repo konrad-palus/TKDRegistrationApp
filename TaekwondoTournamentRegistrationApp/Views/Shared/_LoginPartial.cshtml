@@ -2,26 +2,24 @@
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
-<ul class="navbar-nav">
+
 @if (SignInManager.IsSignedIn(User))
 {
-   
-    <li>
-        <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zawody</a>
-    </li>
-    <li>
-        <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Exams" asp-action="Index">Egzaminy</a>
-    </li>
-    <li>
-        <form>
-            <a asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" class="nav-link lightHoverBtn">Wyloguj się</a>
-        </form>
-    </li>
-    <li>
-        <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Settings" asp-action="Index">
-            <i color="white"  class='bx bxs-cog bx-spin-hover SettingsButton'></i>
-        </a>
-    </li>
+    <ul class="navbar-nav">
+        <li>
+            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zawody</a>
+        </li>
+        <li>
+            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Exams" asp-action="Index">Egzaminy</a>
+        </li>
+        <li>
+            <a class="nav-link lightHoverBtn" asp-area="Identity" asp-page="/Account/Logout">Wyloguj się</a>
+        </li>
+        <li>
+            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Settings" asp-action="Index">
+                <i color="white"  class='bx bxs-cog bx-spin-hover SettingsButton'></i>
+            </a>
+        </li>
+    </ul>
 }
 
-</ul>

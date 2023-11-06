@@ -170,9 +170,6 @@
     <p class="event-status"></p>
 </div>
 <script>
-    //Jeśli Zawody to TKD i Kategoria Wiekowa DzieckoMłodsze to w Categories widzimy wszystkie kategorie, jeżeli nie DzieckoMłodsze widzimy wszystko oprócz soft
-
-    //kick Jeśli kategoria wiekowa to Seniors a gender to Men a formuła to Plansza, wagi ładujemy z enuma KickBoxingMatJuniorsMensAndYouthMensAndSeniorsMensWeightCategories
     var countDownDate = new Date("@Model.CompetitionDate.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
     var x = setInterval(function () {
         var now = new Date().getTime();
