@@ -799,11 +799,11 @@ html.lenis {
 }
 
 .SuperLarge {
-    font-size: 10vh;
+    font-size: 18vh;
 }
 
 .QuiteLarge {
-    font-size: 12vh;
+    font-size: 10vh;
     font-weight: bolder;
 }
 
@@ -893,26 +893,26 @@ html.lenis {
 }
 
 .CoachPhoto {
-    height: 34rem;
-    width: 34rem;
+    height: 28rem;
+    width: 28rem;
     background-image: url('../mainc.jpg');
     background-repeat: no-repeat;
     background-size: contain;
     border-radius: 50rem;
     background-size: 105%;
     background-position: center;
-    border: solid 0.6rem white;
+    border: solid 0.4rem white;
 }
 
 .CoachPhoto-Secondary {
-    height: 28rem;
-    width: 28rem;
+    height: 26rem;
+    width: 26rem;
     background-repeat: no-repeat;
     background-size: contain;
     border-radius: 50rem;
     background-size: 105%;
     background-position: center;
-    border: solid 0.6rem white;
+    border: solid 0.4rem white;
 }
 
 .KatarzynaPhoto {
