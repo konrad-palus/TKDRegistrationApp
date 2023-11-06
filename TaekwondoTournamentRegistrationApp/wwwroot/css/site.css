@@ -1,7 +1,8 @@
 
 
-html , body {
-    box-sizing:border-box;
+html, body {
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
 /* Chrome, Safari, Edge, Opera */
 input::-webkit-outer-spin-button,
