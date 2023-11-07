@@ -280,6 +280,12 @@ public enum KickboxingRingOlderJuniorAndYouthAndSeniorsMenWeightCategories
 
 }
 
+/*public enum StrangeThingsSomeonePick TODO jak będzie problem z kategoriami przekminić ifologie/enuma/wyłączenie niektórych kombinacji
+{
+    [Display(Name = "Błędna kategoria!")]
+    StrangeChoice = 1,
+}*/
+
 public enum KickboxingJuniorRingWomanWeightCategories
 {
     [Display(Name = "-36kg")]

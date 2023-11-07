@@ -240,6 +240,8 @@ namespace TKDRegistrationApp.Controllers
                     CompetitionId = registrationSecondPageRequestModel.CompetitionId,
                     RodoAccepted = registrationSecondPageRequestModel.RodoAccepted,
                     Categories = registrationSecondPageRequestModel.Categories,
+                    WeightCategory = registrationSecondPageRequestModel.WeightCategory,
+                    HeightCategory = registrationSecondPageRequestModel.HeightCategory,
                 };
 
                 return await RegisterAsync(viewModel);
@@ -289,8 +291,11 @@ namespace TKDRegistrationApp.Controllers
                                 Height = requestModel.Height,
                                 AgeCategory = requestModel.AgeCategory,
                                 Age = requestModel.Age,
+                                FightType = requestModel.FightType,
                                 Gender = requestModel.Gender,
                                 RodoAccepted = requestModel.RodoAccepted,
+                                HeightCategory = requestModel.HeightCategory,
+                                WeightCategory = requestModel.WeightCategory,
                             });
 
                             successfulRegistrationCategoryIds.Add(categoryId);

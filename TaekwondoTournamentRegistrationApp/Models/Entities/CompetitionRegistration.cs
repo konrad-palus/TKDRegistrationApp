@@ -18,6 +18,8 @@ namespace TKDRegistrationApp.Models.Entities
         public int Age { get; set; }
         [DisplayName("Płec")]
         public string Gender { get; set; } = string.Empty;
+        [DisplayName("Konkurencja")]
+        public string FightType { get; set; } = string.Empty;
         [Required]
         [DisplayName("Wzrost")]
         public int Height { get; set; }
@@ -37,6 +39,9 @@ namespace TKDRegistrationApp.Models.Entities
         public int CompetitionId { get; set; }
         public Competition Competition { get; set; }
         public bool RodoAccepted { get; set; } = false;
-        public int Poziom { get; set; }
+         [DisplayName("Kategoria wagowa")]
+        public int WeightCategory { get; set; }
+        [DisplayName("Kategoria wzrostowa")]
+        public int HeightCategory { get; set; }
     }
 }
