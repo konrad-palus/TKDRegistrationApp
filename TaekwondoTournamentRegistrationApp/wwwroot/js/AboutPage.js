@@ -22,7 +22,7 @@ scrollTrigger:
     })
 
     ScrollTrigger.matchMedia({
-    "(min-width: 1000px)": function() {
+    "(min-width: 576px)": function() {
         const titleText = new SplitType.create('#target')
 
             gsap.from(titleText.chars, {
@@ -257,7 +257,7 @@ trigger: 'body',
                 onUp: () => { ScrollTrigger.update(); },
             });
         },
-        "(max-width: 500px)": function() { // -----------MOBILE TRIGGER DEFINITIONS----------
+        "(max-width: 576px)": function() { // -----------MOBILE TRIGGER DEFINITIONS----------
     const titleText = new SplitType.create('#target')
 
             gsap.from(titleText.chars, {

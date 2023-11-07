@@ -12,7 +12,7 @@
     {
         <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
             <h5>@Model.CompetitionName @Model.CompetitionDate.ToShortDateString()</h5>
-            <img class="PosterImgContainerBig" src="/CompetitionPosters/@Model.PosterUrl" />
+            <img class="PosterImgContainerBig" src="@Model.PosterUrl" />
         </div>
     }
     else

@@ -803,7 +803,7 @@ html.lenis {
 }
 
 .QuiteLarge {
-    font-size: 10vh;
+    font-size: 9vh;
     font-weight: bolder;
 }
 
@@ -860,9 +860,10 @@ html.lenis {
 .ClubInfoSubtitle {
     text-align: justify;
     padding: 1rem 1rem;
-    max-width: 65vw;
+    max-width: 55vw;
     margin-left: auto;
     margin-right: auto;
+    font-size:1.8rem;
 }
 
 .CoachCard {
@@ -1073,7 +1074,7 @@ html.lenis {
 
 .TextAchievments {
     width: 45%;
-    margin-right: 5rem;
+    margin: 2rem;
     text-align: justify;
 }
 
@@ -1158,11 +1159,11 @@ html.lenis {
 .FirstButton {
     border-radius: 30rem;
     border-style: none;
-    padding: 3rem 5rem;
+    padding: 2rem 3rem;
     background-color: white;
     color: black;
     font-weight: 800;
-    font-size: 2.5rem;
+    font-size: 2rem;
     text-align: center;
     align-content: center;
     margin-top: 2rem;

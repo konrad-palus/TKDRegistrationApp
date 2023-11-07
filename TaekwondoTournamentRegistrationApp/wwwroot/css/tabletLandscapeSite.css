@@ -804,7 +804,7 @@ html.lenis {
 }
 
 .QuiteLarge {
-    font-size: 12vh;
+    font-size: 9vh;
     font-weight: bolder;
 }
 
@@ -867,16 +867,15 @@ html.lenis {
 }
 
 .CoachCard {
-    border-radius: 3rem;
     color: white;
-    padding: 3rem;
+    padding: 1rem;
     display: flex;
     align-content: center;
     justify-content: center;
     align-items: center;
     justify-self: center;
-    gap: 3rem;
-    margin: 3rem 1rem;
+    gap: 1.5rem;
+    margin: 1rem 1rem;
 }
 
 .CoachCard-Reverted {
@@ -894,20 +893,22 @@ html.lenis {
 }
 
 .CoachPhoto {
-    height: 34rem;
-    width: 34rem;
+    min-width:0rem;
+    min-height:0rem;
+    height: 28rem;
+    width: 28rem;
     background-image: url('../mainc.jpg');
     background-repeat: no-repeat;
     background-size: contain;
-    border-radius: 50rem;
+    border-radius: 60rem;
     background-size: 105%;
     background-position: center;
     border: solid 0.6rem white;
 }
 
 .CoachPhoto-Secondary {
-    height: 28rem;
-    width: 28rem;
+    height: 24rem;
+    width: 24rem;
     background-repeat: no-repeat;
     background-size: contain;
     border-radius: 50rem;
@@ -1014,13 +1015,13 @@ html.lenis {
 }
 
 .PhotoAchievements {
-    width: 40rem;
-    height: 26rem;
+    width: 30rem;
+    height: 20rem;
     background-repeat: no-repeat;
     background-size: 110%;
     background-size: cover;
     background-position: center;
-    border: 0.6rem solid white;
+    border: 0.4rem solid white;
     border-radius: 0.6rem;
 }
 
@@ -1073,8 +1074,8 @@ html.lenis {
 }
 
 .TextAchievments {
-    width: 45%;
-    margin-right: 5rem;
+    width: 40%;
+    margin:2rem;
     text-align: justify;
 }
 
@@ -1083,19 +1084,19 @@ html.lenis {
     background-size: cover;
     background-size: 103%;
     background-position: center center;
-    border-radius: 0.1rem;
-    margin: 1rem;
-    border: solid white 0.1rem;
+    border-radius: 0.6rem;
+    margin: 0.8rem;
+    border: solid white 0.4rem;
 }
 
 .Photo-Medium {
-    height: 23rem;
-    width: 35rem;
+    height: 18rem;
+    width: 28rem;
 }
 
 .Photo-Large {
-    height: 40rem;
-    width: 72rem;
+    height: 34rem;
+    width: 58rem;
     margin-left: auto;
     margin-right: auto;
 }
@@ -1159,14 +1160,14 @@ html.lenis {
 .FirstButton {
     border-radius: 30rem;
     border-style: none;
-    padding: 3rem 5rem;
+    padding: 1.2rem 2.6rem;
     background-color: white;
     color: black;
     font-weight: 800;
-    font-size: 2.5rem;
+    font-size: 1.9rem;
     text-align: center;
     align-content: center;
-    margin-top: 2rem;
+    margin-top: 1.6rem;
 }
 
 .HeaderSectionLast {

@@ -1,0 +1,27 @@
+1. Wywołać metodę /DatabaseBackup/Backup
+
+Po upewnieniu się, że otrzymaliśmy na email zapisy ze wszystkich wydarzeń oraz samą kopię pliku bazy danych:
+
+2. Wprowadzamy zmian na modelach encji
+
+3.Zmieniamy datę (PEŁNĄ) w rejestracji SQLite ("Data Source=Database_Rok_Miesiąc_Dzień.db")
+
+4.Otwieramy bazę danych backupową z pomocą DbBrowser 
+
+5. Dla każdej tabeli do przeniesienia OPRÓCZ USERS (Identity nie zaczytuje się poprawnie po ręcznym wklejeniu danych, jeszcze nie wiem czemu, users na razie nie przenosimy)
+----Klikamy prawym na cały zestaw danych do przeniesienia i "skopiuj jako SQL"
+----Wklejamy go jako string do List<string> SQLRestoreStrings do metody Restore w BackupController
+
+6. Publikujemy stronę na TESTOWĄ INSTANCJĘ
+
+7. Zakładamy nowe konto administratora
+
+8. wywołujemy metodę /DatabaseBackup/Restore
+
+9.Jeśli wszystko poszło dobrze, jesteśmy na widoku głównym listy wydarzeń. Jeśli nie, na wizytówce.
+
+10.Na maila przyjdą wyjątki rzucone podczas prób backupu oraz restore.
+
+11.Oklikujemy wszystkie scenariusze podstawowe w których grzebaliśmy, o które zmiany zahaczają.
+
+12.Jeśli wszystko poszło dobrze i jest oklikane poprawnie, operację od punktu 6 powtarzamy dla Produkcji.
