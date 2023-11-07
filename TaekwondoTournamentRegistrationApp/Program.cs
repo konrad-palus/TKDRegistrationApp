@@ -9,7 +9,7 @@ using TKDRegistrationApp.Data.Seeder;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlite("Data Source=Database_11_07.db"));
+    options.UseSqlite("Data Source=Database_2023_11_07.db"));
 
 builder.Services.AddDefaultIdentity<IdentityUser>(opt => opt.SignIn.RequireConfirmedAccount = false)
     .AddEntityFrameworkStores<ApplicationDbContext>();

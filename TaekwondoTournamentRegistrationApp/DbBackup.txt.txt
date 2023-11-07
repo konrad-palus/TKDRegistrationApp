@@ -1,10 +1,10 @@
-1. Wywołać metodę /DatabaseBackup/Backup
+1. Wywołać metodę /DatabaseBackup/Backup na obecnej instancji produkcyjnej
 
 Po upewnieniu się, że otrzymaliśmy na email zapisy ze wszystkich wydarzeń oraz samą kopię pliku bazy danych:
 
-2. Wprowadzamy zmian na modelach encji
+2. Wprowadzamy zmiany na modelach encji
 
-3.Zmieniamy datę (PEŁNĄ) w rejestracji SQLite ("Data Source=Database_Rok_Miesiąc_Dzień.db")
+3.Zmieniamy datę (PEŁNĄ) w rejestracji SQLite ("Data Source=Database_Rok_Miesiąc_Dzień.db") w Program.cs
 
 4.Otwieramy bazę danych backupową z pomocą DbBrowser 
 
