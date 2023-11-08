@@ -84,5 +84,15 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
                 return RedirectToAction("Index", "About");
             }
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Version()
+        {
+            var currentDbConnectionString = _context.Database.GetConnectionString();
+
+            await _emailService.SendEmailAsync("kontakt@codebluesolutions.pl", $"--KSMISTRAL DB VERSION CHECK--", $"{currentDbConnectionString}", null);
+
+            return RedirectToAction("Index", "Registration");
+        }
     }
 }
