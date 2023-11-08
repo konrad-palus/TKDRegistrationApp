@@ -5,6 +5,8 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
 {
     public class RegistrationFirstPageRequestModel
     {
+        public int CompetitionId { get; set; }
+
         [Required(ErrorMessage = "Pole Imię musi być wypełnione.")]
         [DisplayName("Imię")]
 
@@ -54,10 +56,7 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
         public string CompetitionName { get; set; } = string.Empty;
         public CompetitionType CompetitionType { get; set; }
         public DateTime CompetitionDate { get; set; }
-
         public DateTime RegistrationDeadline { get; set; }
-        public int CompetitionId { get; set; }
-
         public string PosterUrl { get; set; }
         public string PosterLocalFile { get; set; }
     }

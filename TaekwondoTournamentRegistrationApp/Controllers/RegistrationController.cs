@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System;
 using TaekwondoTournamentRegistrationApp.Models.Entities;
 using TaekwondoTournamentRegistrationApp.Models.RequestModels;
 using TaekwondoTournamentRegistrationApp.Models.ViewModels;
@@ -17,7 +18,7 @@ namespace TKDRegistrationApp.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly IEmailService _emailService;
-        
+
 
         public RegistrationController(ApplicationDbContext context, IEmailService emailService)
         {
@@ -61,7 +62,7 @@ namespace TKDRegistrationApp.Controllers
         [HttpGet]
         public IActionResult ExamRegister(int id)
         {
-            var exam = _context.Exams.Find(id) 
+            var exam = _context.Exams.Find(id)
                 ?? throw new Exception("Egzamin nie znaleziony");
 
             return View("ExamRegisterFirstPage", new ExamRegistrationFirstPageRequestModel()
@@ -85,17 +86,15 @@ namespace TKDRegistrationApp.Controllers
 
                 if (model.Age >= 13)
                 {
-                    var resultList = (int[])Enum.GetValues(typeof(UczniowskieSeniorskieOd13RokuŻycia));
-                    var selectListValues = resultList.ToList().ConvertAll(x => ((UczniowskieSeniorskieOd13RokuŻycia)x).GetDisplayName());
-                    secondPageViewModel.BeltLevelsSelectList = new SelectList(selectListValues,null);
+                    var selectListValues = Enum.GetValues<UczniowskieSeniorskieOd13RokuŻycia>().ToList().ConvertAll(x => x.GetDisplayName());
+                    secondPageViewModel.BeltLevelsSelectList = new SelectList(selectListValues, null);
                 }
                 else
                 {
-                    var resultList = (int[])Enum.GetValues(typeof(UczniowskieMłodzieżowe));
-                    var selectListValues = resultList.ToList().ConvertAll(x => ((UczniowskieMłodzieżowe)x).GetDisplayName());
+                    var selectListValues = Enum.GetValues<UczniowskieMłodzieżowe>().ToList().ConvertAll(x => x.GetDisplayName());
                     secondPageViewModel.BeltLevelsSelectList = new SelectList(selectListValues, null);
                 }
-                
+
                 return View("ExamRegisterSecondPage", secondPageViewModel);
             }
             ViewBag.Message = "Upewnij się, że wszystkie pola formularza są wypełnione poprawnie.";
@@ -127,7 +126,7 @@ namespace TKDRegistrationApp.Controllers
                     });
                     _context.SaveChanges();
 
-                    _emailService.SendEmailAsync(model.Email, "Potwierdzenie rejestracji na egzamin", $"<h3 style=\"margin-bottom:2rem;\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszego egzaminu,&nbsp;{model.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{model.ExamName}</strong>.<br>Twoja rejestracja obejmuje stopień egzaminu: <br><strong>{model.TargetedBeltLevel}</strong><br><br>Termin egzaminu to: <strong>{model.ExamDate.ToString("g")}</strong>. <br>Adres egzaminu to: <strong>{model.ExamPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
+                    _emailService.SendEmailAsync(model.Email, "Potwierdzenie rejestracji na egzamin", $"<h3 style=\"margin-bottom:2rem;\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszego egzaminu,&nbsp;{model.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{model.ExamName}</strong>.<br>Twoja rejestracja obejmuje stopień egzaminu: <br><strong>{model.TargetedBeltLevel}</strong><br><br>Termin egzaminu to: <strong>{model.ExamDate:dd.M.yyyy hh:mm}</strong>. <br>Adres egzaminu to: <strong>{model.ExamPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = true,
@@ -150,7 +149,7 @@ namespace TKDRegistrationApp.Controllers
         // COMPETITIONS
 
         public IActionResult Register(int competitionId)
-       {
+        {
             var competition = _context.Competitions
                                        .Include(c => c.Categories)
                                        .FirstOrDefault(c => c.Id == competitionId)
@@ -174,83 +173,100 @@ namespace TKDRegistrationApp.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> RegisterFirstPage(RegistrationFirstPageRequestModel registrationFirstPageRequestModel)
+        public IActionResult RegisterFirstPage(RegistrationFirstPageRequestModel firstPageRequest)
         {
-            if (ModelState.IsValid && DateTime.Now < registrationFirstPageRequestModel.RegistrationDeadline)
-            {
-                var competition = await _context.Competitions.FindAsync(registrationFirstPageRequestModel.CompetitionId) ?? throw new Exception("Zawody nie znalezione");
-
-                var viewModel = new RegistrationRequestModel()
-                {
-                    CompetitionName = competition.CompetitionName,
-                    CompetitionDate = competition.CompetitionDate,
-                    RegistrationDeadline = competition.RegistrationDeadline,
-                    CompetitionType = competition.CompetitionType,
-                    PosterUrl = competition.PosterUrl,
-                    PosterLocalFile = competition.PosterLocalFile,
-                    ClubName = registrationFirstPageRequestModel.ClubName,
-                    CompetitionId = registrationFirstPageRequestModel.CompetitionId,
-                    Email = registrationFirstPageRequestModel.Email,
-                    FirstName = registrationFirstPageRequestModel.FirstName,
-                    LastName = registrationFirstPageRequestModel.LastName,
-                    Weight = registrationFirstPageRequestModel.Weight,
-                    Height = registrationFirstPageRequestModel.Height,
-                    AgeCategory = registrationFirstPageRequestModel.AgeCategory,
-                    Age = registrationFirstPageRequestModel.Age,
-                    Gender = registrationFirstPageRequestModel.Gender,
-                    RodoAccepted = registrationFirstPageRequestModel.RodoAccepted,
-                    FightType = registrationFirstPageRequestModel.FightType,
-                };
-
-                return View("RegisterSecondPage", viewModel);
-
-            }
-            else
+            if (!ModelState.IsValid || DateTime.Now > firstPageRequest.RegistrationDeadline)
             {
                 ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
-                return View(registrationFirstPageRequestModel);
+                return View(firstPageRequest);
             }
+
+            var requestModel = new RegistrationRequestModel(firstPageRequest);
+
+            // Kategoria Wzrostowa SelectList
+
+            if (firstPageRequest.CompetitionType == CompetitionType.Taekwondo)
+            {
+                switch (int.Parse(firstPageRequest.AgeCategory))
+                {
+                    case (int)TaekwondoAgeCategories.DzieckoMłodsze:
+                    case (int)TaekwondoAgeCategories.DzieckoStarsze:
+                        requestModel.HeightCategoriesSelectList = new SelectList(Enum.GetValues<TaekwondoHeightSmallChildrensAndRegularChildrensCategories>().ToList().ConvertAll(x => x.GetDisplayName()));
+                        break;
+                    case (int)TaekwondoAgeCategories.KadetMłodszy:
+                        if (Convert.ToInt32(firstPageRequest.Gender) == (int)Gender.Mężczyzna)
+                        {
+                            requestModel.HeightCategoriesSelectList = new SelectList(Enum.GetValues<TaekwondoHeightYoungerCadetsMenCategories>().ToList().ConvertAll(x => x.GetDisplayName()));
+                        }
+                        else
+                        {
+                            requestModel.HeightCategoriesSelectList = new SelectList(Enum.GetValues<TaekwondoHeightYoungerCadetsWomanCategories>().ToList().ConvertAll(x => x.GetDisplayName()));
+                        }
+                        break;
+                }
+            }
+
+            // Kategoria Wagowa SelectList
+
+            if (firstPageRequest.CompetitionType == CompetitionType.Kickboxing)
+            {
+                if (Convert.ToInt32(firstPageRequest.FightType) == (int)FightType.Ring)
+                {
+                    if (Convert.ToInt32(firstPageRequest.Gender) == (int)Gender.Kobieta)
+                    {
+                        requestModel.WeightCategoriesSelectList = Convert.ToInt32(firstPageRequest.AgeCategory) switch
+                        {
+                            (int)KickBoxingAgeCategories.Juniorzy => new SelectList(Enum.GetValues<KickboxingJuniorRingWomanWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                            _ => new SelectList(Enum.GetValues<KickboxingOlderJuniorAndYouthAndSeniorsRingWomanWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                        };
+                    }
+                    else
+                    {
+                        requestModel.WeightCategoriesSelectList = Convert.ToInt32(firstPageRequest.AgeCategory) switch
+                        {
+                            (int)KickBoxingAgeCategories.Juniorzy => new SelectList(Enum.GetValues<KickboxingRingJuniorMenWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                            _ => new SelectList(Enum.GetValues<KickboxingRingOlderJuniorAndYouthAndSeniorsMenWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                        };
+                    }
+                }
+                else
+                {
+                    if (Convert.ToInt32(firstPageRequest.Gender) == (int)Gender.Kobieta)
+                    {
+                        requestModel.WeightCategoriesSelectList = Convert.ToInt32(firstPageRequest.AgeCategory) switch
+                        {
+                            (int)KickBoxingAgeCategories.Dzieci => new SelectList(Enum.GetValues<KickBoxingMatChildrenWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                            (int)KickBoxingAgeCategories.KadeciMlodsi or (int)KickBoxingAgeCategories.KadetStarszy => new SelectList(Enum.GetValues<KickboxingMatYoungerCadetsWomansAndOlderCadetsWomansWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                            (int)KickBoxingAgeCategories.Juniorzy or (int)KickBoxingAgeCategories.Seniorzy => new SelectList(Enum.GetValues<KickBoxingMatJuniorsWomenAndYouthWomenAndSeniorsWomenWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                            _ => new SelectList(Enum.GetValues<KickBoxingMatVeteransWomanWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                        };
+                    }
+                    else
+                    {
+                        requestModel.WeightCategoriesSelectList = Convert.ToInt32(firstPageRequest.AgeCategory) switch
+                        {
+                            (int)KickBoxingAgeCategories.Dzieci => new SelectList(Enum.GetValues<KickBoxingMatChildrenWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                            (int)KickBoxingAgeCategories.KadeciMlodsi or (int)KickBoxingAgeCategories.KadetStarszy => new SelectList(Enum.GetValues<KickboxingMatYoungerCadetsMensAndOlderCadetsMensWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                            (int)KickBoxingAgeCategories.Juniorzy or (int)KickBoxingAgeCategories.Seniorzy => new SelectList(Enum.GetValues<KickBoxingMatJuniorsMensAndYouthMensAndSeniorsMensWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                            _ => new SelectList(Enum.GetValues<KickBoxingMatVeteransWeightCategories>().ToList().ConvertAll(x => x.GetDisplayName())),
+                        };
+                    }
+                }
+            }
+            return View("RegisterSecondPage", requestModel);
         }
 
         [HttpPost]
-        public async Task<IActionResult> RegisterSecondPage(RegistrationRequestModel registrationSecondPageRequestModel)
+        public async Task<IActionResult> RegisterSecondPage(RegistrationRequestModel requestModel)
         {
-            if (ModelState.IsValid && DateTime.Now < registrationSecondPageRequestModel.RegistrationDeadline)
+            if (ModelState.IsValid && DateTime.Now < requestModel.RegistrationDeadline)
             {
-                var competition = await _context.Competitions.FindAsync(registrationSecondPageRequestModel.CompetitionId) ?? throw new Exception("Zawody nie znalezione");
-
-                var viewModel = new RegistrationRequestModel()
-                {
-                    CompetitionName = competition.CompetitionName,
-                    CompetitionDate = competition.CompetitionDate,
-                    RegistrationDeadline = competition.RegistrationDeadline,
-                    CompetitionType = competition.CompetitionType,
-                    PosterUrl = competition.PosterUrl,
-                    PosterLocalFile = competition.PosterLocalFile,
-                    FirstName = registrationSecondPageRequestModel.FirstName,
-                    LastName = registrationSecondPageRequestModel.LastName,
-                    Gender = registrationSecondPageRequestModel.Gender,
-                    FightType = registrationSecondPageRequestModel.FightType,
-                    Email = registrationSecondPageRequestModel.Email,
-                    ClubName = registrationSecondPageRequestModel.ClubName,
-                    Age = registrationSecondPageRequestModel.Age,
-                    Weight = registrationSecondPageRequestModel.Weight,
-                    Height = registrationSecondPageRequestModel.Height,
-                    AgeCategory = registrationSecondPageRequestModel.AgeCategory,
-                    CompetitionId = registrationSecondPageRequestModel.CompetitionId,
-                    RodoAccepted = registrationSecondPageRequestModel.RodoAccepted,
-                    Categories = registrationSecondPageRequestModel.Categories,
-                    WeightCategory = registrationSecondPageRequestModel.WeightCategory,
-                    HeightCategory = registrationSecondPageRequestModel.HeightCategory,
-                };
-
-                return await RegisterAsync(viewModel);
-
+                return await RegisterAsync(requestModel);
             }
             else
             {
                 ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
-                return View(registrationSecondPageRequestModel);
+                return View(requestModel);
             }
         }
 
@@ -313,7 +329,7 @@ namespace TKDRegistrationApp.Controllers
                 var successfulRegistrationCategoryNames = competition.CompetitionType == CompetitionType.Taekwondo ? successfulRegistrationCategoryIds.ConvertAll(x => ((TaekwondoCategories)x).GetDisplayName()) : successfulRegistrationCategoryIds.ConvertAll(x => ((KickBoxingCategories)x).GetDisplayName());
                 var failedRegistrationCategoryNames = competition.CompetitionType == CompetitionType.Taekwondo ? failedRegistrationCategoryIds.ConvertAll(x => ((TaekwondoCategories)x).GetDisplayName()) : failedRegistrationCategoryIds.ConvertAll(x => ((KickBoxingCategories)x).GetDisplayName());
 
-                await _emailService.SendEmailAsync(requestModel.Email, $"Potwierdzenie rejestracji na {competition.CompetitionName}", $"<h3 class=\"mb-2\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszych zawodów,&nbsp;{requestModel.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{competition.CompetitionName}</strong>.<br>Twoja rejestracja obejmuje Kategorie :<strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br> w Kategorii Wiekowej: <strong>{ageCategoryName}</strong>.<br>Termin zawodów to: <strong>{competition.CompetitionDate.ToShortDateString()}</strong>. <br>Adres zawodów to: <strong>{competition.CompetitionPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
+                await _emailService.SendEmailAsync(requestModel.Email, $"Potwierdzenie rejestracji na {competition.CompetitionName}", $"<h3 class=\"mb-2\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszych zawodów,&nbsp;{requestModel.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{competition.CompetitionName}</strong>.<br>Twoja rejestracja obejmuje Kategorie :<strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br> w Kategorii Wiekowej: <strong>{ageCategoryName}</strong>.<br>Termin zawodów to: <strong>{competition.CompetitionDate:dd.M.yyyy hh:mm}</strong>. <br>Adres zawodów to: <strong>{competition.CompetitionPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
 
                 ViewBag.CompetitionId = competition.Id;
 

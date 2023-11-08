@@ -39,9 +39,9 @@ namespace TKDRegistrationApp.Models.Entities
         public int CompetitionId { get; set; }
         public Competition Competition { get; set; }
         public bool RodoAccepted { get; set; } = false;
-         [DisplayName("Kategoria wagowa")]
-        public int WeightCategory { get; set; }
+        [DisplayName("Kategoria wagowa")]
+        public string WeightCategory { get; set; } = "Niewymagane";
         [DisplayName("Kategoria wzrostowa")]
-        public int HeightCategory { get; set; }
+        public string HeightCategory { get; set; } = "Niewymagane";
     }
 }

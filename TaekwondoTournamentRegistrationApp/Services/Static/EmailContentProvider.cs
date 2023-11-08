@@ -6,9 +6,8 @@
         {
           return @"
              <div style=""font-family: Arial, sans-serif; color: #333;margin-top: 1rem;"">
-             <p style=""margin-bottom: 10px;"">Pozdrawiam serdecznie,</p>
-             <strong style=""font-size: 18px; display: block; margin-bottom: 5px;"">Krzysztof Wiśniewski</strong>
-             <span style=""display: block; font-weight: bold; font-size: 16px; margin-bottom: 8px;"">Prezes Klubu Sportowego Mistral</span>
+             <p style=""margin-bottom: 10px;"">Pozdrawiamy serdecznie,</p>
+             <span style=""display: block; font-weight: bold; font-size: 16px; margin-bottom: 8px;"">Klub Sportowy Mistral</span>
              <span style=""display: block; margin-bottom: 8px;"">Tel: 513 383 352</span>
              <a href=""http://www.ksmistral.pl/content"" style=""color: #007BFF; text-decoration: none; display: block; margin-bottom: 5px;"">www.ksmistral.pl</a>
              </div>";
