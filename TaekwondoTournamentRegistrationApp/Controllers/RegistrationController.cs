@@ -157,7 +157,7 @@ namespace TKDRegistrationApp.Controllers
 
             var categoryOptions = new SelectList(competition.Categories, "Id", "FullName");
 
-            var viewModel = new RegistrationFirstPageRequestModel()
+            var registrationFirstPageRequestModel = new RegistrationFirstPageRequestModel()
             {
                 CompetitionId = competitionId,
                 CompetitionName = competition.CompetitionName,
@@ -168,7 +168,9 @@ namespace TKDRegistrationApp.Controllers
                 PosterLocalFile = competition.PosterLocalFile,
             };
 
-            return View("RegisterFirstPage", viewModel);
+            registrationFirstPageRequestModel.ClubNameSelectList = new SelectList(Enum.GetValues<EnumClubName>().ToList().ConvertAll(x => x.GetDisplayName()));
+
+            return View("RegisterFirstPage", registrationFirstPageRequestModel);
         }
 
 
@@ -182,6 +184,7 @@ namespace TKDRegistrationApp.Controllers
             }
 
             var requestModel = new RegistrationRequestModel(firstPageRequest);
+
 
             // Kategoria Wzrostowa SelectList
 

@@ -62,10 +62,9 @@
         </div>
         <div class="form-group mt-2">
             <label asp-for="ClubName" class="control-label"></label>
-            <input disabled asp-for="ClubName" class="form-disabled" value="KS MISTRAL" />
+            <select asp-for="ClubName" asp-items="@Model.ClubNameSelectList" class="selectpicker w-100"></select>
             <span asp-validation-for="ClubName" class="text-danger"></span>
         </div>
-        <input type="hidden" asp-for="ClubName" class="form-control" value="KS MISTRAL" />
         <div class="form-group mt-2">
             <label asp-for="Age" class="control-label"></label>
             <input asp-for="Age" onkeydown="return event.keyCode !== 69" class="form-control" type="number">
@@ -101,6 +100,7 @@
         <input type="hidden" asp-for="RegistrationDeadline" class="form-control" value="@Model.RegistrationDeadline" />
         <input type="hidden" asp-for="PosterUrl" class="form-control" value="@Model.PosterUrl" />
         <input type="hidden" asp-for="PosterLocalFile" class="form-control" value="@Model.PosterLocalFile" />
+        <input type="hidden" asp-for="ClubNameSelectList" class="form-control" value="@Model.ClubNameSelectList" />
         <div class="form-group form-check-inline mt-2">
             <label for="rodoCheckbox" class="control-label mt-3 mb-3">
                 <input type="checkbox" class="form-check-input" style="font-size:1.4rem;" asp-for="RodoAccepted" id="rodoCheckbox" />

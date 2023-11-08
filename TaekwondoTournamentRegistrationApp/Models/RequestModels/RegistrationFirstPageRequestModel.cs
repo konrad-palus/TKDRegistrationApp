@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
 {
@@ -39,9 +40,8 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
         [DisplayName("Wiek")]
         [Range(1, 100, ErrorMessage = "Wiek musi mieścić się w zakresie między 1 a 100")]
         public int Age { get; set; }
-        [Required(ErrorMessage = "Pole Nazwa Klubu musi być wypełnione.")]
-        [DisplayName("Nazwa Klubu")]
         public string ClubName { get; set; } = string.Empty;
+        public SelectList ClubNameSelectList { get; set; }
         [Required(ErrorMessage = "Kategoria wiekowa musi być wybrana.")]
         [DisplayName("Kategoria wiekowa")]
         public string AgeCategory { get; set; }

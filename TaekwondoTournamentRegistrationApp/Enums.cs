@@ -348,7 +348,7 @@ public enum KickBoxingMatYoungerCadetsPointfightingWeightCategories
 public enum KickboxingMatYoungerCadetsMensAndOlderCadetsMensWeightCategories
 {
     [Display(Name = "-32kg")]
-    Under32 = 1, 
+    Under32 = 1,
     [Display(Name = "-37kg")]
     Under37,
     [Display(Name = "-42kg")]
@@ -447,4 +447,17 @@ public enum KickBoxingMatVeteransWomanWeightCategories
     Under65,
     [Display(Name = "+65kg")]
     Over65,
+}
+
+
+public enum EnumClubName
+{
+    [Display(Name = "KS Mistral")]
+    KSMISTRAL = 1,
+    [Display(Name = "Jurajska Akademia Sportu")]
+    Jurajska,
+    [Display(Name = "ASW Wataha")]
+    Wataha,
+    [Display(Name = "KSW Gorilla")]
+    Gorilla,
 }
