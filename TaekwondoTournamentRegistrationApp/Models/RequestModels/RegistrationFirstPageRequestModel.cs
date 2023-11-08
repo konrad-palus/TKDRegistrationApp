@@ -40,6 +40,7 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
         [DisplayName("Wiek")]
         [Range(1, 100, ErrorMessage = "Wiek musi mieścić się w zakresie między 1 a 100")]
         public int Age { get; set; }
+        [DisplayName("Nazwa Klubu")]
         public string ClubName { get; set; } = string.Empty;
         public SelectList ClubNameSelectList { get; set; }
         [Required(ErrorMessage = "Kategoria wiekowa musi być wybrana.")]
