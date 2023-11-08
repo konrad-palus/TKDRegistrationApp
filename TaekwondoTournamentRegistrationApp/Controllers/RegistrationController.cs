@@ -168,11 +168,11 @@ namespace TKDRegistrationApp.Controllers
                 PosterLocalFile = competition.PosterLocalFile,
             };
 
-            registrationFirstPageRequestModel.ClubNameSelectList = new SelectList(Enum.GetValues<EnumClubName>().ToList().ConvertAll(x => x.GetDisplayName()));
+            registrationFirstPageRequestModel.TestSelectList = new List<string>(Enum.GetValues<EnumClubName>().ToList().ConvertAll(x => x.GetDisplayName()));
+            registrationFirstPageRequestModel.ClubNameSelectList = new SelectList(registrationFirstPageRequestModel.TestSelectList);
 
             return View("RegisterFirstPage", registrationFirstPageRequestModel);
         }
-
 
         [HttpPost]
         public IActionResult RegisterFirstPage(RegistrationFirstPageRequestModel firstPageRequest)
@@ -180,14 +180,20 @@ namespace TKDRegistrationApp.Controllers
             if (!ModelState.IsValid || DateTime.Now > firstPageRequest.RegistrationDeadline)
             {
                 ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
+                firstPageRequest.ClubNameSelectList = new SelectList(Enum.GetValues<EnumClubName>().ToList().ConvertAll(x => x.GetDisplayName()));
                 return View(firstPageRequest);
             }
 
             var requestModel = new RegistrationRequestModel(firstPageRequest);
 
+            FillHeightWeightSelectLists(firstPageRequest, requestModel);
 
-            // Kategoria Wzrostowa SelectList
+            return View("RegisterSecondPage", requestModel);
+        }
 
+        private static void FillHeightWeightSelectLists(RegistrationFirstPageRequestModel firstPageRequest, RegistrationRequestModel requestModel)
+        {
+            // wzrost
             if (firstPageRequest.CompetitionType == CompetitionType.Taekwondo)
             {
                 switch (int.Parse(firstPageRequest.AgeCategory))
@@ -208,9 +214,7 @@ namespace TKDRegistrationApp.Controllers
                         break;
                 }
             }
-
-            // Kategoria Wagowa SelectList
-
+            // waga
             if (firstPageRequest.CompetitionType == CompetitionType.Kickboxing)
             {
                 if (Convert.ToInt32(firstPageRequest.FightType) == (int)FightType.Ring)
@@ -256,7 +260,6 @@ namespace TKDRegistrationApp.Controllers
                     }
                 }
             }
-            return View("RegisterSecondPage", requestModel);
         }
 
         [HttpPost]
@@ -269,6 +272,7 @@ namespace TKDRegistrationApp.Controllers
             else
             {
                 ViewBag.Message = "Upewnij się, że pola formularza są wypełnione poprawnie.";
+                FillHeightWeightSelectLists(requestModel, requestModel);
                 return View(requestModel);
             }
         }

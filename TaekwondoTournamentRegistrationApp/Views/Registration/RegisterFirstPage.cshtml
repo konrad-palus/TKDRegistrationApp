@@ -41,7 +41,6 @@
             <select asp-for="Gender" asp-items="Html.GetEnumSelectList<Gender>()" class="selectpicker w-100"></select>
             <span asp-validation-for="Gender" class="text-danger"></span>
         </div>
-
         @if (Model.CompetitionType == CompetitionType.Kickboxing)
         {
             <div class="form-group mt-2">
@@ -54,7 +53,6 @@
         {
             <input type="hidden" asp-for="FightType" class="form-control" value=1 />
         }
-
         <div class="form-group mt-2">
             <label asp-for="Email" class="control-label"></label>
             <input asp-for="Email" class="form-control" />
@@ -100,7 +98,6 @@
         <input type="hidden" asp-for="RegistrationDeadline" class="form-control" value="@Model.RegistrationDeadline" />
         <input type="hidden" asp-for="PosterUrl" class="form-control" value="@Model.PosterUrl" />
         <input type="hidden" asp-for="PosterLocalFile" class="form-control" value="@Model.PosterLocalFile" />
-        <input type="hidden" asp-for="ClubNameSelectList" class="form-control" value="@Model.ClubNameSelectList" />
         <div class="form-group form-check-inline mt-2">
             <label for="rodoCheckbox" class="control-label mt-3 mb-3">
                 <input type="checkbox" class="form-check-input" style="font-size:1.4rem;" asp-for="RodoAccepted" id="rodoCheckbox" />
