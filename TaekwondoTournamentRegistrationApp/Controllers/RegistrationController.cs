@@ -167,9 +167,7 @@ namespace TKDRegistrationApp.Controllers
                 PosterUrl = competition.PosterUrl,
                 PosterLocalFile = competition.PosterLocalFile,
             };
-
-            registrationFirstPageRequestModel.TestSelectList = new List<string>(Enum.GetValues<EnumClubName>().ToList().ConvertAll(x => x.GetDisplayName()));
-            registrationFirstPageRequestModel.ClubNameSelectList = new SelectList(registrationFirstPageRequestModel.TestSelectList);
+            registrationFirstPageRequestModel.ClubNameSelectList = new SelectList(Enum.GetValues<EnumClubName>().ToList().ConvertAll(x => x.GetDisplayName()));
 
             return View("RegisterFirstPage", registrationFirstPageRequestModel);
         }
