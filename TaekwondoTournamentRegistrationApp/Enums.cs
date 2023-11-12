@@ -167,13 +167,13 @@ public enum TaekwondoHeightYoungerCadetsWomanCategories
     [Display(Name = "-140cm")]
     Under140 = 1,
     [Display(Name = "-145cm")]
-    Under145 = 2,
+    Under145,
     [Display(Name = "-150cm")]
-    Under150 = 2,
+    Under150,
     [Display(Name = "-155cm")]
-    Under155 = 2,
+    Under155,
     [Display(Name = "+155cm")]
-    Over150 = 2
+    Over155,
 }
 
 public enum TaekwondoHeightYoungerCadetsMenCategories
