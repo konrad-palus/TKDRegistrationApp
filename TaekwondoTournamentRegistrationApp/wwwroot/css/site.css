@@ -1139,11 +1139,11 @@ html.lenis {
 .FirstButton {
     border-radius: 30rem;
     border-style: none;
-    padding: 3rem 5rem;
+    padding: 1.5rem 3rem;
     background-color: white;
     color: black;
     font-weight: 800;
-    font-size: 2.5rem;
+    font-size: 2rem;
     text-align: center;
     align-content: center;
     margin-top: 2rem;
