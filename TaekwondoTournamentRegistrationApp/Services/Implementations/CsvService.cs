@@ -21,8 +21,6 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
 
             var sortedRegistrations = registrations
                 .OrderBy(r => r.AgeCategory)
-                .ThenBy(r => r.CategoryId)
-                .ThenBy(r => r.Gender)
                 .ThenBy(r => r.WeightCategory)
                 .ThenBy(r => r.HeightCategory);
 
