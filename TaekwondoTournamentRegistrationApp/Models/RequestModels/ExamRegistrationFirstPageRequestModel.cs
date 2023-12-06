@@ -23,6 +23,7 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
         public string ClubName { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Pole Wiek musi być wypełnione.")]
+        [Range(1, 100, ErrorMessage = "Wiek musi mieścić się w zakresie między 1 a 100")]
         [DisplayName("Wiek")]
         public int Age { get; set; }
 

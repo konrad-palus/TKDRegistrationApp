@@ -72,8 +72,13 @@
              <div style="text-align:center">
                 <p style="margin-bottom:3rem;"><a style="color:white" href="http://www.ksmistral.pl/content">ksmistral.pl</a></p>
                 @* <p style="margin: 0.2rem 0;"><a style="color:white" href="http://www.mistralcamp.pl">www.mistralcamp.pl</a></p> *@
-                <p style="color:grey">- Realizacja Code Blue Solutions @DateTime.Now.Year -</p>
-                <p style="color:grey">-  kontakt@@codebluesolutions.pl -</p>
+                <p><a style="color:rgb(200,200,200)" href="https://codebluesolutions.pl/">Realizacja CodeBlue Solutions @DateTime.Now.Year</a></p>
+
+                <a href="https://codebluesolutions.pl/">
+                    <img src="https://codebluesolutions.pl/assets/CBLogoMain.png" alt="Logo Code Blue Solutions strony internetowe" style="display: block; margin: auto; height: 3rem; margin-bottom: 1rem;">
+                </a>
+
+                <p style="color:rgb(200,200,200)">- kontakt@@codebluesolutions.pl -</p>
                 @if(UserManager.Users.Any())
                 {
                     <a style="color:grey;margin-top:3rem;text-decoration:none"  asp-area="Identity" asp-page="/Account/Login">Administracja</a>
