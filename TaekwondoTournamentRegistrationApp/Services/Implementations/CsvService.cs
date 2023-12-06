@@ -103,7 +103,7 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
             {
                 under13CupOrderDictionary.Add(under13EnumDisplayNames[i], i);
             }
-            for (int i = 0; i < over13CupOrderDictionary.Count; i++)
+            for (int i = 0; i < over13EnumDisplayNames.Count; i++)
             {
                 over13CupOrderDictionary.Add(over13EnumDisplayNames[i], i);
             }
@@ -117,7 +117,7 @@ namespace TaekwondoTournamentRegistrationApp.Services.Implementations
             }
             else
             {
-                throw new Exception("Belt level not found");
+                return 5; // TR uśredniająca łata jakby jednak milionowy enum się myknął ze spacją albo kropeczką
             }
         }
 
