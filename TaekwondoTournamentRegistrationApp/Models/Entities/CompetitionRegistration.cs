@@ -19,6 +19,7 @@ namespace TKDRegistrationApp.Models.Entities
         [DisplayName("Płec")]
         public string Gender { get; set; } = string.Empty;
         [DisplayName("Konkurencja")]
+
         public string FightType { get; set; } = string.Empty;
         [Required]
         [DisplayName("Wzrost")]
