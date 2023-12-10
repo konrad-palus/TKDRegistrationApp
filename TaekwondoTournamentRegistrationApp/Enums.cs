@@ -23,8 +23,10 @@ public enum FightType
 
 public enum UczniowskieMłodzieżowe
 {
+    [Display(Name = "Brak stopnia")]
+    BrakPasa = 1,
     [Display(Name = "10 cup - biały pas")]
-    BiałyPas = 1,
+    BiałyPas,
     [Display(Name = "9.1 cup - biały pas z żółtą belką")]
     BiałyPasŻółtaBelka,
     [Display(Name = "9.2 cup - biały pas z dwiema żółtymi belkami")]
@@ -66,8 +68,10 @@ public enum UczniowskieMłodzieżowe
 }
 public enum UczniowskieSeniorskieOd13RokuŻycia
 {
+    [Display(Name = "Brak stopnia")]
+    BrakPasa = 1,
     [Display(Name = "10 cup - biały pas")]
-    BiałyPas = 1,
+    BiałyPas,
     [Display(Name = "9 cup - biały pas z żółtą belka")]
     BiałyPasŻółtaBelka,
     [Display(Name = "8 cup - żółty pas")]
