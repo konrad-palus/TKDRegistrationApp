@@ -16,7 +16,7 @@
                 <div class="CompetitionCard">
                     <h2 class="CompetitionNameHeader">@competition.CompetitionName</h2>
                     <h4 class="CompetitionNameHeader">@Enum.GetName(typeof(CompetitionType), competition.CompetitionType)</h4> 
-                    <h5 class="CompetitionDateHeader">@competition.CompetitionDate.ToString("dd.M.yyyy hh:mm") - @competition.CompetitionAddress</h5>
+                    <h5 class="CompetitionDateHeader">@competition.CompetitionDate.ToString("dd.MM.yyyy HH:mm") - @competition.CompetitionAddress</h5>
                     <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
                         <div class="CompetitionCardInner" >
                             @if (competition.CompetitionPosterUrl != string.Empty)
@@ -29,7 +29,7 @@
                             }
                             <span class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(competition.Description))</span>
                             <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
-                            @if(competition.RegistrationDeadline > DateTime.Now)
+                            @if (DateTime.Compare(competition.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
                             {
                                 <button type="submit" class="RegisterToCompetitionButton w-100">
                                     Zapisz się
@@ -49,7 +49,7 @@
             {
                 <div class="CompetitionCard">
                     <h2 class="CompetitionNameHeader">@exam.ExamName</h2>
-                    <h5 class="CompetitionDateHeader">@exam.ExamDate.ToString("dd.M.yyyy hh:mm") - @exam.ExamAddress</h5>
+                    <h5 class="CompetitionDateHeader">@exam.ExamDate.ToString("dd.MM.yyyy HH:mm") - @exam.ExamAddress</h5>
                     <form class="OpenRegistrationPageForm" asp-action="ExamRegister" asp-controller="Registration" asp-route-id="@exam.ExamId" method="get">
                         <div class="CompetitionCardInner">
                             @if (exam.ExamPosterUrl != string.Empty)
@@ -62,7 +62,7 @@
                             }
                             <span class="CompetitionDescription">@Html.Raw(HtmlSanitiser.SanitiseHtml(exam.Description))</span>
                             <input type="hidden" value="@exam.ExamId" name="examId" />
-                            @if (exam.RegistrationDeadline > DateTime.Now)
+                            @if (DateTime.Compare(exam.RegistrationDeadline.ToUniversalTime(),DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
                             {
                                 <button type="submit" class="RegisterToCompetitionButton w-100">
                                     Zapisz się
@@ -74,7 +74,6 @@
                                     Termin zapisów upłynął
                                 </button>
                             }
-                           
                         </div>
                     </form>
                 </div>

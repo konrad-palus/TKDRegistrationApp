@@ -11,14 +11,14 @@
     @if (Model.PosterUrl != null && Model.PosterUrl != string.Empty)
     {
         <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
-            <h5>@Model.ExamName @Model.ExamDate.ToString("dd.M.yyyy hh:mm")</h5>
+            <h5>@Model.ExamName @Model.ExamDate.ToString("dd.MM.yyyy HH:mm")</h5>
             <img class="PosterImgContainerBig" src="@Model.PosterUrl" />
         </div>
     }
     else
     {
          <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
-            <h5>@Model.ExamName @Model.ExamDate.ToString("dd.M.yyyy hh:mm")</h5>
+            <h5>@Model.ExamName @Model.ExamDate.ToString("dd.MM.yyyy HH:mm")</h5>
             <img class="PosterImgContainerBig" src="/CompetitionPosters/@Model.PosterLocalFile" />
         </div>
     }
@@ -97,7 +97,6 @@
             <div class="countdown-text">Sekund</div>
         </div>
     </div>
-
     <h4 class="text-center mb-4 mt-4">Do wydarzenia pozostało</h4>
     <div class="countdown-wrapper mb-4">
         <div class="SingleCountdownItemContainer">

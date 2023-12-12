@@ -19,7 +19,6 @@ namespace TKDRegistrationApp.Controllers
         private readonly ApplicationDbContext _context;
         private readonly IEmailService _emailService;
 
-
         public RegistrationController(ApplicationDbContext context, IEmailService emailService)
         {
             _context = context;
@@ -104,7 +103,7 @@ namespace TKDRegistrationApp.Controllers
         [HttpPost]
         public IActionResult ExamRegister(ExamRegistrationRequestModel model)
         {
-            if (ModelState.IsValid)
+            if (ModelState.IsValid && model.RegistrationDeadline > DateTime.Now.AddHours(1))
             {
                 ViewBag.ExamId = model.ExamId;
                 if (!_context.ExaminationRegistrations.Where(x => x.ExamId == model.ExamId)
@@ -277,7 +276,7 @@ namespace TKDRegistrationApp.Controllers
 
         private async Task<IActionResult> RegisterAsync(RegistrationRequestModel requestModel)
         {
-            if (ModelState.IsValid && DateTime.Now < requestModel.RegistrationDeadline)
+            if (ModelState.IsValid && DateTime.Now.AddHours(1) < requestModel.RegistrationDeadline)
             {
                 var competition = await _context.Competitions.FindAsync(requestModel.CompetitionId) ?? throw new Exception("Zawody nie znalezione");
 
