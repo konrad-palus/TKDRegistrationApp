@@ -24,6 +24,5 @@ namespace TaekwondoTournamentRegistrationApp.Models.Entities
         [Required(ErrorMessage = "Pole Stopień Egzaminu musi być wypełnione.")]
         [DisplayName("Stopień egzaminu")]
         public string TargetedBeltLevel { get; set; }
-
     }
 }

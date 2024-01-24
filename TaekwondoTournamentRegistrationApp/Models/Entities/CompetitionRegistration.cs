@@ -1,7 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using TaekwondoTournamentRegistrationApp.Models.Entities;
 
 namespace TKDRegistrationApp.Models.Entities
 {
@@ -45,7 +44,5 @@ namespace TKDRegistrationApp.Models.Entities
         public string WeightCategory { get; set; } = "Niewymagane";
         [DisplayName("Kategoria wzrostowa")]
         public string HeightCategory { get; set; } = "Niewymagane";
-
- 
     }
 }

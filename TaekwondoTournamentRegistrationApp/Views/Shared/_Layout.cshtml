@@ -29,8 +29,9 @@
 </head>
 <body>
     <header style="margin-top:0rem;padding-top:0rem;">
-         <nav class="navbar navbar-expand-lg navbar-toggleable tkdNavbarMain box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-toggleable tkdNavbarMain box-shadow mb-3">
             <div class="container-fluid">
+                <a class="navbar-brand text-white" style="" asp-area="" asp-controller="Home" asp-action="Index"><img class="LogoMain" src="/Logo_Main_Mistral.png" /></a>
                 <button class="burgerButtonMain navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <i class='bx bx-menu'></i>
@@ -40,11 +41,14 @@
                         <li class="nav-item">
                             <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Registration" asp-action="Index">Zapisy Na Wydarzenia</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="About" asp-action="Index">Klub Sportowy Mistral</a>
+                        </li>
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
             </div>
-        </nav> 
+        </nav>
      </header>
     <div class="container mb-4">
         <main role="main">
@@ -53,10 +57,38 @@
     </div>
     <footer class="border-top footer footerMain mt-4 mb-0">
         <section class="footerSection">
-            <div style="text-align:center">
-                <a style="color:grey;margin-top:3rem;text-decoration:none" asp-area="Identity" asp-page="/Account/Login">Logowanie</a>
-                <a style="color:white;margin-top:3rem;text-decoration:none" asp-area="Identity" asp-page="/Account/Register">Załóż konto</a>
-            </div>
+            <container class="footerContainer">
+                <div style="display:flex;flex-direction:row; align-content:center;justify-content:center;">
+                    <a class="navbar-brand text-white" asp-area="" asp-controller="Home" asp-action="Index"><img class="LogoMainBig" src="/Logo_Main_Mistral.png" /></a>
+                </div>
+                <div style="padding:1rem;">
+                     <div class="FooterContentInfoContainer">
+                        <h4 class="FooterTitleHeader" style="">System Rejestracji Zawodników Klubu Sportowego Mistral</h4>
+                        <h4 style="margin-top:0; margin-bottom:0.3rem;">Kontakt</h4>
+                        <p style="margin: 0.2rem 0;"><strong>Telefon:</strong> 513 383 352</p>
+                        <p style="margin: 0.2rem 0;"><strong>Email:</strong> zawody.ksmistral@gmail.com</p>
+                    </div>
+                </div>
+            </container>
+             <div style="text-align:center">
+                <p style="margin-bottom:3rem;"><a style="color:white" href="http://www.ksmistral.pl/content">ksmistral.pl</a></p>
+                @* <p style="margin: 0.2rem 0;"><a style="color:white" href="http://www.mistralcamp.pl">www.mistralcamp.pl</a></p> *@
+                <p><a style="color:rgb(200,200,200)" href="https://codebluesolutions.pl/">Realizacja CodeBlue Solutions @DateTime.Now.Year</a></p>
+
+                <a href="https://codebluesolutions.pl/">
+                    <img src="https://codebluesolutions.pl/assets/CBLogoMain.png" alt="Logo Code Blue Solutions strony internetowe" style="display: block; margin: auto; height: 3rem; margin-bottom: 1rem;">
+                </a>
+
+                <p style="color:rgb(200,200,200)">- kontakt@@codebluesolutions.pl -</p>
+                @if(UserManager.Users.Any())
+                {
+                    <a style="color:grey;margin-top:3rem;text-decoration:none"  asp-area="Identity" asp-page="/Account/Login">Administracja</a>
+                }
+                else
+                {
+                    <a style="color:white;margin-top:3rem;text-decoration:none" asp-area="Identity" asp-page="/Account/Register">Załóż konto Administratora</a>
+                }
+             </div>
         </section>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

@@ -1,13 +1,13 @@
 ﻿@page
 @model RegisterModel
 @{
-    ViewData["Title"] = "Rejestracja Konta";
+    ViewData["Title"] = "Rejestracja Konta Administratora";
 }
 
 <div class="formContainer mt-4 mb-4">
     <div class="col-md-4 registrationForm mt-4 mb-4">
         <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-            <h4 class="header-secondary pt-3 mt-3">Utwórz Konto</h4>
+            <h4 class="header-secondary pt-3 mt-3">Utwórz konto administratora</h4>
             <hr />
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="form-floating mb-3">
@@ -25,15 +25,6 @@
                 <label asp-for="Input.ConfirmPassword">Potwierdź Hasło</label>
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>
-
-            @if (!Model.IsAdminRoleExists)
-            {
-                <div class="form-check mb-3">
-                    <input asp-for="Input.IsAdmin" class="form-check-input" />
-                    <label asp-for="Input.IsAdmin" class="form-check-label">Rejestruj jako administrator</label>
-                </div>
-            }
-
             <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btnMain">Utwórz konto</button>
         </form>
     </div>

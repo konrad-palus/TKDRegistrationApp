@@ -1,45 +1,25 @@
 ﻿@using Microsoft.AspNetCore.Identity
-@inject UserManager<IdentityUser> UserManager
 @inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
 
-@functions {
-    public bool IsUserAdmin()
-    {
-        if (!SignInManager.IsSignedIn(User))
-        {
-            return false;
-        }
-
-        var user = UserManager.GetUserAsync(User).GetAwaiter().GetResult();
-        if (user == null)
-        {
-            return false;
-        }
-
-        var roles = UserManager.GetRolesAsync(user).GetAwaiter().GetResult();
-        return roles.Contains("Administrator");
-    }
-}
 
 @if (SignInManager.IsSignedIn(User))
 {
     <ul class="navbar-nav">
-        @if (IsUserAdmin())
-        {
-            <li>
-                <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zawody</a>
-            </li>
-            <li>
-                <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Exams" asp-action="Index">Egzaminy</a>
-            </li>
-            <li>
-                <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Settings" asp-action="Index">
-                    <i color="white" class='bx bxs-cog bx-spin-hover SettingsButton'></i>
-                </a>
-            </li>
-        }
+        <li>
+            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zawody</a>
+        </li>
+        <li>
+            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Exams" asp-action="Index">Egzaminy</a>
+        </li>
         <li>
             <a class="nav-link lightHoverBtn" asp-area="Identity" asp-page="/Account/Logout">Wyloguj się</a>
         </li>
+        <li>
+            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Settings" asp-action="Index">
+                <i color="white"  class='bx bxs-cog bx-spin-hover SettingsButton'></i>
+            </a>
+        </li>
     </ul>
 }
+
