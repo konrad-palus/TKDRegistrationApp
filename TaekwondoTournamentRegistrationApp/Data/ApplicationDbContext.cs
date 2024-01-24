@@ -20,5 +20,6 @@ namespace TKDRegistrationApp.Data
         public DbSet<Exam> Exams { get; set; }
         public DbSet<ExamRegistration> ExaminationRegistrations { get; set; }
         public DbSet<About> About { get; set; }
+
     }
 }
