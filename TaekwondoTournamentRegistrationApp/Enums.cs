@@ -464,4 +464,14 @@ public enum EnumClubName
     Wataha,
     [Display(Name = "KSW Gorilla")]
     Gorilla,
+    [Display(Name = "LKSW DAN")]
+    LKSWDAN,
+    [Display(Name = "Azja Pabianice")]
+    AzjaPabianice,
+    [Display(Name = "Halla-San")]
+    HallaSan,
+    [Display(Name = "CSiR Agatsu")]
+    CSiRAgatsu,
+    [Display(Name = "SW Prime")]
+    SWPrime,
 }
