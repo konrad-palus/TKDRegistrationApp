@@ -112,7 +112,7 @@ public enum KickBoxingAgeCategories
 //dzieciaki tylko point
 public enum KickBoxingCategories
 {
-    [Display(Name = "Point fighting ")]
+    [Display(Name = "Pointfighting ")]
     Pointfighting = 1,
     [Display(Name = "Light contact")]
     LightContact,
@@ -140,7 +140,7 @@ public enum TaekwondoCategories
     TechnikiSpecjalne,
     [Display(Name = "Techniki Szybkościowe")]
     TechnikiSzybkosciowe,
-    [Display(Name = "Point Fighting")]
+    [Display(Name = "PointFighting")]
     Pointfighting
 }
 
