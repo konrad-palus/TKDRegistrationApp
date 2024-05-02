@@ -140,7 +140,7 @@ public enum TaekwondoCategories
     TechnikiSpecjalne,
     [Display(Name = "Techniki Szybkościowe")]
     TechnikiSzybkosciowe,
-    [Display(Name = "PointFighting")]
+    [Display(Name = "Pointfighting")]
     Pointfighting
 }
 
