@@ -125,7 +125,11 @@ namespace TKDRegistrationApp.Controllers
                     });
                     _context.SaveChanges();
 
-                    _emailService.SendEmailAsync(model.Email, "Potwierdzenie rejestracji na egzamin", $"<h3 style=\"margin-bottom:2rem;\">Z radością informujemy, że będziemy mieli przyjemność gościć Cię na liście uczestników naszego egzaminu,&nbsp;{model.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{model.ExamName}</strong>.<br>Twoja rejestracja obejmuje stopień egzaminu: <br><strong>{model.TargetedBeltLevel}</strong><br><br>Termin egzaminu to: <strong>{model.ExamDate:dd.M.yyyy hh:mm}</strong>. <br>Adres egzaminu to: <strong>{model.ExamPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
+                    _emailService.SendEmailAsync(model.Email, "Potwierdzenie rejestracji na egzamin", $"<h3 style=\"margin-bottom:2rem;\">Z radością informujemy, że będziemy mieli " +
+                        $"przyjemność gościć Cię na liście uczestników naszego egzaminu,&nbsp;{model.FirstName}!</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie" +
+                        $" Twojej rejestracji na <strong>{model.ExamName}</strong>.<br>Twoja rejestracja obejmuje stopień egzaminu: <br><strong>Obecny stopień: {model.CurrentBeltLevel}<br>Stopień" +
+                        $" egzaminowany {model.TargetedBeltLevel}</strong><br><br>Termin egzaminu to: <strong>{model.ExamDate:dd.M.yyyy hh:mm}</strong> (sprawdź dokładny dzień i godzinę na stronie\r\nklubowej). <br>Adres egzaminu to: <stro" +
+                        $"ng>{model.ExamPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = true,
