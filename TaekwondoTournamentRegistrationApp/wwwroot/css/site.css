@@ -20,6 +20,41 @@
     color: #F8C614;
 }
 
+.KhandH2 {
+    font-weight: 500;
+    font-size: 64px;
+    line-height: 97.86px;
+    font-family: 'Khand', sans-serif;
+}
+
+.KhandH3 {
+    font-weight: 500;
+    font-size: 52px;
+    line-height: 73px;
+    font-family: 'Khand', sans-serif;
+}
+
+.KhandH4 {
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 50px;
+    font-family: 'Khand', sans-serif;
+}
+
+.KhandParagrafh {
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 26px;
+    font-family: 'Khand', sans-serif;
+}
+
+.KhandFont {
+    font-family: 'Khand', sans-serif !important;
+}
+
+.SofiaSans {
+    font-family: 'Sofia Sans', sans-serif !important;
+}
 
 html, body {
     box-sizing: border-box;
