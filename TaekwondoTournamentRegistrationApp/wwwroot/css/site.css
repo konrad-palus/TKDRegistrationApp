@@ -1,4 +1,25 @@
 
+/*KOLORY MISTRAL object KLUBIE i APLIKACJI*/
+
+.MistralWhite {
+    color: #F5F5F5;
+}
+.MistralGrey {
+    color: #4D4D4D;
+}
+.MistralLightGrey {
+    color: #E0E0E0;
+}
+.MistralBlack {
+    color: #161616;
+}
+.MistralRed {
+    color: #C8102F;
+}
+.MistralGold {
+    color: #F8C614;
+}
+
 
 html, body {
     box-sizing: border-box;
@@ -33,15 +54,16 @@ input[type=number] {
     border-color: rgba(55, 55, 55, 1);
     border-radius: 20px;
 }
-    /*thumb hover*/
-    ::-webkit-scrollbar-thumb:hover {
-        background: rgba(98, 98, 98, 1);
-    }
 
-    /*thumb pressed*/
-    ::-webkit-scrollbar-thumb:active {
-        background: rgba(126, 126, 126, 1);
-    }
+/*thumb hover*/
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(98, 98, 98, 1);
+}
+
+/*thumb pressed*/
+::-webkit-scrollbar-thumb:active {
+    background: rgba(126, 126, 126, 1);
+}
 
 .preview-container {
     width: 100%;
