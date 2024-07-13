@@ -166,13 +166,6 @@ body {
 /*LAYOUT AND NAVBAR AND FOOTER*/
 
 
-.navbarContentContainer {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-}
 
 .navbarContentButtonsList {
     width: 90%;

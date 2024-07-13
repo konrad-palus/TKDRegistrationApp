@@ -253,13 +253,6 @@ body {
     width:100%;
 
 }
-.navbarContentContainer {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-}
 .navbarContentButtonsList {
     width: 80%;
     gap: 4rem;
@@ -267,6 +260,23 @@ body {
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    margin:0 auto !important;
+}
+.nav-left {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4rem;
+}
+.nav-right {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap:4rem;
 }
 .nav_logo{
     display:block;
