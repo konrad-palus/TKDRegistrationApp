@@ -90,7 +90,7 @@
 
 html, body {
     box-sizing: border-box;
-    overflow-x: clip;
+    /*overflow-x: clip;*/
 }
 /* Chrome, Safari, Edge, Opera */
 input::-webkit-outer-spin-button,

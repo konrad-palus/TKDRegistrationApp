@@ -8,9 +8,9 @@
 
   <ItemGroup>
     <PackageReference Include="bootstrap-select" Version="1.13.18" />
-    <PackageReference Include="CsvHelper" Version="30.0.1" />
-    <PackageReference Include="HtmlSanitizer" Version="8.0.723" />
-    <PackageReference Include="MailKit" Version="4.2.0" />
+    <PackageReference Include="CsvHelper" Version="33.0.1" />
+    <PackageReference Include="HtmlSanitizer" Version="8.0.865" />
+    <PackageReference Include="MailKit" Version="4.7.1" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="7.0.12" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.12" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.12" />
@@ -21,7 +21,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="7.0.10" />
-    <PackageReference Include="MimeKit" Version="4.2.0" />
+    <PackageReference Include="MimeKit" Version="4.7.1" />
     <PackageReference Include="TinyMCE" Version="6.7.1" />
   </ItemGroup>
 
@@ -33,6 +33,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Update="wwwroot\AboutClub_Hero_Cutout.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\css\AboutSection_Camp.css">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Update="wwwroot\Experience_icon.png">
