@@ -234,10 +234,15 @@ body {
 
 .nav_logo {
     display: block;
+    height: 5.5rem;
+    margin-bottom: -2.2rem;
+    border-radius: 50%;
+    outline-offset: -1px;
 }
 
 .nav_logo_mobile {
     display: none;
+    margin: 0;
 }
 
 
@@ -606,7 +611,6 @@ body {
     max-width: 5.5rem;
     height: fit-content;
     max-height: 5.5rem;
-    margin-right: 1rem;
 }
 
 .LogoMainBig {

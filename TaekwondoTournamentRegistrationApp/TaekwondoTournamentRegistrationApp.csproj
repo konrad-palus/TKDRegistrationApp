@@ -35,6 +35,9 @@
     <Content Update="wwwroot\AboutClub_Hero_Cutout.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Update="wwwroot\AboutPhotosMain.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="wwwroot\css\AboutSection_Camp.css">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

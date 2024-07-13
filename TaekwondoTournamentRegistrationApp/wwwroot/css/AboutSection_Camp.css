@@ -71,7 +71,7 @@
 .PhotoSectionMainPhoto {
     width: 100%;
     height: 100%;
-    background: url(../smallMistrals6.png);
+    background: url(../AboutPhotosMain.png);
     background-position: center !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
@@ -79,9 +79,43 @@
 .AboutCampMainText{
     max-width:26rem;
 }
+.AboutCampMainText p {
+    line-height:32px;
+}
 .GoldenSpan {
     font-weight: 800 !important;
     padding: 0 0.3rem;
     background: #F8C614;
-    line-height:16px !important;
+    line-height: 16px !important;
+}
+.PhotosInfoCard {
+    margin-top: 6rem;
+    position: relative;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content:flex-start;
+    width: 70%;
+    min-width:40rem;
+    max-width:60rem;
+    min-height: 20rem;
+    box-shadow: 0px 4px 6px rgba(10,10,10, 0.3);
+    background-color: white;
+}
+.PhotoCameraIcon {
+    position: absolute;
+    top: -2rem;
+    left: calc(50% - 2rem);
+    width: 4rem;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    background-color: white;
+    display: grid;
+    place-content: center;
+    box-shadow: 0px 4px 4px rgba(10,10,10, 0.3);
+}
+.NavyStrongSpan {
+    background-color:#0B0D34;
+    padding:0rem 0.4rem;
+    color:white;
 }
