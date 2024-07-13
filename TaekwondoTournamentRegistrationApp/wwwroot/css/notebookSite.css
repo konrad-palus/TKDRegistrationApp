@@ -165,25 +165,28 @@ body {
 }
 /*LAYOUT AND NAVBAR AND FOOTER*/
 
-.tkdNavbarMain {
-    background-color: rgb(14, 14, 14);
-    width: 90%;
-    border-radius: 5rem;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 1rem;
-    padding: 0.5rem;
+
+.navbarContentContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
 
-.burgerButtonMain {
-    margin-bottom: 1rem;
-    margin-top: 1rem;
-    height: 100%;
-    padding: 1rem;
-    border-radius: 1rem;
-    color: white;
-    font-size: 2.2rem;
+.navbarContentButtonsList {
+    width: 90%;
+    gap: 2rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
+
+.nav_logo_mobile {
+    display: none;
+}
+
 
 .footerMain {
     display: flex;
@@ -224,19 +227,30 @@ body {
 }
 
 .lightHoverBtn {
-    margin:0rem 0.25rem;
-    border-radius: 0.6rem;
-    transition: 300ms;
-    padding: 0.8rem;
-    color: #d7d7d7;
+    transition: all 300ms;
+    padding: 0.2rem 0.4rem;
+    color: White !important;
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 18px !important;
+    line-height: 26px;
+    height: min-content;
+    outline: solid #161616 3px;
 }
 
 .lightHoverBtn:hover {
-    color: white;
+    outline: solid #C8102F 3px;
+    color: white !important;
 }
 
+.lightHoverBtn:active {
+    outline: solid #C8102F 3px;
+    color: white !important;
+}
+
+.lightHoverBtn:focus-visible {
+    outline: solid #C8102F 3px;
+    color: white !important;
+}
 /*LandingPage i lista nadchodz�cych zawod�w*/
 .CompetitionSection {
     min-height: 80vh;

@@ -1,4 +1,5 @@
 ﻿@using Microsoft.AspNetCore.Identity;
+@using TaekwondoTournamentRegistrationApp.Services.Static;
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 <!DOCTYPE html>
@@ -9,7 +10,7 @@
     <title>System Rejestracji Zawodników Klubu Sportowego Mistral</title>
     <meta name="description" content="Rejestracje na zawody Kickboxing, Taekwondo oraz Egzaminy na pasy | Klub Sportowy Mistral" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" media="screen and (min-width: 1640px)" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css"  asp-append-version="true" />
     <link rel="stylesheet" href="~/css/notebookSite.css" media="screen and (max-width: 1640px)" />
     <link rel="stylesheet" href="~/css/tabletLandscapeSite.css" media="screen and (max-width: 1200px)" />
     <link rel="stylesheet" href="~/css/tabletSite.css" media="screen and (max-width: 992px)" />
@@ -29,28 +30,43 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.0/fuse.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/js/bootstrap-select.min.js"></script>
     @*END DROPDOWN*@
+    <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
 </head>
 <body>
-    <header style="margin-top:0rem;padding-top:0rem;">
+    <header style="position:sticky; top:0; background-color: #161616;">
         @* TUTAJ NAVBAR DO PRZEROBIENIA NA NOWY *@
-        <nav class="navbar navbar-expand-lg navbar-toggleable tkdNavbarMain box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-toggleable tkdNavbarMain box-shadow ">
             <div class="container-fluid">
-                <a class="navbar-brand text-white" style="" asp-area="" asp-controller="Home" asp-action="Index"><img class="LogoMain" src="/Logo_Main_Mistral.png" /></a>
+                <a class="nav_logo_mobile" style="max-width:3rem;" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img style="max-width:3rem;" class="nav_logo_mobile LogoMain" src="/Logo_Main_Mistral.png" />
+                </a>
                 <button class="burgerButtonMain navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <i class='bx bx-menu'></i>
                 </button>
-                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse navbarContentContainer">
+                    <ul class="navbar-nav navbar-ul navbarContentButtonsList">
                         <li class="nav-item">
-                            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Registration" asp-action="Index">Zapisy Na Wydarzenia</a>
+                            <a class="@Html.IsSelected("Registration", "Index")" asp-area="" asp-controller="Registration" asp-action="Index">ZAPISY NA WYDARZENIA</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="About" asp-action="Index">Klub Sportowy Mistral</a>
+                            <a class="@Html.IsSelected("About", "Index")" asp-area="" asp-controller="About" asp-action="Index">KLUB SPORTOWY MISTRAL</a>
+                        </li>
+                        <li class="nav-item nav_logo">
+                            <a class="nav-item nav_logo" asp-area="" asp-controller="Home" asp-action="Index">
+                                <img class="LogoMain" src="/Logo_Main_Mistral.png" />
+                            </a>
+                        </li>
+                        <li  class="nav-item">
+                            <a class="@Html.IsSelected("About", "MistralCamp")" asp-area="" asp-controller="About" asp-action="MistralCamp">OBOZY SPORTOWE I KOLONIE</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="@Html.IsSelected("About", "Contact")" asp-area="" asp-controller="About" asp-action="Contact">SKONTAKTUJ SIĘ</a>
                         </li>
                     </ul>
-                    <partial name="_LoginPartial" />
                 </div>
+                @* CO Z TYM? *@
+                <partial name="_LoginPartial" />
             </div>
         </nav>
      </header>
