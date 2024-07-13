@@ -25,4 +25,10 @@
     <PackageReference Include="TinyMCE" Version="6.7.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Update="wwwroot\AboutClub_Hero_Cutout.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>
