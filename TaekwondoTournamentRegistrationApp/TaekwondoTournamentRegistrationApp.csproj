@@ -41,6 +41,12 @@
     <Content Update="wwwroot\Experience_icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Update="wwwroot\MISTRAL_CUTOUTS_CAMP_COURAGE_BACK.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\MISTRAL_CUTOUTS_CAMP_COURAGE_FRONT.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="wwwroot\tournament_icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

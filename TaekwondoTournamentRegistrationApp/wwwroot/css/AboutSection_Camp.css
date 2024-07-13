@@ -1,1 +1,87 @@
-﻿
+﻿.AboutCampCourageBannerBg {
+    width: 100%;
+    min-height: 90vh;
+    max-height: 90vh;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background: url(../MISTRAL_CUTOUTS_CAMP_COURAGE_BACK.png);
+    z-index: 1;
+    position: relative;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:5rem;
+}
+.AboutCampBannerTextContainer {
+    width: 52%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align:left;
+}
+.CampBannerHeaderPrefix {
+    filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
+    font-size: 6.2rem;
+    line-height: 6.5rem;
+    margin: 0;
+}
+.CampBannerHeaderMain {
+    filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
+    font-size: 11.5rem;
+    line-height: 11.5rem;
+    margin: 0;
+}
+
+.AboutCampCourageBannerFront {
+    width: 100%;
+    height: 100%;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background: url(../MISTRAL_CUTOUTS_CAMP_COURAGE_FRONT.png);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+}
+.AboutCampPhotoContainerMain{
+    width:70%;
+    display:flex;
+    gap:4rem;
+}
+.AboutCampPhotoMockupCard {
+    background: white;
+    box-shadow: 3px 5px 5px rgba(17, 17, 17, 0.3);
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 1rem;
+    width: 30vw;
+    min-width: 24rem;
+    max-width: 26rem;
+    aspect-ratio: 22/18;
+    transform: rotate(-4deg);
+}
+.PhotoSectionMainPhoto {
+    width: 100%;
+    height: 100%;
+    background: url(../smallMistrals6.png);
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+}
+.AboutCampMainText{
+    max-width:26rem;
+}
+.GoldenSpan {
+    font-weight: 800 !important;
+    padding: 0 0.3rem;
+    background: #F8C614;
+    line-height:16px !important;
+}

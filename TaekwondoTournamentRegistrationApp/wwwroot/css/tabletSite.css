@@ -105,7 +105,9 @@ body {
 }
 /*LAYOUT AND NAVBAR AND FOOTER*/
 
-
+.tkdNavbarMain {
+    border-bottom: solid #c2002f 4px;
+}
 .burgerButtonMain {
     height: 100%;
     padding: 0.5rem;

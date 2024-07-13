@@ -16,5 +16,10 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
         {
             return View();
         }
+
+        public IActionResult Camp()
+        {
+            return View();
+        }
     }
 }
