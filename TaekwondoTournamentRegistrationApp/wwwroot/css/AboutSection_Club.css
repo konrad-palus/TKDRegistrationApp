@@ -6,7 +6,7 @@
     flex-direction:column;
     align-items:center;
     justify-content:flex-start;
-    margin-bottom:16vh;
+    margin-bottom:12vh;
 }
 .Container {
     width: 70%;
@@ -25,7 +25,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    background: linear-gradient(rgba(0, 0, 0, 0.5),rgba(10, 10, 10, 0.8)), url('../TitleBg.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.6),rgba(10, 10, 10, 0.95)), url('../TitleBg.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     color:white;
@@ -43,13 +43,9 @@
 }
 
 .AboutClubHeroCutout {
-    width: 100%;
+    width: 70%;
     min-height: 75vh;
     max-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     text-align: center;
     background: url('../AboutClub_Hero_Cutout.png');
     background-repeat: no-repeat;
@@ -57,6 +53,10 @@
     background-position:center;
     color: white;
     margin-top:-15vh;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    justify-content:flex-end;
 }
 .AboutClubHeroCutoutTextBox {
     padding: 1.6rem;
@@ -66,6 +66,7 @@
     width: 100%;
     border-bottom: solid #C8102F 6px;
     text-align: center;
+    margin-top:auto;
 }
 
 /*OFFER*/
@@ -93,4 +94,119 @@
     min-width:10rem;
     max-width:10rem;
     max-height:10rem;
+}
+.OfferClassesGallery {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:flex-start;
+    gap: 2rem;
+    margin:8rem 0rem;
+}
+.OfferClassesGalleryRow {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+.OfferExampleLabel {
+    transform: skew(-20deg);
+    padding: 0.4rem 1.2rem;
+    color: white;
+    width: auto;
+    max-width: max-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -0.6rem;
+    left: -0.6rem;
+    box-shadow: 0px 6px 6px rgba(10,10,10, 0.1);
+}
+.OfferExampleLabel p {
+    transform: skew(20deg);
+    margin:0;
+    font-weight:600;
+}
+.OfferedClassesExampleSmall {
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+    box-shadow:0px 10px 10px rgba(10,10,10, 0.1);
+}
+
+.OfferedClassesExampleLarge {
+    position: relative;
+    width: 100%;
+    max-height:18rem;
+    aspect-ratio: 16/9;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: 0px 10px 10px rgba(10,10,10, 0.1);
+}
+
+/*COACHES CARDS*/
+
+
+.CoachBusinessCard{
+    min-width:40rem;
+    max-width:80%;
+    width:80%;
+    display:flex;
+    flex-direction:row;
+}
+.CoachCardPhotoPart {
+    background: linear-gradient(110deg, rgb(61, 61, 61) 0%, rgb(36, 36, 36)45%, #161616 45%, #161616 100%);
+    padding: 1.8rem;
+    display: flex;
+    gap: 2rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width:100%;
+}
+.CoachCardPhotoPartReversedBG {
+    background: linear-gradient(250deg, rgb(61, 61, 61) 0%, rgb(36, 36, 36)45%, #161616 45%, #161616 100%);
+}
+.CoachCardCoachPhoto {
+    width: 20vw;
+    min-width: 12rem;
+    max-width: 18rem;
+    aspect-ratio: 1/1;
+    outline: solid #F8C614 6px;
+    outline-offset: -6px;
+    border-radius: 50%;
+}
+
+.CoachCardNameLabel {
+    transform: skew(-20deg);
+    padding: 0.6rem 1.6rem;
+    text-align: center;
+    width:100%;
+    max-width:80%;
+}
+.CoachCardNameLabel h4 {
+    transform: skew(20deg);
+    line-height: 30px;
+}
+.CoachCardNameLabel p {
+    transform: skew(20deg);
+}
+.CoachCardInfoPart {
+    width: 100%;
+    padding: 3rem;
+    color: rgb(235, 235, 235) !important;
+    width: 100%;
+}
+.CoachCardInfoPart h4 {
+    font-weight: 600;
+    font-size:26px;
+    line-height:32px;
 }

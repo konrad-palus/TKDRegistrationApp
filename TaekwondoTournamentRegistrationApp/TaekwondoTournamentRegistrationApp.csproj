@@ -26,6 +26,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Update="Views\Shared\_About_Club_CoachesCards.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="Views\Shared\_About_Club_Offer.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

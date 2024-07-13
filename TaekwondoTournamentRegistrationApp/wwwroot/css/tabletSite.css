@@ -120,6 +120,7 @@ body {
 .navbarContentButtonsList {
     width: 100%;
     gap: 1rem;
+    padding:0.4rem;
     display: flex;
     flex-direction: column;
     align-items: center;

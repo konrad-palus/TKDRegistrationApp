@@ -49,6 +49,7 @@
     font-size: 52px;
     line-height: 70px;
     font-family: 'Khand', sans-serif;
+    margin:0;
 }
 
 .KhandH3 {
@@ -56,6 +57,7 @@
     font-size: 36px;
     line-height: 50px;
     font-family: 'Khand', sans-serif;
+    margin: 0;
 }
 
 .KhandH4 {
@@ -63,6 +65,7 @@
     font-size: 28px;
     line-height: 40px;
     font-family: 'Khand', sans-serif;
+    margin: 0;
 }
 
 .KhandParagraph {
@@ -70,6 +73,7 @@
     font-size: 20px;
     line-height: 26px;
     font-family: 'Khand', sans-serif;
+    margin: 0;
 }
 
 .KhandFont {
@@ -78,6 +82,10 @@
 
 .SofiaSans {
     font-family: 'Sofia Sans', sans-serif !important;
+}
+
+.ReversedFlex{
+    flex-direction:row-reverse !important;
 }
 
 html, body {
