@@ -155,3 +155,17 @@
 .TiltPhotoRight {
     transform: rotate(2deg);
 }
+
+
+/* NOTEBOOK */
+@media screen and (max-width:1640px) and (min-width:1200px) {
+}
+/*TABLET LANDSCAPE*/
+@media screen and (max-width:1199px) and (min-width:990px) {
+}
+/* TABLET */
+@media screen and (max-width:989px) and (min-width:576px) {
+}
+/* MOBILE */
+@media screen and (max-width:575px) {
+}
