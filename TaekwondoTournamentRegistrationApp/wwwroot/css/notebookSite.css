@@ -200,6 +200,7 @@ body {
     align-items: center;
     justify-items: center;
     gap: 2rem;
+    height: 70vh;
 }
 
 .footerContainer {
@@ -267,6 +268,7 @@ body {
 }
 
 .CompetitionContainer {
+    background-color: transparent
 }
 
 .ManageInnerContainer {
@@ -305,21 +307,22 @@ body {
     padding-left: 2rem;
     padding-right: 2rem;
     padding-top: 2rem;
-    background-color: rgb(50, 50, 50);
-    border-radius: 1rem;
     display: flex;
     flex-direction: column;
     margin-bottom: 1rem;
     margin-left:auto;
     margin-right:auto;
     margin-top: 1rem;
-    max-width:50vw;
+    max-width:70vw;
 }
 
+
 .CompetitionCardInner {
-    /* display: flex;
-    flex-direction: row;
-    border: solid red 1px;*/
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
 }
 
 .CompetitionManageViewCard {
@@ -336,16 +339,16 @@ body {
 }
 
 .PosterImgContainer {
-    margin-right: 1rem;
-    margin-top: 0.4rem;
-    max-width: 22rem;
+    min-width: 16rem;
+    max-width: 24rem;
     height: fit-content;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     border-radius: 0.6rem;
     box-shadow: 2px, 20px, 20px;
-    float: left;
+    align-items: center;
+    justify-content: center;
 }
 
 .PosterImgContainerBig {
@@ -392,11 +395,12 @@ body {
     }
 
 .CompetitionDescription {
-    color: white;
+    color: black;
     font-size: 1.1rem;
     text-align: justify;
     margin-bottom: auto;
     padding-top: -0.4rem;
+    display: flex;
 }
 
     .CompetitionDescription a {
@@ -406,26 +410,27 @@ body {
         transition: 300ms;
     }
 
+    .CompetitionDescription p {
+        color: black;
+        font-family: 'Khand', sans-serif;
+    }
+
 
 .RegisterToCompetitionButton {
-    
-    border-radius: 2rem;
     border-style: none;
-    padding-left: 2rem;
-    padding-right: 2rem;
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
-    background-color: rgb(19, 168, 20);
-    color: white;
-    font: 600;
-    font-size: large;
-    font-family: Calibri;
+    background-color: white;
+    color: red;
     transition: 300ms;
     text-align: center;
+    border: 4px solid red;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 26px;
 }
 
 .DisabledRegisterToCompetitionButtonButton {
-    border-radius: 2rem;
     border-style: none;
     padding-left: 2rem;
     padding-right: 2rem;
@@ -441,8 +446,7 @@ body {
 }
 
 .RegisterToCompetitionButton:hover {
-    color: white;
-    background-color: rgb(31, 214, 32)
+    transform: scale(1.05);
 }
 
 .DeleteButton {
