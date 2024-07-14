@@ -50,6 +50,18 @@
     <Content Update="wwwroot\MISTRAL_CUTOUTS_CAMP_COURAGE_FRONT.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Update="wwwroot\PhotoMockSmall_1.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\PhotoMockSmall_2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\PhotoMockSmall_3.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\PhotoMockSmall_4.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="wwwroot\tournament_icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

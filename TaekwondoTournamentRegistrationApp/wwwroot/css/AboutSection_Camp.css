@@ -95,10 +95,11 @@
     display: flex;
     flex-direction: column;
     justify-content:flex-start;
+    gap:2rem;
     width: 70%;
     min-width:40rem;
     max-width:60rem;
-    min-height: 30rem;
+    min-height: max-content;
     box-shadow: 0px 4px 6px rgba(10,10,10, 0.3);
     background-color: white;
 }
@@ -118,4 +119,39 @@
     background-color:#0B0D34;
     padding:0rem 0.4rem;
     color:white;
+}
+.PhotosList{
+    margin:1rem 0rem;
+    width:100%;
+    display:flex;
+    gap:1rem;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+.PhotoDoubleGroup {
+    width: min-content;
+    display: flex;
+    gap: 1rem;
+    align-content:center;
+    justify-content:center;
+}
+.MockPhotoSmall {
+    background: white;
+    box-shadow: 3px 3px 8px rgba(17, 17, 17, 0.3);
+    padding: 0.4rem 0.4rem 0.8rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: stretch;
+    width: 10vw;
+    min-width: 8rem;
+    max-width: 14rem;
+    aspect-ratio: 22/18;
+}
+.TiltPhotoLeft {
+    transform: rotate(-2deg);
+}
+.TiltPhotoRight {
+    transform: rotate(2deg);
 }
