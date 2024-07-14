@@ -155,10 +155,9 @@ body {
 .footerSection {
     margin-left: auto;
     margin-right: auto;
-    width: 90%;
+    width: 100%;
     padding: 1rem;
-    padding-top: 2rem;
-    padding-bottom: 8rem;
+    height: 70vh;
 }
 
 .footerContainer {
@@ -281,19 +280,24 @@ body {
 }
 
 .CompetitionCard {
-    padding-bottom: 2rem;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-    padding-top: 1.6rem;
-    background-color: rgb(50, 50, 50);
-    border-radius: 1rem;
+    padding-bottom: 3rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    padding-top: 2rem;
     display: flex;
     flex-direction: column;
     margin-bottom: 1rem;
     margin-top: 1rem;
-    width: 100%;
+    background-color: transparent;
+    max-width:90vw;
 }
 
+.PosterAndDataWraper {
+    display: flex;
+    flex-direction: column !important;
+    width: 100%;
+    gap: 2rem;
+}
 .CompetitionCardInner {
     display: flex;
     flex-direction: column;
@@ -314,7 +318,6 @@ body {
 }
 
 .PosterImgContainer {
-    margin: 1.2rem;
     width: 100%;
     min-width: 10rem;
     max-width: none;
@@ -363,23 +366,21 @@ body {
 }
 
 .RegisterToCompetitionButton {
-    border-radius: 2rem;
-    padding-left: 2rem;
-    padding-right: 2rem;
+    border-style: none;
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
-    background-color: rgb(19, 168, 20);
-    color: white;
-    font: 600;
-    font-size: large;
-    font-family: Calibri;
+    background-color: white;
+    color: red;
     transition: 300ms;
     text-align: center;
-    margin-top: auto;
+    border: 4px solid red;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 26px;
 }
 
+
 .DisabledRegisterToCompetitionButtonButton {
-    border-radius: 2rem;
     border-style: none;
     padding-left: 2rem;
     padding-right: 2rem;
@@ -395,8 +396,7 @@ body {
 }
 
 .RegisterToCompetitionButton:hover {
-    color: white;
-    background-color: rgb(31, 214, 32)
+    transform: scale(1.05);
 }
 
 .DeleteButton {

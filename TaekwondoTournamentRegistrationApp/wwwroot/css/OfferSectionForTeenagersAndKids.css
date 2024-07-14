@@ -1,28 +1,46 @@
 ﻿.trapezoidalContainer {
-    position: relative;
     width: 65%;
     height: 70%;
-    background-color: yellowgreen;
     overflow: visible;
     transform: skewX(-20deg);
-    left: -8rem;
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
-    background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/z6.png') no-repeat center 30%;
-    background-size: cover;
+    overflow:hidden;
+    position:absolute;
+    left: -8%;
 }
 
+    .trapezoidalContainer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/z6.png') no-repeat center 30%;
+        background-size: cover;
+        transform: skewX(20deg);
+        transform-origin: top left;
+    }
+
+.trapezoidalsWrap {
+    width: 100%;
+    height: 100%;
+    display:flex;
+    position:relative;
+}
 
 .redTrapezoid {
     position: absolute;
-    top: -15%;
-    right: -5%;
-    width: 40%;
-    height: 40%;
+    top: -12%;
+    right: 34%;
+    width: 24%;
+    height: 30%;
     background-color: #C8102F;
     z-index: 2;
     display: flex;
     justify-content: center;
     align-items: center;
+    transform: skewX(-20deg);
 }
 
     .redTrapezoid > p {
@@ -143,7 +161,6 @@
     width: 100%;
     height: 40rem;
     display: flex;
-    align-items: center;
 }
 
 .reverseOSF {
@@ -257,6 +274,7 @@
 button {
     width: 20rem;
     height: 4rem;
+    border:none;
 }
 
 .upperButtonOSF {
