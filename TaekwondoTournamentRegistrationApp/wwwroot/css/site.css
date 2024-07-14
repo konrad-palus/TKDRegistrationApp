@@ -310,7 +310,7 @@ body {
 }
 
 .footerSection {
-    padding: 2rem;
+    border-top: 6px solid #C8102F;
     display: flex;
     justify-content: center;
     width: 100%;
@@ -318,10 +318,13 @@ body {
     align-items: center;
     justify-items: center;
     gap: 2rem;
+    height: 80vh;
+    justify-content: space-between;
+    padding: 4rem 0;
 }
 
 .footerContainer {
-    width: 54%;
+    width: 60%;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -1287,3 +1290,4 @@ html.lenis {
     flex-direction: column;
 
 }
+

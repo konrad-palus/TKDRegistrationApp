@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="~/css/tabletSite.css" media="screen and (max-width: 992px)" />
     <link rel="stylesheet" href="~/css/mobileSite.css" media="screen and (max-width: 576px)" />
     <link rel="stylesheet" href="~/css/AboutSection_Club.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/OfferSectionForTeenagersAndKids.css" asp-append-version="true" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Khand:wght@300;400;500;600;700&family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&display=swap" rel="stylesheet">
@@ -41,6 +42,7 @@
                 <a class="nav_logo_mobile" style="max-width:3rem;" asp-area="" asp-controller="Home" asp-action="Index">
                     <img style="max-width:3rem;" class="nav_logo_mobile LogoMain" src="/Logo_Main_Mistral.png" />
                 </a>
+                @* tutaj *@
                 <button class="burgerButtonMain navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <i class='bx bx-menu'></i>
@@ -86,23 +88,23 @@
                 </div>
                 <div style="padding:1rem;">
                      <div class="FooterContentInfoContainer">
-                        <h4 class="FooterTitleHeader" style="">System Rejestracji Zawodników Klubu Sportowego Mistral</h4>
-                        <h4 style="margin-top:0; margin-bottom:0.3rem;">Kontakt</h4>
-                        <p style="margin: 0.2rem 0;"><strong>Telefon:</strong> 513 383 352</p>
-                        <p style="margin: 0.2rem 0;"><strong>Email:</strong> zawody.ksmistral@gmail.com</p>
+                        <p class="MistralParagraph" style="">SYSTEM REJESTRACJI ZAWODNIKÓW KLUBU SPORTOWEGO MISTRAL</p>
+                        <p class="MistralParagraph" style="margin: 0.2rem 0;"><strong>TELEFON:</strong> 513 383 352</p>
+                        <p class="MistralParagraph" style="margin: 0.2rem 0;"><strong>EMAIL:</strong> zawody.ksmistral@gmail.com</p>
+                        <p class="MistralParagraph" style="margin: 0.2rem 0;">
+                            <strong>OFICJALNA STRONA KLUBU:</strong>
+                            <a href="http://www.ksmistral.pl" style="text-decoration: none; color: inherit;">www.ksmistral.pl</a>
+                        </p>
                     </div>
                 </div>
             </container>
              <div style="text-align:center">
-                <p style="margin-bottom:3rem;"><a style="color:white" href="http://www.ksmistral.pl/content">ksmistral.pl</a></p>
-                @* <p style="margin: 0.2rem 0;"><a style="color:white" href="http://www.mistralcamp.pl">www.mistralcamp.pl</a></p> *@
-                <p><a style="color:rgb(200,200,200)" href="https://codebluesolutions.pl/">Realizacja CodeBlue Solutions @DateTime.Now.Year</a></p>
+                <p><a style="color:rgb(200,200,200); text-decoration: none" href="https://codebluesolutions.pl/">Realizacja CodeBlue Solutions @DateTime.Now.Year</a></p>
 
                 <a href="https://codebluesolutions.pl/">
                     <img src="https://codebluesolutions.pl/assets/CBLogoMain.png" alt="Logo Code Blue Solutions strony internetowe" style="display: block; margin: auto; height: 3rem; margin-bottom: 1rem;">
                 </a>
 
-                <p style="color:rgb(200,200,200)">- kontakt@@codebluesolutions.pl -</p>
                 @if(UserManager.Users.Any())
                 {
                     <a style="color:grey;margin-top:3rem;text-decoration:none"  asp-area="Identity" asp-page="/Account/Login">Administracja</a>
