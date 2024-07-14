@@ -41,7 +41,7 @@ html {
 
 body {
     background-color: rgb(30 30 30);
-    width:100%;
+    width: 100%;
 }
 
 
@@ -115,18 +115,20 @@ body {
     padding: 0.5rem;
     color: white;
     font-size: 1.6rem;
+    transition: all 300ms;
 }
 
 .nav_logo {
     display: none;
-    padding:0 !important;
-    margin:0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
 }
 
 .nav_logo_mobile {
     display: block !important;
-    margin-right:auto;
+    margin-right: auto;
 }
+
 .navbarContentButtonsList {
     width: 100%;
     gap: 1rem;
@@ -136,6 +138,7 @@ body {
     align-items: center;
     justify-content: flex-start;
 }
+
 .nav-left {
     flex-direction: column;
     align-items: stretch;
@@ -168,12 +171,12 @@ body {
     margin-right: auto;
     width: 90%;
     padding: 1rem;
-    padding-top:2rem;
+    padding-top: 2rem;
     padding-bottom: 8rem;
 }
 
 .footerContainer {
-    width:100%;
+    width: 100%;
     display: flex;
     flex-direction: column;
 }
@@ -181,14 +184,17 @@ body {
 .FooterTextWrap {
     padding: 1rem;
 }
+
 .FooterContentInfoContainer {
     padding: 0rem;
     text-align: center;
 }
+
 .FooterTitleHeader {
     margin-top: 0.2rem;
     margin-bottom: 3rem;
 }
+
 .lightHoverBtn {
     transition: all 300ms;
     padding: 0.4rem 0.6rem !important;
@@ -198,9 +204,10 @@ body {
     line-height: 26px;
     height: min-content;
     outline: solid #161616 3px;
-    width:100% !important;
-    margin:0 !important;
+    width: 100% !important;
+    margin: 0 !important;
 }
+
     .lightHoverBtn:hover {
         outline: solid #C8102F 3px;
         color: white !important;
@@ -230,19 +237,21 @@ body {
     font-weight: 400;
     margin-bottom: 0.6rem;
 }
+
 .CompetitionSection {
     min-height: 80vh;
     max-width: 100vw;
-    width:100%;
+    width: 100%;
     margin-left: auto;
     margin-right: auto;
     padding: 0rem 0.0rem;
     margin-top: 0rem;
-    margin-left:0rem;
-    margin-right:0rem;
+    margin-left: 0rem;
+    margin-right: 0rem;
 }
+
 .CompetitionContainer {
-    padding:0rem;
+    padding: 0rem;
 }
 
 .ManageInnerContainer {
@@ -252,6 +261,7 @@ body {
     border-radius: 1rem;
     padding: 0.8rem;
 }
+
 .ManagePosterContainer {
     width: 100%;
     display: flex;
@@ -285,7 +295,7 @@ body {
     flex-direction: column;
     margin-bottom: 1rem;
     margin-top: 1rem;
-    width:100%;
+    width: 100%;
 }
 
 .CompetitionCardInner {
@@ -319,16 +329,17 @@ body {
     border-radius: 0.6rem;
     box-shadow: 2px,20px, 20px;
 }
+
 .PosterImgContainerBig {
     min-width: 40vw;
     min-height: 60vw;
-    width:auto;
-    height:fit-content;
+    width: auto;
+    height: fit-content;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     border-radius: 1rem;
-    border-style:none;
+    border-style: none;
 }
 
 .PosterImgContainerSmall {
@@ -353,7 +364,7 @@ body {
 .CompetitionDescription {
     margin-bottom: 1rem;
     text-align: justify-all;
-    font-size:0.9rem;
+    font-size: 0.9rem;
 }
 
 .RegisterToCompetitionButton {
@@ -371,6 +382,7 @@ body {
     text-align: center;
     margin-top: auto;
 }
+
 .DisabledRegisterToCompetitionButtonButton {
     border-radius: 2rem;
     border-style: none;
@@ -387,10 +399,10 @@ body {
     text-align: center;
 }
 
-    .RegisterToCompetitionButton:hover {
-        color: white;
-        background-color: rgb(31, 214, 32)
-    }
+.RegisterToCompetitionButton:hover {
+    color: white;
+    background-color: rgb(31, 214, 32)
+}
 
 .DeleteButton {
     border-radius: 2rem;
@@ -559,8 +571,8 @@ body {
     max-width: 9rem;
     height: fit-content;
     max-height: 9rem;
-    margin:1rem;
-    margin-left:2rem;
+    margin: 1rem;
+    margin-left: 2rem;
 }
 
 .CompetitionTitleBlock {
@@ -583,14 +595,15 @@ body {
     border-radius: 10px;
 }
 
-.registration-container input[type="submit"] {
-    width: 80%;
-    padding: 8px 15px;
-}
+    .registration-container input[type="submit"] {
+        width: 80%;
+        padding: 8px 15px;
+    }
 
 #rodoCheckbox + label {
     padding: 15px;
 }
+
 .countdown-wrapper {
     background-color: rgb(80,80,80);
     padding: 1rem;
@@ -617,6 +630,7 @@ body {
     font-family: Calibri;
     font-weight: bold;
 }
+
 .countdown-box-deadline {
     text-align: center;
     padding-left: 0.8rem;
@@ -651,6 +665,7 @@ body {
     flex-direction: column;
     gap: 0.4rem;
 }
+
 .DescriptionAndRegisterBtnContainer hr {
     font-weight: bold;
     text-decoration: none;
@@ -674,9 +689,9 @@ html.lenis {
     scroll-behavior: auto;
 }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-}
+    .lenis.lenis-smooth [data-lenis-prevent] {
+        overscroll-behavior: contain;
+    }
 
 .lenis.lenis-stopped {
     overflow: hidden;
@@ -689,7 +704,7 @@ html.lenis {
 .TitleSection {
     background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(21, 21, 21, 1)), url('../TitleBg.jpg');
     background-repeat: no-repeat;
-    background-position:center;
+    background-position: center;
     background-size: cover;
     font-family: 'Tilt Warp', sans-serif;
     font-weight: 900;
@@ -752,7 +767,7 @@ html.lenis {
     display: inline;
     font-family: 'Bebas Neue', sans-serif;
     color: yellow;
-    background-color:transparent;
+    background-color: transparent;
     padding: 0.0rem 0rem;
     border-radius: 0.4rem;
     font-weight: 800;
@@ -782,7 +797,7 @@ html.lenis {
     color: white;
     padding: 3rem;
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
     align-content: center;
     justify-content: center;
     align-items: center;
@@ -790,6 +805,7 @@ html.lenis {
     gap: 3rem;
     margin: 3rem 1rem;
 }
+
 .CoachCard-Reverted {
     border-radius: 3rem;
     color: white;
@@ -840,7 +856,7 @@ html.lenis {
 }
 
 .MainCoachDescriptionContainer {
-    flex-direction:column-reverse;
+    flex-direction: column-reverse;
 }
 
 .ClubInfoSubtitle-Invert {
@@ -879,7 +895,7 @@ html.lenis {
 .ClubAchievementsSection {
     height: auto;
     background: black;
-    width:100%;
+    width: 100%;
 }
 
 .ClubInfoSubtitle {
@@ -902,8 +918,9 @@ html.lenis {
     align-items: center;
     background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(21, 21, 21, 1)), url('../medale.jpg');
 }
-.AchievementsContent{
-    width:100%;
+
+.AchievementsContent {
+    width: 100%;
 }
 
 .LineAchievements {
@@ -927,13 +944,14 @@ html.lenis {
     margin-right: 0rem;
     margin-left: 0rem;
 }
+
 .TextAchievments {
     width: 100%;
     text-align: left;
     line-height: 1.8rem;
-    margin:2rem 0rem;
+    margin: 2rem 0rem;
     padding: 0rem 0rem;
-    max-width:80vw;
+    max-width: 80vw;
 }
 
 
@@ -1029,13 +1047,13 @@ html.lenis {
 }
 
 .SequenceMistralsPhotoHolder {
-    width:100%;
+    width: 100%;
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
     justify-content: center;
-    align-content:center;
-    justify-items:center;
-    align-items:center;
+    align-content: center;
+    justify-items: center;
+    align-items: center;
 }
 
 .Half-Down {
@@ -1057,5 +1075,3 @@ html.lenis {
     align-content: center;
     margin-top: 2rem;
 }
-
-

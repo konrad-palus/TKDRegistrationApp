@@ -1,5 +1,5 @@
 
-/*KOLORY MISTRAL object KLUBIE i APLIKACJI*/
+/*KOLORY MISTRAL, FONTY MISTRAL */
 
 .MistralWhite {
     color: #F5F5F5;
@@ -74,6 +74,60 @@
     line-height: 26px;
     font-family: 'Khand', sans-serif;
     margin: 0;
+}
+
+
+/* TABLET */
+@media screen and (max-width:989px) and (min-width:576px) {
+    .KhandH2 {
+        font-size:calc(52 * 0.9px);
+        line-height:calc(70 * 0.9px);
+    }
+
+    .KhandH3 {
+        font-size: calc(36 * 0.9px);
+        line-height: calc(50 * 0.9px);
+    }
+
+    .KhandH4 {
+        font-size: calc(28 * 0.9px);
+        line-height: calc(40 * 0.9px);
+    }
+
+    .KhandParagraph {
+        font-size: calc(20 * 0.9px);
+        line-height: calc(26 * 0.9px);
+    }
+
+    .ReversedFlex {
+        flex-direction: column-reverse !important;
+    }
+}
+/* MOBILE */
+@media screen and (max-width:575px) {
+    .KhandH2 {
+        font-size: calc(52 * 0.8px);
+        line-height: calc(70 * 0.8px);
+    }
+
+    .KhandH3 {
+        font-size: calc(36 * 0.8px);
+        line-height: calc(50 * 0.8px);
+    }
+
+    .KhandH4 {
+        font-size: calc(28 * 0.8px);
+        line-height: calc(40 * 0.8px);
+    }
+
+    .KhandParagraph {
+        font-size: calc(20 * 0.8px);
+        line-height: calc(26 * 0.8px);
+    }
+
+    .ReversedFlex {
+        flex-direction: column-reverse !important;
+    }
 }
 
 .KhandFont {
@@ -161,9 +215,6 @@ html {
     overscroll-behavior: none;
 }
 
-*{
-    /*outline: solid white 1px;*/
-}
 body {
     background-color: #F5F5F5 !important;
 }

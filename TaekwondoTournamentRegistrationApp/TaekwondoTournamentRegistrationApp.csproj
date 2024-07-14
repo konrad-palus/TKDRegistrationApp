@@ -53,6 +53,9 @@
     <Content Update="wwwroot\Experience_icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Update="wwwroot\Grzegorz_Duka.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="wwwroot\MISTRAL_CUTOUTS_CAMP_COURAGE_BACK.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
