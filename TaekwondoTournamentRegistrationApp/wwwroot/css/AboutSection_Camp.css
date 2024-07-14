@@ -1,19 +1,20 @@
 ﻿.AboutCampCourageBannerBg {
     width: 100%;
-    min-height: 90vh;
-    max-height: 90vh;
+    min-height: 60vh;
+    height:50vw;
+    max-height: 42vw;
     background-position: center !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
     background: url(../MISTRAL_CUTOUTS_CAMP_COURAGE_BACK.png);
     z-index: 1;
     position: relative;
-    color:white;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-    padding:5rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 3rem 5rem;
 }
 .AboutCampBannerTextContainer {
     width: 52%;
@@ -51,7 +52,9 @@
 .AboutCampPhotoContainerMain{
     width:70%;
     display:flex;
-    gap:4rem;
+    align-items:center;
+    justify-content:center;
+    gap:3rem;
 }
 .AboutCampPhotoMockupCard {
     background: white;
@@ -158,13 +161,137 @@
 
 /* NOTEBOOK */
 @media screen and (max-width:1640px) and (min-width:1200px) {
+    .AboutCampCourageBannerBg {
+        width: 100%;
+        min-height: 40vw;
+        max-height: 46vw;
+        padding: 4rem;
+    }
+
+    .AboutCampBannerTextContainer {
+        width: 100%;
+        min-width:50%;
+        max-width:60%
+    }
+
+    .CampBannerHeaderPrefix {
+        font-size: 7vw;
+        line-height: 7vw;
+    }
+
+    .CampBannerHeaderMain {
+        font-size: 10vw;
+        line-height: 10vw;
+    }
+
+    .AboutCampPhotoContainerMain {
+        width: 90%;
+       
+    }
 }
 /*TABLET LANDSCAPE*/
 @media screen and (max-width:1199px) and (min-width:990px) {
+    .AboutCampCourageBannerBg {
+        max-height: 60vh;
+        padding: 3rem;
+    }
+
+    .AboutCampBannerTextContainer {
+        width: 100%;
+        min-width: 50%;
+        max-width: 60%
+    }
+
+    .CampBannerHeaderPrefix {
+        font-size: 5rem;
+        line-height: 5rem;
+    }
+
+    .CampBannerHeaderMain {
+        font-size: 8rem;
+        line-height: 8rem;
+    }
+
+    .AboutCampPhotoContainerMain {
+        width: 100%;
+        gap: 3rem;
+    }
+    .AboutCampPhotoMockupCard {
+        width: 30vw;
+        min-width: 20rem;
+        max-width: 26rem;
+    }
 }
 /* TABLET */
 @media screen and (max-width:989px) and (min-width:576px) {
+    .AboutCampCourageBannerBg {
+        max-height: 60vh;
+        padding: 3rem 2rem !important;
+    }
+    .AboutCampBannerTextContainer {
+        width: 100%;
+        min-width: 50%;
+        max-width: 60%
+    }
+    .CampBannerHeaderPrefix {
+        font-size: 4.6rem;
+        line-height: 4.6rem;
+    }
+
+    .CampBannerHeaderMain {
+        font-size: 7.4rem;
+        line-height: 7.4rem;
+    }
+    .AboutCampPhotoContainerMain {
+        width: 100%;
+        gap: 3rem;
+        flex-direction:column;
+    }
+    .PhotosInfoCard {
+        padding: 2rem 1.6rem;
+        gap: 2rem;
+        width:100%;
+        min-width: 20rem;
+        max-width: 60rem;
+    }
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
+    .AboutCampCourageBannerBg {
+        max-height: 60vh;
+        padding: 2rem !important;
+        align-items:flex-start;
+    }
+    .AboutCampBannerTextContainer {
+        width: 100%;
+        min-width: 50%;
+        max-width: 90%
+    }
+    .CampBannerHeaderPrefix {
+        font-size: 3rem;
+        line-height: 3rem;
+    }
+
+    .CampBannerHeaderMain {
+        font-size: 5rem;
+        line-height: 5rem;
+    }
+    .AboutCampPhotoContainerMain {
+        width: 100%;
+        gap: 3rem;
+        flex-direction: column;
+    }
+    .AboutCampPhotoMockupCard {
+        width: 30vw;
+        min-width: 18rem;
+        max-width: 26rem;
+        aspect-ratio: 22/18;
+        transform: rotate(-4deg);
+    }
+    .PhotosInfoCard {
+        padding:2rem 1.6rem;
+        gap: 2rem;
+        min-width: 100%;
+        max-width: 40rem;
+    }
 }
