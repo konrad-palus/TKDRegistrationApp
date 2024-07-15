@@ -4,8 +4,8 @@
     ViewData["Title"] = "Rejestracja Konta Administratora";
 }
 
-<div class="formContainer mt-4 mb-4">
-    <div class="col-md-4 registrationForm mt-4 mb-4">
+<section class="Section">
+    <div class="Container">
         <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
             <h4 class="header-secondary pt-3 mt-3">Utwórz konto administratora</h4>
             <hr />
@@ -28,7 +28,7 @@
             <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btnMain">Utwórz konto</button>
         </form>
     </div>
-</div>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
