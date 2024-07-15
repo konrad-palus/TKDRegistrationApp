@@ -352,6 +352,7 @@ body {
     margin-bottom: 0px;
 }
 
+
 .footerSection {
     border-top: 6px solid #C8102F !important;
     display: flex;
@@ -360,14 +361,15 @@ body {
     flex-direction: column;
     align-items: center;
     justify-items: center;
-    gap: 2rem;
     height: 60vh;
     justify-content: space-between;
+    background-color: #161616;
+    color: #F5F5F5;
     padding: 4rem 0;
 }
 
 .footerContainer {
-    width: 60%;
+    width: 50%;
     height: 60%;
     display: flex;
     flex-direction: row;
@@ -460,10 +462,6 @@ body {
 }
 
 .CompetitionCard {
-    padding-bottom: 3rem;
-    padding-left: 3rem;
-    padding-right: 3rem;
-    padding-top: 2rem;
     display: flex;
     flex-direction: column;
     margin-bottom: 1rem;
@@ -499,6 +497,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 2rem;
+    width: 100%;
 }
 
 .EventKeyData {
@@ -581,38 +580,28 @@ body {
     }
 
 .CompetitionDescription {
-    color:black;
-    font-size:1.1rem;
-    text-align:justify;
-    margin-bottom: auto;
-    padding-top:-0.4rem;
-    display:flex;
+    color: #161616 !important;
+    text-align: justify;
+    width: 100%;
+    padding: 0 1rem;
 }
     .CompetitionDescription a {
         font-weight: bold;
         text-decoration: none;
-        color: rgb(95, 189, 255);
-        transition: 300ms;
     }
 
-    .CompetitionDescription p {
-        color:black;
-        font-family: 'Khand', sans-serif;
-    }
 
 
 .RegisterToCompetitionButton {
     border-style: none;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
     background-color: white;
     color: red;
     transition: 300ms;
     text-align: center;
-    border: 4px solid red;
+    border: 4px solid #C8102F;
     font-size: 20px;
     font-weight: 700;
-    line-height:  26px;
+    line-height: 26px;
 }
 
 .DisabledRegisterToCompetitionButtonButton {
@@ -621,17 +610,15 @@ body {
     padding-right: 2rem;
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
-    background-color: rgb(77, 77, 77);
     color: white;
     font: 400;
-    font-size: large;
-    font-family: Calibri;
     transition: 300ms;
     text-align: center;
 }
 
 .RegisterToCompetitionButton:hover {
-    transform: scale(1.05);
+    background-color: #C8102F;
+    color: #F5F5F5 !important;
 }
 
 

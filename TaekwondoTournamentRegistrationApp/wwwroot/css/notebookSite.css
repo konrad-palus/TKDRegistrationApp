@@ -371,57 +371,10 @@ body {
     box-shadow: 2px,20px, 20px;
 }
 
-.DescriptionAndRegisterBtnContainer {
-    padding-left: 1rem;
-    width: 100%;
-    margin-top: -0.4rem;
-    color: white;
-    text-align: justify;
-}
 
-    .DescriptionAndRegisterBtnContainer hr {
-        font-weight: bold;
-        text-decoration: none;
-        color: white;
-    }
-
-    .DescriptionAndRegisterBtnContainer a {
-        font-weight: bold;
-        text-decoration: none;
-        color: white;
-    }
-
-.CompetitionDescription {
-    color: black;
-    font-size: 1.1rem;
-    text-align: justify;
-    margin-bottom: auto;
-    padding-top: -0.4rem;
-    display: flex;
-}
-
-    .CompetitionDescription a {
-        font-weight: bold;
-        text-decoration: none;
-        color: rgb(95, 189, 255);
-        transition: 300ms;
-    }
-
-    .CompetitionDescription p {
-        color: black;
-        font-family: 'Khand', sans-serif;
-    }
 
 
 .RegisterToCompetitionButton {
-    border-style: none;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-    background-color: white;
-    color: red;
-    transition: 300ms;
-    text-align: center;
-    border: 4px solid red;
     font-size: 20px;
     font-weight: 700;
     line-height: 26px;
@@ -442,9 +395,7 @@ body {
     text-align: center;
 }
 
-.RegisterToCompetitionButton:hover {
-    transform: scale(1.05);
-}
+
 
 .DeleteButton {
     border-radius: 2rem;

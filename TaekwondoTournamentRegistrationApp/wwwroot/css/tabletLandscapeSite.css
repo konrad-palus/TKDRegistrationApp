@@ -394,31 +394,8 @@ body {
         color: white;
     }
 
-.CompetitionDescription {
-    color: white;
-    font-size: 1.1rem;
-    text-align: justify;
-    margin-bottom: auto;
-    padding-top: -0.4rem;
-}
-
-    .CompetitionDescription a {
-        font-weight: bold;
-        text-decoration: none;
-        color: rgb(95, 189, 255);
-        transition: 300ms;
-    }
-
 
 .RegisterToCompetitionButton {
-    border-style: none;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-    background-color: white;
-    color: red;
-    transition: 300ms;
-    text-align: center;
-    border: 4px solid red;
     font-size: 20px;
     font-weight: 700;
     line-height: 26px;
@@ -440,9 +417,7 @@ body {
     text-align: center;
 }
 
-.RegisterToCompetitionButton:hover {
-    transform: scale(1.05);
-}
+
 
 .DeleteButton {
     border-radius: 2rem;
