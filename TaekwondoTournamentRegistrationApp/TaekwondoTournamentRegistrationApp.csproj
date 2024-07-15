@@ -50,6 +50,9 @@
     <Content Update="wwwroot\css\AboutSection_Camp.css">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Update="wwwroot\css\Application_CMS.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="wwwroot\Experience_icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

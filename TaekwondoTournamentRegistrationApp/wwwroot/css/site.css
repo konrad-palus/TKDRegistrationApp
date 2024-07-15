@@ -423,13 +423,7 @@ body {
 }
 
 /*LandingPage i lista nadchodz�cych zawod�w*/
-.CompetitionSection {
-    min-height: 80vh;
-    max-width: 55vw;
-    margin-left: auto;
-    margin-right: auto;
-    padding:0rem 3rem;
-}
+
 
 .SectionTitleH1 {
     color: white;
