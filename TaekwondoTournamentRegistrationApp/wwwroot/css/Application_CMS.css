@@ -21,7 +21,33 @@
     -webkit-border-radius: 0.4rem;
     border-radius: 0.4rem;
 }
-
+.LoginAdminForm {
+    margin-top:4rem;
+    width:40vw;
+    min-width:20rem;
+    max-width:30rem;
+    min-height: 60vh;
+    max-height: 80vh;
+    height: 40vw;
+    padding: 2rem;
+    display: flex;
+    -ms-flex-direction: column;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    gap: 1rem;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: flex-start;
+    justify-content: flex-start;
+    background-image: url('https://e0.pxfuel.com/wallpapers/246/497/desktop-wallpaper-badass-martial-art-forms-all-women-should-learn-to-break-bones-taekwondo-fighter.jpg');
+    background-position-y: 350px;
+    background-position-x: -70px;
+    background-repeat: no-repeat;
+    background-color: black;
+    -moz-border-radius: 0.4rem;
+    -webkit-border-radius: 0.4rem;
+    border-radius: 0.4rem;
+}
 
 .CompetitionContainer {
     background-color: transparent;
@@ -30,5 +56,141 @@
     width: 100%;
     margin: 2rem auto;
     color: #161616 !important;
+}
+
+
+/*BUTTONS*/
+.DeleteButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+    background-color: black;
+    color: white;
+    border-style: solid;
+    border-color: darkred;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+    .DeleteButton:hover {
+        border-color: red;
+        color: red;
+    }
+
+.EditButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+    background-color: black;
+    color: white;
+    border-style: solid;
+    border-color: dimgray;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+    .EditButton:hover {
+        border-color: yellow;
+        color: yellow;
+    }
+
+.DetailsButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+    background-color: black;
+    color: white;
+    border-style: solid;
+    border-color: dimgray;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+    .DetailsButton:hover {
+        border-color: deepskyblue;
+        color: deepskyblue;
+    }
+
+.EditButton:hover {
+    border-color: yellow;
+    color: yellow;
+}
+
+.BackButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+    background-color: black;
+    color: white;
+    border-style: solid;
+    border-color: dimgray;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+    .BackButton:hover {
+        border-color: white;
+        color: White;
+    }
+
+.SaveChangesButton {
+    border-radius: 2rem;
+    border-style: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: large;
+    font-family: Calibri;
+    transition: 300ms;
+    text-align: center;
+    background-color: black;
+    color: white;
+    border-style: solid;
+    border-color: white;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    width: 100%;
+}
+
+    .SaveChangesButton:hover {
+        border-color: greenyellow;
+        color: greenyellow;
+    }
+
+.SettingsButton {
+    font-size: 2rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    text-decoration: none;
+    color: white;
 }
 
