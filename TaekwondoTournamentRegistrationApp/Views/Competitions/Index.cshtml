@@ -60,17 +60,17 @@ else
         @if (TempData["Message"] != null)
         {
             <div class="w-100 mt-4 mb-3">
-                <h5 class="text-center" style="color:lawngreen; margin-left:auto;">@TempData["Message"]</h5>
+                <h5 class="text-center" style="color:black; margin-left:auto;">@TempData["Message"]</h5>
             </div>
         }
         <form asp-action="Create" method="get" class="mt-4 mb-4" style="width:100%;">
-            <button type="submit" class="btn RegisterToCompetitionButton w-100" style="margin-left:auto;margin-right:auto;background-color:green;color:white;padding-top:0.4rem;padding-bottom:0.4rem; display:flex;align-content:center;justify-items:center;align-items:center;padding-left:0.4rem;">
+            <button type="submit" class="MistralButton MistralBlackBG MistralWhite" style="width:max-content;margin:0 auto;display:flex; align-items:center;justify-content:center;max-width:50%">
                 <box-icon name='plus-circle' type='solid' color="white" size="md" style="margin-right:0.4rem;"></box-icon>
-                <h5 style="margin-bottom:0rem;">Dodaj nowe zawody</h5>
+                <span class="KhandH4" style="margin:0">DODAJ NOWE ZAWODY</span>
             </button>
         </form>
         <container class="Container">
-            <div class="CompetitionCard">
+            <div class="MistralCmsCard">
                 <h4 class="text-center ">Brak dodanych zawodów</h4>
                 <p class="text-center ">Dodaj je używając przycisku powyżej</p>
             </div>

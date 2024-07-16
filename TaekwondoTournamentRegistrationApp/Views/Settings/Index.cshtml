@@ -5,11 +5,11 @@
         @if (TempData["Message"] != null)
         {
             <div class="w-100 mt-4">
-                <h5 class="text-center" style="color:lawngreen; margin-left:auto;">@TempData["Message"]</h5>
+                <h5 class="text-center" style="color:black; margin-left:auto;">@TempData["Message"]</h5>
             </div>
         }
         <div class="CompetitionCard">
-            <h1 class="  text-center">Ustawienia aplikacji</h1>
+            <h1 class="  text-center">USTAWIENIA</h1>
             <div class="row ">
                 <div class="w-100 ">
                     <form method="post" class="mt-2 mb-4" asp-controller="Settings" asp-action="Edit">
@@ -58,7 +58,7 @@
                             </label>
                         </div>
                         <div class="form-group mt-4">
-                            <input type="submit" value="Zapisz ustawienia" class="btn w-100 SaveChangesButton" />
+                            <button type="submit" value="Zapisz ustawienia" class="MistralButton MistralLightBlueBG MistralWhite" ><span>ZAPISZ USTAWIENIA</span></button>
                         </div>
                     </form>
                 </div>
