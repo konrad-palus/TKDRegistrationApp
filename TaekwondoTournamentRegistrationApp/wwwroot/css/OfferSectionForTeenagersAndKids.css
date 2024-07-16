@@ -1,12 +1,12 @@
 ﻿.trapezoidalContainer {
-    width: 65%;
+    width: 60vw;
     height: 70%;
     overflow: visible;
     transform: skewX(-20deg);
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
-    overflow:hidden;
-    position:absolute;
-    left: -8%;
+    overflow: hidden;
+    position: absolute;
+    left: -5rem;
 }
 
     .trapezoidalContainer::before {
@@ -25,30 +25,29 @@
 .trapezoidalsWrap {
     width: 100%;
     height: 100%;
-    display:flex;
-    position:relative;
+    display: flex;
+    position: relative;
 }
 
 .redTrapezoid {
     position: absolute;
     top: -12%;
     right: 34%;
-    width: 24%;
-    height: 30%;
+    width: 30rem;
+    height: 9rem;
     background-color: #C8102F;
     z-index: 2;
     display: flex;
     justify-content: center;
     align-items: center;
+    align-content: center;
     transform: skewX(-20deg);
 }
 
-    .redTrapezoid > p {
-        max-width: 80%;
+    .redTrapezoid > h2 {
+        max-width: 82%;
         font-weight: 700;
         font-size: 52px;
-        font-family: 'Khand',sans-serif;
-        line-height: 65px;
         color: #F5F5F5;
         transform: skewX(20deg);
         filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
@@ -104,7 +103,7 @@
 
 .horizontalOrientedCard {
     max-height: 120vh;
-    width: 80%;
+    width: 70%;
     display: flex;
     flex-direction: column;
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
@@ -113,14 +112,14 @@
 
 .horizontalOrientedCardOSF {
     max-height: 120vh;
-    width: 80%;
+    width: 70%;
     display: flex;
     flex-direction: column;
     border-bottom: solid #F8C614 6px;
 }
 
 .verticalOrientedCard {
-    width: 80%;
+    width: 70%;
     height: 45vh;
     display: flex;
     flex-direction: row;
@@ -261,19 +260,19 @@
     align-items: center;
     justify-content: center;
     background-size: cover;
-    background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 80%), url('../lib/ReworkLandingBottom/sectionEnding.jpg') no-repeat center  center;
+    background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 80%), url('../lib/ReworkLandingBottom/sectionEnding.jpg') no-repeat center center;
 }
 
 .sectionEndingButtonWrapOSF {
-    display:flex;
-    flex-direction:column;
-    gap:2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
 }
 
 button {
     width: 20rem;
     height: 4rem;
-    border:none;
+    border: none;
 }
 
 .upperButtonOSF {
@@ -294,17 +293,128 @@ button {
 
 /* NOTEBOOK */
 @media screen and (max-width:1640px) and (min-width:1200px) {
-   
+    .horizontalOrientedCardOSF,
+    .verticalOrientedCard,
+    .bottomTextOSF,
+    .horizontalOrientedCard {
+        width: 100%;
+    }
+
+    .Activities {
+        width: 55%;
+    }
+
+    .trapezoidalContainer {
+        width: 80vw;
+    }
+
+    .redTrapezoid {
+        right: 10%;
+    }
 }
 /*TABLET LANDSCAPE*/
 @media screen and (max-width:1199px) and (min-width:990px) {
-  
+    .horizontalOrientedCardOSF,
+    .verticalOrientedCard,
+    .bottomTextOSF,
+    .horizontalOrientedCard {
+        width: 100%;
+    }
+
+    .Activities {
+        width: 60%;
+    }
+
+    .trapezoidalContainer {
+        width: 80vw;
+    }
+
+    .redTrapezoid {
+        right: 10%;
+    }
 }
 /* TABLET */
 @media screen and (max-width:989px) and (min-width:576px) {
-    
+    .horizontalOrientedCardOSF,
+    .verticalOrientedCard,
+    .bottomTextOSF,
+    .horizontalOrientedCard {
+        width: 100%;
+        max-height: 80vh;
+    }
+
+    .Activities {
+        width: 90%;
+    }
+
+    .trapezoidalContainer {
+        width: 85vw;
+    }
+
+    .redTrapezoid {
+        right: 6%;
+        height: 6rem;
+        width: 20rem;
+    }
+
+    .verticalOrientedCard {
+        flex-direction: column;
+    }
+
+    .BottomSectionVerticalPhoto {
+        width: 100%;
+    }
+
+    .verticalTextContainer {
+        width: 100%;
+    }
+
+    .KhandH2 {
+        font-size: calc(36 * 0.9px) !important;
+        line-height: calc(50 * 0.9px);
+    }
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
-   
+    .horizontalOrientedCardOSF,
+    .verticalOrientedCard,
+    .bottomTextOSF,
+    .horizontalOrientedCard {
+        width: 100%;
+        max-height: 80vh;
+    }
+
+    .Activities {
+        width: 100%;
+    }
+
+    .trapezoidalContainer {
+        width: 86vw;
+    }
+
+    .redTrapezoid {
+        right: 2%;
+        height: 6rem;
+        width: 15rem;
+    }
+
+    .KhandH2 {
+        font-size: calc(36 * 0.8px) !important;
+        line-height: calc(50 * 0.8px);
+    }
+    .verticalOrientedCard {
+        flex-direction: column;
+    }
+
+    .BottomSectionVerticalPhoto {
+        width: 100%;
+    }
+
+    .verticalTextContainer {
+        width: 100%;
+    }
+
+    .contentColumn {
+        width: 90%;
+    }
 }
