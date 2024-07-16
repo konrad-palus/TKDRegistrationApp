@@ -14,7 +14,7 @@
                 <h5 class="text-center" style="color:black; margin-left:auto;">@TempData["Message"]</h5>
             </div>
         }
-        <h1 class="KhandH2">Szczegóły :</h1>
+        <h1 class="KhandH2">SZCZEGÓŁY:</h1>
         <div class="MistralCmsCard">
             <div class="CompetitionTitleBlock">
                 <h4 class="KhandH4">@Model.Competition.CompetitionName - @Model.Competition.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
@@ -62,10 +62,7 @@
                     <button type="submit" class="MistralButton MistralRedBG MistralWhite"><span>USUŃ</span></button>
                 </form>
             </div>
-            
-            <div>
-                <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralGrey"><span>POWRÓT</span></a>
-            </div>
+            <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralGrey"><span>POWRÓT</span></a>
         </div>
     </container>
 </section>

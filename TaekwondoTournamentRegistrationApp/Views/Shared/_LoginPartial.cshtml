@@ -1,25 +1,26 @@
 ﻿@using Microsoft.AspNetCore.Identity
+@using TaekwondoTournamentRegistrationApp.Services.Static
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
 
 @if (SignInManager.IsSignedIn(User))
 {
-    <ul class="navbar-nav">
-        <li>
-            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Competitions" asp-action="Index">Zawody</a>
-        </li>
-        <li>
-            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Exams" asp-action="Index">Egzaminy</a>
-        </li>
-        <li>
-            <a class="nav-link lightHoverBtn" asp-area="Identity" asp-page="/Account/Logout">Wyloguj się</a>
-        </li>
-        <li>
-            <a class="nav-link lightHoverBtn" asp-area="" asp-controller="Settings" asp-action="Index">
-                <i color="white"  class='bx bxs-cog bx-spin-hover SettingsButton'></i>
+    <div class="navbarContentButtonsList" style="width:max-content !important; gap:1rem; !important;">
+        <div class="nav-item">
+            <a class="@Html.IsSelected("Competitions", "Index")" asp-area="" asp-controller="Competitions" asp-action="Index">ZAWODY</a>
+        </div>
+        <div class="nav-item">
+            <a class="@Html.IsSelected("Exams", "Index")" asp-area="" asp-controller="Exams" asp-action="Index">EGZAMINY</a>
+        </div>
+        <div class="nav-item">
+            <a class="@Html.IsSelected("EmptyValue", "Unknown")" asp-area="Identity" asp-page="/Account/Logout">WYLOGUJ</a>
+        </div>
+        <div class="nav-item">
+            <a class="@Html.IsSelected("Settings", "Index")" asp-area="" asp-controller="Settings" asp-action="Index">
+                <i color="white" class='bx bxs-cog bx-spin-hover SettingsButton'></i>
             </a>
-        </li>
-    </ul>
+        </div>
+    </div>
 }
 
