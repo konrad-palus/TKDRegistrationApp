@@ -10,7 +10,7 @@
         <div class="CompetitionManageViewCard" style="display:flex;flex-direction:column;justify-content:center;justify-items:center;align-content:center;align-items:center">
             <h3 class="MistralBlack">Czy jesteś pewien, że chcesz całkowicie usunąć :</h3>
             <h3 class="MistralBlack">"@Model.ExamName"?</h3>
-            <p class="text-white mt-4">Pamiętaj, że jeżeli opcja kopii zapasowej listy rejestracji podczas usuwania jest nieaktywna, obecna lista rejestracji przepadnie.</p>
+            <p class="KhandParagraph mt-4">Pamiętaj, że jeżeli opcja kopii zapasowej listy rejestracji podczas usuwania jest nieaktywna, obecna lista rejestracji przepadnie.</p>
             <form class="w-100 mt-4" asp-action="Delete" method="post">
                 <input type="hidden" asp-for="Id" />
                 <button type="submit" class="btn DeleteButton w-100" >Usuń Egzamin</button>
