@@ -721,7 +721,7 @@ body {
 
 .SettingsLabel {
     font-size: 1.4rem;
-    color: white;
+    color: #161616 !important;
 }
 
 .registration-container {
