@@ -157,6 +157,17 @@ body {
     height: 70vh;
 }
 
+.footerContainerRW {
+    width: 60%;
+}
+
+.LogoMainBigRW {
+    width: fit-content;
+    max-width: 9rem;
+    height: fit-content;
+    max-height: 9rem;
+}
+
 .footerContainer {
     width: 100%;
     display: flex;

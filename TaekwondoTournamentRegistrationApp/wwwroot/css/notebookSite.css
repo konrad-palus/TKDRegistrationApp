@@ -203,6 +203,11 @@ body {
     height: 70vh;
 }
 
+.footerContainerRW {
+    width: 60%;
+}
+
+
 .footerContainer {
     width: 54%;
     display: flex;

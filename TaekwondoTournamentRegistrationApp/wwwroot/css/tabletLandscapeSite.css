@@ -197,9 +197,11 @@ body {
     justify-content: space-between;
 }
 
+
+
 .FooterContentInfoContainer {
     padding: 0rem;
-    text-align: end;
+    text-align: center;
 }
 
 .FooterTitleHeader {
@@ -207,6 +209,13 @@ body {
     margin-bottom: 0.5rem;
 }
 
+.footerContainerRW {
+    width:100%;
+}
+
+.footerUpperPartRW {
+    flex-direction: column;
+}
 
 .lightHoverBtn {
     transition: all 300ms;
