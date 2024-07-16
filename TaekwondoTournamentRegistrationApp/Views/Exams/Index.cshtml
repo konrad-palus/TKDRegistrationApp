@@ -24,11 +24,11 @@
             {
                 <div class="CompetitionManageViewCard">
                     <div class="CompetitionTitleBlock">
-                        <h4 class="text-white">@item.ExamName - @item.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
+                        <h4 class="MistralBlack">@item.ExamName - @item.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
                     </div>
                     <div class="ManageInnerContainer">
                         <div class="ManagePosterContainer">
-                            <h5 class="text-white">Plakat:</h5>
+                            <h5 class="MistralBlack">Plakat:</h5>
                             @if (item.PosterUrl != string.Empty)
                             {
                                 <div class="PosterImgContainerSmall" style="background-image: url('@item.PosterUrl')"></div>

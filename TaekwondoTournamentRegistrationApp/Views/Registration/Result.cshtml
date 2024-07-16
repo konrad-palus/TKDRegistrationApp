@@ -7,7 +7,7 @@
         @if (Model.IsPositive)
         {
             <h1 class="mb-3 text-center" style="color:lawngreen">Sukces</h1>
-            <h4 class="text-white" style="text-align:justify">@Html.Raw(Model.Message)</h4>
+            <h4 class="MistralBlack" style="text-align:justify">@Html.Raw(Model.Message)</h4>
             <hr />
             if(ViewBag.CompetitionId != null)
             {
@@ -45,7 +45,7 @@
         else
         {
             <h1 class="mb-3 text-center" style="color:red">Błąd</h1>
-            <h4 class="text-white" style="text-align:justify">@Html.Raw(Model.Message)</h4>
+            <h4 class="MistralBlack" style="text-align:justify">@Html.Raw(Model.Message)</h4>
             <hr />
             <div class="mt-4">
                 <a asp-action="Index" class="btn w-100 BackButton">Wróć do wszystkich wydarzeń</a>

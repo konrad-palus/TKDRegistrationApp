@@ -6,10 +6,10 @@
 }
 <section class="CompetitionSection">
     <container class="CompetitionContainer" style="display:flex;flex-direction:column;justify-content:center;justify-items:center;align-content:center;align-items:center">
-        <h1 class="text-white">Usuń Egzamin</h1>
+        <h1 class="MistralBlack">Usuń Egzamin</h1>
         <div class="CompetitionManageViewCard" style="display:flex;flex-direction:column;justify-content:center;justify-items:center;align-content:center;align-items:center">
-            <h3 class="text-white">Czy jesteś pewien, że chcesz całkowicie usunąć :</h3>
-            <h3 class="text-white">"@Model.ExamName"?</h3>
+            <h3 class="MistralBlack">Czy jesteś pewien, że chcesz całkowicie usunąć :</h3>
+            <h3 class="MistralBlack">"@Model.ExamName"?</h3>
             <p class="text-white mt-4">Pamiętaj, że jeżeli opcja kopii zapasowej listy rejestracji podczas usuwania jest nieaktywna, obecna lista rejestracji przepadnie.</p>
             <form class="w-100 mt-4" asp-action="Delete" method="post">
                 <input type="hidden" asp-for="Id" />

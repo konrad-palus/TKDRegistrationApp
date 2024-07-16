@@ -5,7 +5,7 @@
     ViewData["Title"] = "Utwórz zawody";
 }
 <head>
-     <script src="/js/tinymce/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="/js/tinymce/tinymce.min.js" referrerpolicy="origin"></script>
     <script>
         tinymce.init({
             selector: '#DescriptionTextarea',
@@ -24,68 +24,60 @@
     </script>
 </head>
 <section class="Section">
-    <h1 class="KhandH2">
+    <h1 class="KhandH2" style="margin-top:4rem;">
         Dodaj Zawody
     </h1>
     <container class="Container KhandFont MistralBlack">
-        <div class="CompetitionCard">
-            <div class="row">
-                <div class="col-md-12">
-                    <form asp-action="Create" method="post" enctype="multipart/form-data">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="CompetitionName" class="control-label"></label>
-                            <input asp-for="CompetitionName" class="form-control" />
-                            <span asp-validation-for="CompetitionName" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="CompetitionType" class="control-label"></label>
-                            <select asp-for="CompetitionType" asp-items="Html.GetEnumSelectList<CompetitionType>()" class="selectpicker w-100"></select>
-                            <span asp-validation-for="CompetitionType" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="CompetitionPlaceAddress" class="control-label"></label>
-                            <input asp-for="CompetitionPlaceAddress" class="form-control" />
-                            <span asp-validation-for="CompetitionPlaceAddress" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="Description" class="control-label"></label>
-                            <textarea asp-for="Description" id="DescriptionTextarea" name="Description" class="textarea form-control-lg"></textarea>
-                            <span asp-validation-for="Description" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="CompetitionDate" class="control-label"></label>
-                            <input asp-for="CompetitionDate" class="form-control" type="datetime-local" typeof="date" />
-                            <span asp-validation-for="CompetitionDate" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="RegistrationDeadline" class="control-label"></label>
-                            <input asp-for="RegistrationDeadline" class="form-control" type="datetime-local" typeof="date" />
-                            <span asp-validation-for="RegistrationDeadline" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="PosterUrl" class="control-label"></label>
-                            <input asp-for="PosterUrl" class="form-control" />
-                            <span asp-validation-for="PosterUrl" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="PosterFile" class="control-label">Lub dodaj plakat z dysku</label>
-                            <input type="file" asp-for="PosterFile" accept="image/*"  draggable="true" id="PosterFile" class="form-control" />
-                            <span asp-validation-for="PosterFile" class="text-danger"></span>
-                        </div>
-
-                        <div id="imagesContainer" class="preview-container"></div>
-                        <div class="form-group mt-2 mb-1">
-                            <button type="submit" class="btn SaveChangesButton">DODAJ ZAWODY</button>
-                        </div>
-                    </form>
+        <div class="MistralCmsCard">
+            <form asp-action="Create" method="post" enctype="multipart/form-data" style="display:flex;flex-direction:column; gap:1rem; max-width:40rem">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="CompetitionName" class="control-label"></label>
+                    <input asp-for="CompetitionName" class="form-control" />
+                    <span asp-validation-for="CompetitionName" class="text-danger"></span>
                 </div>
-            </div>
-            <div>
-                <a asp-action="Index" class="btn w-100 BackButton mt-4">POWRÓT</a>
-            </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="CompetitionType" class="control-label"></label>
+                    <select asp-for="CompetitionType" asp-items="Html.GetEnumSelectList<CompetitionType>()" class="selectpicker w-100" style="box-shadow:0px 4px 10px black"></select>
+                    <span asp-validation-for="CompetitionType" class="text-danger"></span>
+                </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="CompetitionPlaceAddress" class="control-label"></label>
+                    <input asp-for="CompetitionPlaceAddress" class="form-control" />
+                    <span asp-validation-for="CompetitionPlaceAddress" class="text-danger"></span>
+                </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="Description" class="control-label"></label>
+                    <textarea asp-for="Description" id="DescriptionTextarea" name="Description" class="textarea form-control-lg"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="CompetitionDate" class="control-label"></label>
+                    <input asp-for="CompetitionDate" class="form-control" type="datetime-local" typeof="date" />
+                    <span asp-validation-for="CompetitionDate" class="text-danger"></span>
+                </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="RegistrationDeadline" class="control-label"></label>
+                    <input asp-for="RegistrationDeadline" class="form-control" type="datetime-local" typeof="date" />
+                    <span asp-validation-for="RegistrationDeadline" class="text-danger"></span>
+                </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="PosterUrl" class="control-label"></label>
+                    <input asp-for="PosterUrl" class="form-control" />
+                    <span asp-validation-for="PosterUrl" class="text-danger"></span>
+                </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="PosterFile" class="control-label">Lub dodaj plakat z dysku</label>
+                    <input type="file" asp-for="PosterFile" accept="image/*" draggable="true" id="PosterFile" class="form-control" />
+                    <span asp-validation-for="PosterFile" class="text-danger"></span>
+                </div>
+
+                <div id="imagesContainer" class="preview-container"></div>
+                <button type="submit" class="MistralButton MistralRedBG MistralWhite"><span>DODAJ ZAWODY</span></button>
+                <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralGrey"><span>POWRÓT</span></a>
+            </form>
         </div>
-        
+
     </container>
 </section>
 <hr />
@@ -93,6 +85,8 @@
 
 <script src="/js/PreviewUpload.js"></script>
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
- 
+

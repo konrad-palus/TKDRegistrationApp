@@ -7,6 +7,9 @@
 .MistralGrey {
     color: #4D4D4D;
 }
+.MistralMidGrey{
+    color: #A9A9A9;
+}
 .MistralLightGrey {
     color: #E0E0E0;
 }
@@ -19,6 +22,12 @@
 .MistralGold {
     color: #F8C614;
 }
+.MistralNavyBlue {
+    color: #091D63;
+}
+.MistralLightBlue {
+    color: #2D97EC;
+}
 
 .MistralWhiteBG {
     color: #F5F5F5;
@@ -26,6 +35,10 @@
 
 .MistralGreyBG {
     background-color: #4D4D4D;
+}
+
+.MistralMidGreyBG {
+    background-color: #A9A9A9;
 }
 
 .MistralLightGreyBG {
@@ -42,6 +55,13 @@
 
 .MistralGoldBG {
     background-color: #F8C614;
+}
+
+.MistralNavyBlueBG {
+    background-color: #091D63;
+}
+.MistralLightBlueBG {
+    background-color: #2D97EC;
 }
 
 .KhandH2 {

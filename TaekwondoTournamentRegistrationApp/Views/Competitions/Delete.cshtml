@@ -5,16 +5,16 @@
 }
 <section class="CompetitionSection">
     <container class="CompetitionContainer" style="display:flex;flex-direction:column;justify-content:center;justify-items:center;align-content:center;align-items:center">
-        <h1 class="text-white">Usuń Zawody</h1>
+        <h1 class="KhandH2">Usuń Zawody</h1>
         <div class="CompetitionManageViewCard" style="display:flex;flex-direction:column;justify-content:center;justify-items:center;align-content:center;align-items:center">
-            <h3 class="text-white">Czy jesteś pewien, że chcesz całkowicie usunąć :</h3>
-            <h3 class="text-white">"@Model.CompetitionName"?</h3>
-            <p class="text-white mt-4">Pamiętaj, że jeżeli opcja kopii zapasowej listy rejestracji podczas usuwania jest nieaktywna, obecna lista rejestracji przepadnie.</p>
+            <h3 class="KhandH3">Czy jesteś pewien, że chcesz całkowicie usunąć :</h3>
+            <h3 class="KhandH3">"@Model.CompetitionName"?</h3>
+            <p class="KhandParagraph mt-4">Pamiętaj, że jeżeli opcja kopii zapasowej listy rejestracji podczas usuwania jest nieaktywna, obecna lista rejestracji przepadnie.</p>
             <form class="w-100 mt-4" asp-action="Delete" method="post">
                 <input type="hidden" asp-for="Id" />
                 <button type="submit" class="btn DeleteButton w-100" >Usuń Zawody</button>
                 <div class="mt-3 w-100">
-                    <a asp-action="Index" class="btn w-100 BackButton">Anuluj</a>
+                    <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralGrey"><h4 style="text-decoration:none;">ANULUJ</h4></a>
                 </div>
             </form>
         </div>

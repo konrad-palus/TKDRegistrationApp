@@ -12,14 +12,14 @@
                 <h5 class="text-center" style="color:lawngreen; margin-left:auto;">@TempData["Message"]</h5>
             </div>
         }
-        <h1 class="text-white">Szczegóły :</h1>
+        <h1 class="MistralBlack">Szczegóły :</h1>
         <div class="CompetitionManageViewCard">
             <div class="CompetitionTitleBlock">
-                <h4 class="text-white">@Model.Exam.ExamName - @Model.Exam.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
+                <h4 class="MistralBlack">@Model.Exam.ExamName - @Model.Exam.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
             </div>
             <div class="ManageInnerContainer">
                 <div class="ManagePosterContainer">
-                    <h5 class="text-white">Plakat:</h5>
+                    <h5 class="MistralBlack">Plakat:</h5>
                     @if (Model.Exam.PosterUrl != string.Empty)
                     {
                         <div class="PosterImgContainerSmall" style="background-image: url('@Model.Exam.PosterUrl')"></div>
@@ -31,19 +31,19 @@
                     <div class="text-white mt-3">
                         <h5 class="text-white text-center">Opis:</h5>
                         <div style="text-align:justify">
-                            <p class="text-white" style="color:white">@Html.Raw(HtmlSanitiser.SanitiseHtml(Model.Exam.Description))</p>
+                            <p class="MistralBlack" style="color:white">@Html.Raw(HtmlSanitiser.SanitiseHtml(Model.Exam.Description))</p>
                         </div>
                     </div>
                 </div>
             </div>
             <div style="justify-self:stretch;display:flex;justify-content:space-evenly;margin-top:1rem;margin-bottom:1rem;">
                 <div style="display:flex">
-                    <h5 class="text-white" style="margin-right:1rem;">Ilość zapisów:</h5>
-                    <h5 class="text-white">@Model.NumberOfAllRegistrations</h5>
+                    <h5 class="MistralBlack" style="margin-right:1rem;">Ilość zapisów:</h5>
+                    <h5 class="MistralBlack">@Model.NumberOfAllRegistrations</h5>
                 </div>
                 <div style="display:flex">
-                    <h5 class="text-white" style="margin-right:1rem">Ilość klubów:</h5>
-                    <h5 class="text-white">@Model.NumberOfClubsRegistered</h5>
+                    <h5 class="MistralBlack" style="margin-right:1rem">Ilość klubów:</h5>
+                    <h5 class="MistralBlack">@Model.NumberOfClubsRegistered</h5>
                 </div>
             </div>
             

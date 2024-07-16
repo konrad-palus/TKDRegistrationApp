@@ -7,28 +7,28 @@
         @if (TempData["Message"] != null)
         {
             <div class="w-100 mt-4 mb-3">
-                <h5 class="text-center" style="color:lawngreen; margin-left:auto;">@TempData["Message"]</h5>
+                <h5 class="text-center KhandH3" style="color:Black; margin-left:auto;">@TempData["Message"]</h5>
             </div>
         }
-        <form asp-action="Create" method="get" class="mt-4 mb-4" style="width:100%;">
-            <button type="submit" class="btn RegisterToCompetitionButton w-100" style="margin-left:auto;margin-right:auto;padding-top:0.4rem;padding-bottom:0.4rem; display:flex;align-content:center;justify-items:center;align-items:center;padding-left:0.4rem;">
+        <form asp-action="Create" method="get" class="mt-4 mb-4" style="width:100%;margin:0 auto;">
+            <button type="submit" class="MistralButton MistralBlackBG MistralWhite" style="width:max-content;margin:0 auto;display:flex; align-items:center;justify-content:center;max-width:50%">
                 <box-icon name='plus-circle' type='solid' color="white" size="md" style="margin-right:0.4rem;"></box-icon>
-                <h5 style="margin-bottom:0rem;">Dodaj nowe zawody</h5>
+                <span class="KhandH4" style="margin:0">DODAJ NOWE ZAWODY</span>
             </button>
         </form>
-        <container class="CompetitionContainer">
-            <h1 class="SectionTitleH1 text-center">
+        <container class="Container MistralCard MistralBlack">
+            <h1 class="KhandH2 text-center">
                 Aktualnie dodane zawody
             </h1>
             @foreach(var item in Model)
             {
-                <div class="CompetitionManageViewCard">
+                <div class="MistralCmsCard">
                     <div class="CompetitionTitleBlock">
-                        <h4 class="text-white">@item.CompetitionName - @item.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
+                        <h4 class="MistralBlack">@item.CompetitionName - @item.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
                     </div>
-                    <div class="ManageInnerContainer">
+                    <div class="MistralCmsCard">
                         <div class="ManagePosterContainer">
-                            <h5 class="text-white">Plakat:</h5>
+                            <h5 class="MistralBlack">Plakat:</h5>
                             @if (item.PosterUrl != string.Empty)
                             {
                                 <div class="PosterImgContainerSmall" style="background-image: url('@item.PosterUrl')"></div>
@@ -47,13 +47,13 @@
                     </div>
                     <div class="ManageButtonsContainer">
                         <form asp-action="Edit" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
-                            <button type="submit" class="btn w-100 EditButton">Edytuj</button>
+                            <button type="submit" class="MistralButton MistralGoldBG MistralWhite"><span>EDYTUJ</span></button>
                         </form>
                         <form asp-action="Details" class="w-100"  method="get" class="mt-2" asp-route-id="@item.Id">
-                            <button type="submit" class="btn w-100 DetailsButton">Szczegóły</button>
+                            <button type="submit" class="MistralButton MistralLightBlueBG MistralWhite"><span>SZCZEGÓŁY</span></button>
                         </form>
                         <form asp-action="Delete" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
-                            <button type="submit" class="btn  w-100 DeleteButton">Usuń</button>
+                            <button type="submit" class="MistralButton MistralRedBG MistralWhite"><span>USUŃ</span></button>
                         </form>
                     </div>
                 </div>
