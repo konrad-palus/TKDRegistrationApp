@@ -17,33 +17,28 @@
 <section class="Section">
     <container class="Container">
         <div class="MistralCmsCard">
-            <div class="ManageGroupEmailFormContainer" style="">
-                @if (ViewBag.Message != null)
-                {
-                    <h4 style="color:green">@ViewBag.Message</h4>
-                }
-                <h2 class="MistralBlack">Wyślij wiadomość email do wszystkich zapisanych na @ViewBag.CompetitionName</h2>
-                <form asp-action="SendGroupEmail" method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                    <div class="form-group mt-2 mb-1">
-                        <label asp-for="Subject" class="control-label "></label>
-                        <input asp-for="Subject" class="form-control" />
-                        <span asp-validation-for="Subject" class="text-danger"></span>
-                    </div>
-                    <div class="form-group mt-2 mb-1">
-                        <label asp-for="Content" class="control-label "></label>
-                        <textarea asp-for="Content" id="DescriptionTextarea" name="Content" class="textarea form-control-lg"></textarea>
-                        <span asp-validation-for="Content" class="text-danger"></span>
-                    </div>
-                    <input type="hidden" name="CompetitionId" value="@Model.CompetitionId" />
-                    <div class="form-group mt-4 mb-1">
-                        <button type="submit" class="btn SaveChangesButton">Wyślij wiadomość</button>
-                    </div>
-                </form>
-                <div class="form-group mt-4 mb-1">
-                    <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralGrey"><span>POWRÓT</span></a>
+            @if (ViewBag.Message != null)
+            {
+                <h4 style="color:black">@ViewBag.Message</h4>
+            }
+            <h2 class="MistralBlack">Wyślij wiadomość email do wszystkich zapisanych na @ViewBag.CompetitionName</h2>
+            <form asp-action="SendGroupEmail" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="Subject" class="control-label "></label>
+                    <input asp-for="Subject" class="form-control" />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
                 </div>
-            </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="Content" class="control-label "></label>
+                    <textarea asp-for="Content" id="DescriptionTextarea" name="Content" class="textarea form-control-lg"></textarea>
+                    <span asp-validation-for="Content" class="text-danger"></span>
+                </div>
+                <input type="hidden" name="CompetitionId" value="@Model.CompetitionId" />
+                <button type="submit" value="WYŚLIJ EMAIL" class="MistralButton MistralLightBlueBG MistralWhite"><span>WYŚLIJ EMAIL</span></button>
+
+            </form>
+            <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralGrey"><span>POWRÓT</span></a>
         </div>
     </container>
 </section>

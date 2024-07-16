@@ -61,7 +61,6 @@
 .MistralCmsCard > label {
     color: #161616;
 }
-
   
 
 
@@ -71,7 +70,7 @@
 /*BASE BUTTON - dobierać z głownymi kolorami !*/
 .MistralButton {
     width: 100%;
-    padding: 0.8rem 2rem;
+    padding: 0.6rem 2rem;
     box-shadow: 3px 4px 8px rgb(10,10,10, 0.4);
     outline:none;
     border:none;
@@ -84,88 +83,5 @@
     font-weight: 600 !important;
     font-size: 20px;
     filter: drop-shadow(2px 2px 3px rgba(10,10,10, 0.4)) !important;
-}
-
-/*STARE - przerobione*/
-.DeleteButton {
-    color: white;
-    background-color: darkred !important;
-}
-
-
-.EditButton {
-    color: white;
-    background-color: goldenrod !important;
-}
-
-.DetailsButton {
-   
-}
-
-    .DetailsButton:hover {
-        border-color: deepskyblue;
-        color: deepskyblue;
-    }
-
-.EditButton:hover {
-    border-color: yellow;
-    color: yellow;
-}
-
-.BackButton {
-    border-radius: 2rem;
-    border-style: none;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-    font-size: large;
-    font-family: Calibri;
-    transition: 300ms;
-    text-align: center;
-    background-color: black;
-    color: white;
-    border-style: solid;
-    border-color: dimgray;
-    padding-top: 0.4rem;
-    padding-bottom: 0.4rem;
-}
-
-    .BackButton:hover {
-        border-color: white;
-        color: White;
-    }
-
-.SaveChangesButton {
-    border-radius: 2rem;
-    border-style: none;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-    font-size: large;
-    font-family: Calibri;
-    transition: 300ms;
-    text-align: center;
-    background-color: black;
-    color: white;
-    border-style: solid;
-    border-color: white;
-    padding-top: 0.4rem;
-    padding-bottom: 0.4rem;
-    width: 100%;
-}
-
-    .SaveChangesButton:hover {
-        border-color: greenyellow;
-        color: greenyellow;
-    }
-
-.SettingsButton {
-    font-size: 2rem;
-    margin-left: 1rem;
-    margin-right: 1rem;
-    text-decoration: none;
-    color: white;
 }
 

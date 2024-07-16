@@ -13,10 +13,8 @@
             <p class="KhandParagraph mt-4">Pamiętaj, że jeżeli opcja kopii zapasowej listy rejestracji podczas usuwania jest nieaktywna, obecna lista rejestracji przepadnie.</p>
             <form class="w-100 mt-4" asp-action="Delete" method="post">
                 <input type="hidden" asp-for="Id" />
-                <button type="submit" class="btn DeleteButton w-100" >Usuń Egzamin</button>
-                <div class="mt-3 w-100">
-                    <a asp-action="Index" class="btn w-100 BackButton"><span>POWRÓT</span></a>
-                </div>
+                <button type="submit" class="MistralButton MistralRedBG MistralWhite"><span>USUŃ</span></button>
+                <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralBlack"><span>POWRÓT</span></a>
             </form>
         </div>
     </container>
