@@ -58,8 +58,23 @@
     color: #161616 !important;
 }
 
+.MistralCmsCard{
+    box-shadow:3px 4px 5px rgb(0 0 0 / 0,30);
+    padding:1.2rem;
+    font-family:'Khand', sans-serif;
+    color: #161616;
+}
+.MistralCmsCard label {
+    color: #161616;
+}
+
 
 /*BUTTONS*/
+
+
+
+
+/*STARE - przerobione*/
 .DeleteButton {
     border-radius: 2rem;
     border-style: none;

@@ -4,15 +4,15 @@
     ViewData["Title"] = "Wyślij potwiedzenie email ponownie";
 }
 <section class="Section">
-    <container class="Container KhandFont MistralBlack">
-        <h1 class="text-white">@ViewData["Title"]</h1>
-        <h2 class="text-white">Wprowadź swój email.</h2>
-        <div class="col-lg-4" style="margin-left:auto; margin-right:auto;margin-top:2rem;">
+    <container class="Container KhandFont MistralBlack" style="margin-top:4rem;">
+        <h1 class="KhandH2">@ViewData["Title"]</h1>
+        <h2 class="KhandH4">Wprowadź swój email.</h2>
+        <div class="col-lg-4 MistralCmsCard" style="margin-left:auto; margin-right:auto;margin-top:2rem;">
             <form method="post">
                 <div asp-validation-summary="All" class="text-danger" role="alert"></div>
                 <div class="form-floating mb-3">
                     <input asp-for="Input.Email" class="form-control" aria-required="true" placeholder="name@example.com" />
-                    <label asp-for="Input.Email" class="form-label"></label>
+                    <label asp-for="Input.Email" style="color:black" class="form-label"></label>
                     <span asp-validation-for="Input.Email" class="text-danger"></span>
                 </div>
                 <button type="submit" class="w-100 btn btn-lg btn-primary">Wyślij ponownie</button>
