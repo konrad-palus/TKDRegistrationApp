@@ -230,11 +230,19 @@ body {
     width: 80%;
     margin: 0 auto;
     padding-top: 0.6rem;
-    background-color: rgb(50, 50, 50);
+    background-color: #F5F5F5 !important;
     border-radius: 15px;
-    color: white;
+    color: #161616 !important;
 }
 
+    .registration-container > * {
+        border-radius: 0 !important;
+        font-family: 'Khand', sans-serif !important;
+    }
+
+    input {
+        border-radius: 0 !important;
+    }
     .registration-container h1 {
         text-align: center;
     }
@@ -242,6 +250,7 @@ body {
     .registration-container input.form-control,
     .registration-container select {
         width: 100%;
+        color: #161616;
     }
 
     .registration-container input[type="submit"] {
@@ -747,7 +756,7 @@ body {
 }
 
 .countdown-wrapper {
-    background-color: rgb(80,80,80);
+    background-color: #F5F5F5 !important;
     padding: 1rem;
     display: flex;
     align-items: center;
@@ -764,7 +773,7 @@ body {
     text-align: center;
     padding-left: 1rem;
     padding-right: 1rem;
-    background-color: #32A5EC;
+    background-color: #C8102F !important;
     color: white;
     border-radius: 0.4rem;
     font-size: 3.2rem;
@@ -1260,3 +1269,40 @@ html.lenis {
 
 }
 
+
+.CompetitionSectionRW {
+    display:flex;
+    align-items:center;
+    justify-content: center;
+}
+
+.CompetitionWraperRW {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.CompetitionContainerRW {
+    width: 100%;
+}
+
+.CompetitionCardRW {
+    display: flex;
+    flex-direction: column;
+} 
+
+.CompetitionDescriptionRW {
+    display: flex;
+    text-align: left;
+    flex-direction: column;
+}
+
+    .CompetitionDescriptionRW > p {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        
+    }

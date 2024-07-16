@@ -4,142 +4,152 @@
 @using TaekwondoTournamentRegistrationApp.Services.Static;
 @model RegistrationIndexPageViewModel
 
-<section class="CompetitionSection">
-    <h1 class="KhandH2" style="color:  #161616 !important; text-align:center;margin:3rem 0rem;">
-        NADCHODZĄCE WYDARZENIA
-    </h1>
-    <div class="CompetitionContainer">
-        @if (Model.CompetitionViewModels.Any() || Model.ExamViewModels.Any())
-        {
-            @foreach (var competition in Model.CompetitionViewModels.AsEnumerable().Reverse())
+<section class="CompetitionSectionRW" style="width:100%">
+    <div class="CompetitionWraperRW">
+        <h1 class="KhandH2" style="color:  #161616 !important; text-align:center;margin:3rem 0rem;">
+            NADCHODZĄCE WYDARZENIA
+        </h1>
+        <div class="CompetitionContainerRW">
+            @if (Model.CompetitionViewModels.Any() || Model.ExamViewModels.Any())
             {
-                <div class="CompetitionCard">
-                    <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
-                        <div class="CompetitionCardInner" onload="checkImageRatio(this)">
-                            <div class="PosterAndDataWraper">
+                @foreach (var competition in Model.CompetitionViewModels.AsEnumerable().Reverse())
+                {
+                    <div class="CompetitionCardRW">
+                        <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@competition.CompetitionId" method="get">
+                            <div class="CompetitionCardInner" onload="checkImageRatio(this)">
+                                <div class="PosterAndDataWraper">
 
-                                @if (!string.IsNullOrEmpty(competition.CompetitionPosterUrl))
-                                {
-                                    <img class="PosterImgContainer" src="@competition.CompetitionPosterUrl" onload="checkImageRatio(this.parentNode)" />
-                                }
-                                else
-                                {
-                                    <img class="PosterImgContainer" src="/CompetitionPosters/@competition.CompetitionLocalPosterFile" onload="checkImageRatio(this.parentNode)" />
-                                }
-
-                                <div class="DataWraper">
-                                    <div class="EventKeyData">
-                                        <h1 class="KhandH2">@competition.CompetitionName</h1>
-                                        <h4 class="KhandH2">@Enum.GetName(typeof(CompetitionType), competition.CompetitionType)</h4>
-                                        <h4 class="KhandH4">@competition.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
-                                        <p class="KhandParagraph">@competition.CompetitionAddress</p>
-                                    </div>
-
-                                    <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
-
-                                    @if (DateTime.Compare(competition.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
+                                    @if (!string.IsNullOrEmpty(competition.CompetitionPosterUrl))
                                     {
-                                        <button type="submit" class="RegisterToCompetitionButton w-100" style="color:#C8102F; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
-                                            ZAPISZ SIĘ
-                                        </button>
+                                        <img class="PosterImgContainer" src="@competition.CompetitionPosterUrl" onload="checkImageRatio(this.parentNode)" />
                                     }
                                     else
                                     {
-                                        <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled style="background-color: #E0E0E0 ; color: #161616; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
-                                            TERMIN ZAPISÓW UPŁYNĄŁ
-                                        </button>
+                                        <img class="PosterImgContainer" src="/CompetitionPosters/@competition.CompetitionLocalPosterFile" onload="checkImageRatio(this.parentNode)" />
                                     }
-                                </div>
-                            </div>
 
-                            <div class="CompetitionDescription">
-                                @{
-                                    var sanitizedDescription = HtmlSanitiser.SanitiseHtml(competition.Description).ToString();
-                                    var shortDescription = sanitizedDescription.Length > 200 ? sanitizedDescription.Substring(0, 200) + "..." : sanitizedDescription;
-                                }
-                                <div class="short-description">@Html.Raw(shortDescription)</div>
-                                <div class="full-description" style="display:none">@Html.Raw(sanitizedDescription)</div>
-                            </div>
+                                    <div class="DataWraper">
+                                        <div class="EventKeyData">
+                                            <h1 class="KhandH2">@competition.CompetitionName</h1>
+                                            <h4 class="KhandH2">@Enum.GetName(typeof(CompetitionType), competition.CompetitionType)</h4>
+                                            <h4 class="KhandH4">@competition.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
+                                            <p class="KhandParagraph">@competition.CompetitionAddress</p>
+                                        </div>
 
-                            @if (sanitizedDescription.Length > 200)
-                            {
-                                <button type="button" class="read-more w-100" onclick="toggleDescription(this)" style="background-color:#E0E0E0; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">ZOBACZ PEŁEN OPIS</button>
-                            }
-                        </div>
-                    </form>
-                </div>
-            }
-            @foreach (var exam in Model.ExamViewModels.AsEnumerable().Reverse())
-            {
-                <div class="CompetitionCard">
-                    <form class="OpenRegistrationPageForm" asp-action="ExamRegister" asp-controller="Registration" asp-route-id="@exam.ExamId" method="get">
-                        <div class="CompetitionCardInner" onload="checkImageRatio(this)">
-                            <div class="PosterAndDataWraper">
+                                        <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
 
-                                @if (!string.IsNullOrEmpty(exam.ExamPosterUrl))
-                                {
-                                    <img class="PosterImgContainer" src="@exam.ExamPosterUrl" onload="checkImageRatio(this.parentNode)" />
-                                }
-                                else
-                                {
-                                    <img class="PosterImgContainer" src="/CompetitionPosters/@exam.ExamLocalPosterFile" onload="checkImageRatio(this.parentNode)" />
-                                }
-
-                                <div class="DataWraper">
-                                    <div class="EventKeyData">
-                                        <h1 class="KhandH2">@exam.ExamName</h1>
-                                        <h4 class="KhandH4">@exam.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
-                                        <p class="KhandParagraph">@exam.ExamAddress</p>
+                                        @if (DateTime.Compare(competition.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
+                                        {
+                                            <button type="submit" class="RegisterToCompetitionButton w-100" style="color:#C8102F; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
+                                                ZAPISZ SIĘ
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled style="background-color: #E0E0E0 ; color: #161616; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
+                                                TERMIN ZAPISÓW UPŁYNĄŁ
+                                            </button>
+                                        }
                                     </div>
+                                </div>
 
-                                    <input type="hidden" value="@exam.ExamId" name="examId" />
+                                <div class="CompetitionDescriptionRW">
+                                    <p class="KhandParagraph">
+                                        @{
+                                            var sanitizedDescription = HtmlSanitiser.SanitiseHtml(competition.Description).ToString();
+                                            var shortDescription = sanitizedDescription.Length > 200 ? sanitizedDescription.Substring(0, 200) + "..." : sanitizedDescription;
+                                        }
+                                        @Html.Raw(shortDescription)
+                                        @Html.Raw(sanitizedDescription)
+                                       
+                                    </p>
+                                </div>
 
-                                    @if (DateTime.Compare(exam.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
+                                @if (sanitizedDescription.Length > 200)
+                                {
+                                    <button type="button" class="read-more w-100" onclick="toggleDescription(this)" style="background-color:#E0E0E0; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">ZOBACZ PEŁEN OPIS</button>
+                                }
+
+                            </div>
+                        </form>
+                    </div>
+                }
+                @foreach (var exam in Model.ExamViewModels.AsEnumerable().Reverse())
+                {
+                    <div class="CompetitionCardRW">
+                        <form class="OpenRegistrationPageForm" asp-action="ExamRegister" asp-controller="Registration" asp-route-id="@exam.ExamId" method="get">
+                            <div class="CompetitionCardInner" onload="checkImageRatio(this)">
+                                <div class="PosterAndDataWraper">
+
+                                    @if (!string.IsNullOrEmpty(exam.ExamPosterUrl))
                                     {
-                                        <button type="submit" class="RegisterToCompetitionButton w-100" style="color:#C8102F; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
-                                            ZAPISZ SIĘ
-                                        </button>
+                                        <img class="PosterImgContainer" src="@exam.ExamPosterUrl" onload="checkImageRatio(this.parentNode)" />
                                     }
                                     else
                                     {
-                                        <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled style="background-color: #E0E0E0 ; color: #161616; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
-                                            TERMIN ZAPISÓW UPŁYNĄŁ
-                                        </button>
+                                        <img class="PosterImgContainer" src="/CompetitionPosters/@exam.ExamLocalPosterFile" onload="checkImageRatio(this.parentNode)" />
                                     }
-                                </div>
-                            </div>
-                            <div class="CompetitionDescription">
-                                @{
-                                    var sanitizedDescription = HtmlSanitiser.SanitiseHtml(exam.Description).ToString();
-                                    var shortDescription = sanitizedDescription.Length > 200 ? sanitizedDescription.Substring(0, 200) + "..." : sanitizedDescription;
-                                }
-                                <div class="short-description">@Html.Raw(shortDescription)</div>
-                                <div class="full-description" style="display:none">@Html.Raw(sanitizedDescription)</div>
-                            </div>
 
-                            @if (sanitizedDescription.Length > 200)
-                            {
-                                <button type="button" class="read-more w-100" onclick="toggleDescription(this)" style="background-color: #E0E0E0; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">ZOBACZ PEŁEN OPIS</button>
-                            }
-                        </div>
-                    </form>
+                                    <div class="DataWraper">
+                                        <div class="EventKeyData">
+                                            <h1 class="KhandH2">@exam.ExamName</h1>
+                                            <h4 class="KhandH4">@exam.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
+                                            <p class="KhandParagraph">@exam.ExamAddress</p>
+                                        </div>
+
+                                        <input type="hidden" value="@exam.ExamId" name="examId" />
+
+                                        @if (DateTime.Compare(exam.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
+                                        {
+                                            <button type="submit" class="RegisterToCompetitionButton w-100" style="color:#C8102F; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
+                                                ZAPISZ SIĘ
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled style="background-color: #E0E0E0 ; color: #161616; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
+                                                TERMIN ZAPISÓW UPŁYNĄŁ
+                                            </button>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="CompetitionDescriptionRW">
+                                    <div class="KhandParagraph">
+                                        @{
+                                            var sanitizedDescription = HtmlSanitiser.SanitiseHtml(exam.Description).ToString();
+                                            var shortDescription = sanitizedDescription.Length > 200 ? sanitizedDescription.Substring(0, 200) + "..." : sanitizedDescription;
+                                        }
+                                        <div class="">@Html.Raw(shortDescription)</div>
+                                        <div class="" style="display:none">@Html.Raw(sanitizedDescription)</div>
+                                    </div>
+                                </div>
+
+                                @if (sanitizedDescription.Length > 200)
+                                {
+                                    <button type="button" class="read-more w-100" onclick="toggleDescription(this)" style="background-color: #E0E0E0; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">ZOBACZ PEŁEN OPIS</button>
+                                }
+
+
+                            </div>
+                        </form>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="CompetitionCard" style="display:flex;align-content:center;justify-content:center">
+                    <h5 class="CompetitionNameHeader text-center mt-3">Wróć tu wkrótce - wydarzenia pojawią się już niebawem!</h5>
                 </div>
             }
-        }
-        else
-        {
-            <div class="CompetitionCard" style="display:flex;align-content:center;justify-content:center">
-                <h5 class="CompetitionNameHeader text-center mt-3">Wróć tu wkrótce - wydarzenia pojawią się już niebawem!</h5>
-            </div>
-        }
+        </div>
     </div>
 </section>
 
 @section Scripts {
     <script>
         function toggleDescription(button) {
-            var fullDescription = button.parentNode.querySelector('.full-description');
-            var shortDescription = button.parentNode.querySelector('.short-description');
+            var fullDescription = button.parentNode.querySelector('.FullDescription');
+            var shortDescription = button.parentNode.querySelector('.ShortDescription');
 
             fullDescription.style.transition = ' 0.5s ease-in-out, opacity 0.5s ease-in-out';
             shortDescription.style.transition = ' 0.5s ease-in-out, opacity 0.5s ease-in-out';
