@@ -3,7 +3,7 @@
 
 @if (Model.Any())
 {
-    <section class="CompetitionSection">
+    <section class="Section">
         @if (TempData["Message"] != null)
         {
             <div class="w-100 mt-4 mb-3">
@@ -63,7 +63,7 @@
 }
 else
 {
-    <section class="CompetitionSection">
+    <section class="Section">
         @if (TempData["Message"] != null)
         {
             <div class="w-100 mt-4 mb-3">
@@ -76,7 +76,7 @@ else
                 <h5 style="margin-bottom:0rem;">Dodaj nowe zawody</h5>
             </button>
         </form>
-        <container class="CompetitionContainer">
+        <container class="Container">
             <div class="CompetitionCard">
                 <h4 class="text-center text-white">Brak dodanych zawodów</h4>
                 <p class="text-center text-white">Dodaj je używając przycisku powyżej</p>

@@ -4,11 +4,11 @@
 @using TaekwondoTournamentRegistrationApp.Services.Static;
 @model RegistrationIndexPageViewModel
 
-<section class="CompetitionSection">
+<section class="Section">
     <h1 class="KhandH2" style="color:  #161616 !important; text-align:center;margin:3rem 0rem;">
         NADCHODZĄCE WYDARZENIA
     </h1>
-    <div class="CompetitionContainer">
+    <div class="Container">
         @if (Model.CompetitionViewModels.Any() || Model.ExamViewModels.Any())
         {
             @foreach (var competition in Model.CompetitionViewModels.AsEnumerable().Reverse())
