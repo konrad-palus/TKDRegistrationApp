@@ -269,24 +269,25 @@
     gap: 2rem;
 }
 
-button {
-    width: 20rem;
-    height: 4rem;
-    border: none;
-}
 
 .upperButtonOSF {
+    border: none;
     color: #F5F5F5;
     border-bottom: 6px solid #F0CF22;
     background-color: #161616;
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
+    width: 20rem;
+    height: 4rem;
 }
 
 .lowerButtonOSF {
+    border: none;
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
     border-bottom: 6px solid #4D4D4D;
     color: #161616;
     background-color: #F5F5F5;
+    width: 20rem;
+    height: 4rem;
 }
 
 

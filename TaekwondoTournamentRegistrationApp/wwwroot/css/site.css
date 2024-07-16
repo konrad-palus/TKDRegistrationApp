@@ -641,6 +641,13 @@ body {
     font-size: 20px;
     font-weight: 700;
     line-height: 26px;
+    width: 20rem;
+    height: 4rem;
+}
+
+.read-more {
+    width: 20rem;
+    height: 4rem;
 }
 
 .DisabledRegisterToCompetitionButtonButton {
@@ -653,6 +660,8 @@ body {
     font: 400;
     transition: 300ms;
     text-align: center;
+    width: 20rem;
+    height: 4rem;
 }
 
 .RegisterToCompetitionButton:hover {
