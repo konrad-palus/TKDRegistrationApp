@@ -9,53 +9,97 @@
 }
 
 .headerLPR {
-    position: relative;
     width: 100%;
-    height: 55rem;
+    min-height: 60vh;
+    height: 50vw;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
 }
 
 .firstLPRHeaderPart {
-    background: url('../lib/SummerCampPhotos/sl1.png') no-repeat center center;
-    background-size: cover;
     width: 100%;
-    height: 45rem;
-    position: absolute;
-    z-index: 3;
+    min-height: 60vh;
+    height: 50vw;
+    max-height: 42vw;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    z-index: 1;
+    position: relative;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 5rem;
+    background: url('../lib/SummerCampPhotos/sl2.png') no-repeat center center;
 }
 
 .secondLPRHeaderPart {
-    background: url('../lib/SummerCampPhotos/sl2.png') no-repeat center center;
-    background-size: contain;
-    height: 45rem;
+    background: url('../lib/SummerCampPhotos/sl1.png') no-repeat center center;
     width: 100%;
+    min-height: 60vh;
+    height: 50vw;
+    max-height: 42vw;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    z-index: 5;
+    top: 0;
     position: absolute;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 3rem 5rem;
 }
 
 .thirdLPRHeaderPart {
-    top: 5rem;
-    left: 32rem;
-    position: absolute;
+    width: 50%;
+    height: 70%;
     display: flex;
     flex-direction: column;
     text-align: left;
+    position: absolute;
     color: #F5F5F5;
+    z-index: 4;
+    right: 25rem;
 }
 
+.secondSectionLPRWrap {
+    width: 70%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.thirdLPRHeaderPart > h1 {
+    text-align: left;
+}
+
+    .firstSectionLPR {
+        display: flex;
+        justify-content: center;
+    }
 .headerTextLPRFirst {
-    font-size: 94px;
-    line-height: 143.73px;
+    filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
+    font-size: 6.2rem;
+    line-height: 6.5rem;
     margin: 0;
-    padding: 0;
+    text-align: center;
+    width: 100%;
 }
 
 .headerTextLPRSecond {
-    font-size: 208px;
-    line-height: 180.03px;
+    filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
+    font-size: 11.5rem;
+    line-height: 11.5rem;
     margin: 0;
-    padding: 0;
+    text-align: center;
+    width: 100%;
 }
 
 .galleryLPR {
@@ -64,7 +108,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1rem;
+    gap: 4rem;
 }
 
 .galleryTextContainerLPR {
@@ -87,6 +131,7 @@
     z-index: -1;
 }
 .gallerySliderWrapLPR {
+    min-width: 30rem;
     height: 100%;
     width: 50%;
     display: flex;
@@ -96,9 +141,10 @@
 }
 
 .gallerySliderLPR {
+    min-width: 30rem;
     width: 90%;
     height: 90%;
-    outline: 3px dashed #4D4D4D;
+    outline: 3px dashed #E0E0E0;
     outline-offset: 10px;
     overflow: hidden;
     position: relative;
@@ -129,7 +175,7 @@
 .treeSvgLRPFirst {
     position: absolute;
     top: 27rem;
-    left: 40rem;
+    left: 30rem;
     background-size: contain;
     width: 60px;
     height: 60px;
@@ -140,7 +186,7 @@
 .treeSvgLRPSecond {
     position: absolute;
     top: 27rem;
-    left: 36rem;
+    left: 26rem;
     background-size: contain;
     width: 71px;
     height: 90px;
@@ -149,55 +195,92 @@
     background: url('../lib/SummerCampPhotos/secondTree.svg') no-repeat center center;
 }
 
-.lowerHeaderLPR {
-    position: relative;
-    width: 100%;
-    height: 55rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 
 .lowerFirstLPRHeaderPart {
-    background: url('../lib/SummerCampPhotos/sl3.png') no-repeat center center;
-    background-size: cover;
     width: 100%;
-    height: 45rem;
-    position: absolute;
-    z-index: 6;
+    min-height: 60vh;
+    height: 50vw;
+    max-height: 42vw;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: 300% !important;
+    z-index: 1;
+    position: relative;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: url('../lib/SummerCampPhotos/sl4.png') no-repeat center center;
 }
 
 .lowerSecondLPRHeaderPart {
-    background: url('../lib/SummerCampPhotos/sl4.png') no-repeat center center;
-    background-size: cover;
-    height: 45rem;
-    width: 100%;
+    width: 100% !important;
+    min-height: 60vh;
+    height: 50vw;
+    max-height: 42vw;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    z-index: 6;
+    top: 0;
     position: absolute;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: url('../lib/SummerCampPhotos/sl3.png') no-repeat center center;
 }
 
 .lowerThirdLPRHeaderPart {
-    top: 5rem;
-    left: 35rem;
-    position: absolute;
+    width: 50%;
+    height: 70%;
     display: flex;
     flex-direction: column;
     text-align: left;
+    position: absolute;
     color: #F5F5F5;
+    z-index: 4;
+    right: 25rem;
 }
 
 .lowerHeaderTextLPRFirst {
-    font-size: 94px;
-    line-height: 143.73px;
+    filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
+    font-size: 6.2rem;
+    line-height: 6.5rem;
     margin: 0;
-    padding: 0;
+    text-align: center;
+    width: 100%;
 }
 
 .lowerHeaderTextLPRSecond {
-    font-size: 208px;
-    line-height: 180.03px;
+    filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
+    font-size: 11.5rem;
+    line-height: 11.5rem;
     margin: 0;
-    padding: 0;
+    text-align: center;
+    width: 100%;
 }
+
+.lowerThirdLPRHeaderPart > h1 {
+    text-align: left;
+}
+
+.lowerFirstSectionLPR {
+    display: flex;
+    justify-content: center;
+}
+
+
+
+
+
+
+
+
+
+
 
 .BottomLPRSectionPart {
     display: flex;
