@@ -13,11 +13,11 @@
             </div>
         }
         <h1 class="MistralBlack">Szczegóły :</h1>
-        <div class="CompetitionManageViewCard">
+        <div class="MistralCmsCard">
             <div class="CompetitionTitleBlock">
                 <h4 class="MistralBlack">@Model.Exam.ExamName - @Model.Exam.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
             </div>
-            <div class="ManageInnerContainer">
+            <div class="MistralCmsCard">
                 <div class="ManagePosterContainer">
                     <h5 class="MistralBlack">Plakat:</h5>
                     @if (Model.Exam.PosterUrl != string.Empty)
@@ -49,21 +49,19 @@
             
             <div class="ManageButtonsContainer">
                 <form asp-action="Edit" method="get" class="mt-2 w-100" asp-route-id="@Model.Exam.Id">
-                    <button type="submit" class="btn w-100 EditButton">Edytuj</button>
+                    <button type="submit" class="MistralButton MistralGoldBG MistralWhite"><span>EDYTUJ</span></button>
                 </form>
                 <form class="mt-2 w-100" asp-action="SendCurrentExamDataToEmail" asp-route-id="@Model.Exam.Id">
-                    <button type="submit" class="btn w-100 DetailsButton">Pobierz zgłoszenia</button>
+                    <button type="submit" class="MistralButton MistralLightBlueBG MistralWhite"><span>POBIERZ ZGŁOSZENIA</span></button>
                 </form>
                 <form method="get" class="mt-2 w-100"  asp-action="SendGroupEmail" asp-route-id="@Model.Exam.Id">
-                    <button type="submit" class="btn w-100 DetailsButton">Grupowy email</button>
+                    <button type="submit" class="MistralButton MistralGreyBG MistralWhite"><span>GRUPOWY EMAIL</span></button>
                 </form>
                 <form asp-action="Delete" method="get" class="mt-2 w-100" asp-route-id="@Model.Exam.Id">
-                    <button type="submit" class="btn  w-100 DeleteButton">Usuń</button>
+                    <button type="submit" class="MistralButton MistralRedBG MistralWhite"><span>USUŃ</span></button>
                 </form>
             </div>
-            <div>
-                <a asp-action="Index" class="btn w-100 BackButton">Wróć do Listy</a>
-            </div>
+            <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralGrey"><span>POWRÓT</span></a>
         </div>
     </container>
 </section>

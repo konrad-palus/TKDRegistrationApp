@@ -22,11 +22,11 @@
             </h1>
             @foreach(var item in Model)
             {
-                <div class="CompetitionManageViewCard">
+                <div class="MistralCmsCard">
                     <div class="CompetitionTitleBlock">
                         <h4 class="MistralBlack">@item.ExamName - @item.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
                     </div>
-                    <div class="ManageInnerContainer">
+                    <div class="MistralCmsCard">
                         <div class="ManagePosterContainer">
                             <h5 class="MistralBlack">Plakat:</h5>
                             @if (item.PosterUrl != string.Empty)
@@ -37,12 +37,6 @@
                             {
                                 <img class="PosterImgContainerSmall" src="/CompetitionPosters/@item.PosterLocalFile" />
                             }
-                            <div class="  mt-3">
-                                <h5 class="  text-center">Opis:</h5>
-                                <div class="DescriptionAndRegisterBtnContainer" style="text-align:justify">
-                                    <p class="  " style="color:white">@Html.Raw(HtmlSanitiser.SanitiseHtml(item.Description))</p>
-                                </div>
-                            </div>
                         </div>
                     </div>
                     <div class="ManageButtonsContainer">
@@ -78,8 +72,8 @@ else
         </form>
         <container class="Container">
             <div class="CompetitionCard">
-                <h4 class="text-center text-white">Brak dodanych Egzaminów</h4>
-                <p class="text-center text-white">Dodaj je używając przycisku powyżej</p>
+                <h4 class="text-center ">Brak dodanych Egzaminów</h4>
+                <p class="text-center ">Dodaj je używając przycisku powyżej</p>
             </div>
         </container>
     </section>

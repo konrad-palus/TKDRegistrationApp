@@ -60,8 +60,8 @@
 .MistralNavyBlueBG {
     background-color: #091D63;
 }
-.MistralLightBlue {
-    color: #2D97EC;
+.MistralLightBlueBG {
+    background-color: #2D97EC;
 }
 
 .KhandH2 {
@@ -577,6 +577,7 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     border-radius: 0.6rem;
+    object-fit:contain !important;
     box-shadow: 2px,20px, 20px;
 }
 

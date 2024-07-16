@@ -66,15 +66,10 @@
     font-family:'Khand', sans-serif;
     color: #161616;
 }
-.MistralCmsCard label {
+.MistralCmsCard > label {
     color: #161616;
 }
-.MistralCmsCard h1,h2,h3,h4 {
-    color: #161616;
-}
-.MistralCmsCard label,p,span {
-    color: #161616;
-}
+
   
 
 
