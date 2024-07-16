@@ -201,8 +201,8 @@
 .lowerFirstLPRHeaderPart {
     width: 100%;
     min-height: 60vh;
-    height: 50vw;
-    max-height: 42vw;
+    height: 90.8vh;
+    max-height: 120vh;
     background-position: center !important;
     background-repeat: no-repeat !important;
     background-size: 300% !important;
@@ -219,13 +219,12 @@
 .lowerSecondLPRHeaderPart {
     width: 100% !important;
     min-height: 60vh;
-    height: 50vw;
-    max-height: 42vw;
+    height: 120vh;
+    max-height: 130vh;
     background-position: center !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
     z-index: 6;
-    top: 0;
     position: absolute;
     color: white;
     display: flex;
