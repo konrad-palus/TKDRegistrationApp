@@ -1291,18 +1291,19 @@ html.lenis {
 .CompetitionCardRW {
     display: flex;
     flex-direction: column;
-} 
-
-.CompetitionDescriptionRW {
-    display: flex;
-    text-align: left;
-    flex-direction: column;
 }
 
-    .CompetitionDescriptionRW > p {
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        
-    }
+.CompetitionDescriptionRW {
+    text-align: left;
+    flex-direction: row;
+    max-width: 100%;
+    overflow-x:clip;
+}
+
+
+.ShortDescription,
+.FullDescription {
+    display: flex;
+    max-width: 100%;
+    font-family: 'Khand', sans-serif;
+}

@@ -54,15 +54,14 @@
                                 </div>
 
                                 <div class="CompetitionDescriptionRW">
-                                    <p class="KhandParagraph">
+                                    <div class="KhandParagraph">
                                         @{
                                             var sanitizedDescription = HtmlSanitiser.SanitiseHtml(competition.Description).ToString();
                                             var shortDescription = sanitizedDescription.Length > 200 ? sanitizedDescription.Substring(0, 200) + "..." : sanitizedDescription;
                                         }
-                                        @Html.Raw(shortDescription)
-                                        @Html.Raw(sanitizedDescription)
-                                       
-                                    </p>
+                                        <div class="ShortDescription">@Html.Raw(shortDescription)</div>
+                                        <div class="FullDescription" style="display:none">@Html.Raw(sanitizedDescription)</div>
+                                    </div>
                                 </div>
 
                                 @if (sanitizedDescription.Length > 200)
@@ -119,8 +118,8 @@
                                             var sanitizedDescription = HtmlSanitiser.SanitiseHtml(exam.Description).ToString();
                                             var shortDescription = sanitizedDescription.Length > 200 ? sanitizedDescription.Substring(0, 200) + "..." : sanitizedDescription;
                                         }
-                                        <div class="">@Html.Raw(shortDescription)</div>
-                                        <div class="" style="display:none">@Html.Raw(sanitizedDescription)</div>
+                                        <div class="ShortDescription">@Html.Raw(shortDescription)</div>
+                                        <div class="FullDescription" style="display:none">@Html.Raw(sanitizedDescription)</div>
                                     </div>
                                 </div>
 
@@ -128,7 +127,6 @@
                                 {
                                     <button type="button" class="read-more w-100" onclick="toggleDescription(this)" style="background-color: #E0E0E0; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">ZOBACZ PEŁEN OPIS</button>
                                 }
-
 
                             </div>
                         </form>
@@ -151,22 +149,22 @@
             var fullDescription = button.parentNode.querySelector('.FullDescription');
             var shortDescription = button.parentNode.querySelector('.ShortDescription');
 
-            fullDescription.style.transition = ' 0.5s ease-in-out, opacity 0.5s ease-in-out';
-            shortDescription.style.transition = ' 0.5s ease-in-out, opacity 0.5s ease-in-out';
+            fullDescription.style.transition = '0.5s ease-in-out, opacity 0.5s ease-in-out';
+            shortDescription.style.transition = '0.5s ease-in-out, opacity 0.5s ease-in-out';
 
             if (fullDescription.style.display === 'none') {
                 shortDescription.style.display = 'none';
                 fullDescription.style.display = 'block';
                 button.textContent = 'ZWIŃ OPIS';
-                button.style.backgroundColor = ' #E0E0E0';
+                button.style.backgroundColor = '#E0E0E0';
                 button.style.fontFamily = 'Khand, sans-serif';
                 button.style.fontWeight = '700';
                 button.style.fontSize = '26px';
             } else {
                 shortDescription.style.display = 'block';
                 fullDescription.style.display = 'none';
-                button.textContent = 'PEŁNY OPIS';
-                button.style.backgroundColor = ' #E0E0E0';
+                button.textContent = 'ZOBACZ PEŁEN OPIS';
+                button.style.backgroundColor = '#E0E0E0';
                 button.style.fontFamily = 'Khand, sans-serif';
                 button.style.fontWeight = '700';
                 button.style.fontSize = '26px';
