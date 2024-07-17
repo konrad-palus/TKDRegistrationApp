@@ -372,39 +372,6 @@ body {
 }
 
 
-.RegisterToCompetitionButton {
-    border-style: none;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-    background-color: white;
-    color: red;
-    transition: 300ms;
-    text-align: center;
-    border: 4px solid red;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 26px;
-}
-
-.DisabledRegisterToCompetitionButtonButton {
-    border-style: none;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-    background-color: rgb(77, 77, 77);
-    color: white;
-    font: 400;
-    font-size: large;
-    font-family: Calibri;
-    transition: 300ms;
-    text-align: center;
-}
-
-.RegisterToCompetitionButton:hover {
-    color: white;
-    background-color: rgb(31, 214, 32)
-}
 
 .DeleteButton {
     border-radius: 2rem;
