@@ -57,15 +57,14 @@
 }
 
 .thirdLPRHeaderPart {
-    width: 50%;
-    height: 70%;
+    width: 52%;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
     text-align: left;
+    top: 5%;
     position: absolute;
-    color: #F5F5F5;
-    z-index: 4;
-    right: 25rem;
 }
 
 .secondSectionLPRWrap {
@@ -86,8 +85,8 @@
     }
 .headerTextLPRFirst {
     filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
-    font-size: 6.2rem;
-    line-height: 6.5rem;
+    font-size: 6.2vw;
+    line-height: 6.5vw;
     margin: 0;
     text-align: center;
     width: 100%;
@@ -95,8 +94,8 @@
 
 .headerTextLPRSecond {
     filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
-    font-size: 11.5rem;
-    line-height: 11.5rem;
+    font-size: 11.5vw;
+    line-height: 11.5vw;
     margin: 0;
     text-align: center;
     width: 100%;
@@ -235,21 +234,21 @@
 }
 
 .lowerThirdLPRHeaderPart {
-    width: 50%;
-    height: 70%;
+    width: 52%;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
     text-align: left;
-    position: absolute;
-    color: #F5F5F5;
-    z-index: 4;
-    right: 25rem;
+    position:absolute;
+    right: 20%;
+    top: 10%;
 }
 
 .lowerHeaderTextLPRFirst {
     filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
-    font-size: 6.2rem;
-    line-height: 6.5rem;
+    font-size: 6.2vw;
+    line-height: 6.5vw;
     margin: 0;
     text-align: center;
     width: 100%;
@@ -257,8 +256,8 @@
 
 .lowerHeaderTextLPRSecond {
     filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
-    font-size: 11.5rem;
-    line-height: 11.5rem;
+    font-size: 11.5vw;
+    line-height: 11.5vw;
     margin: 0;
     text-align: center;
     width: 100%;
@@ -404,6 +403,27 @@
         justify-content: center;
         align-items: center;
     }
+
+
+    .lowerHeaderTextLPRFirst {
+        font-size: 7vw;
+        line-height: 7vw;
+    }
+
+    .lowerHeaderTextLPRSecond {
+        font-size: 10vw;
+        line-height: 10vw;
+    }
+
+    .headerTextLPRFirst {
+        font-size: 7vw;
+        line-height: 7vw;
+    }
+
+    .headerTextLPRSecond {
+        font-size: 10vw;
+        line-height: 10vw;
+    }
 }
 /*TABLET LANDSCAPE*/
 @media screen and (max-width:1199px) and (min-width:990px) {
@@ -423,6 +443,27 @@
         justify-content: center;
         align-items: center;
         gap: 2rem;
+    }
+
+
+    .lowerHeaderTextLPRFirst {
+        font-size: 5vw;
+        line-height: 5vw;
+    }
+
+    .lowerHeaderTextLPRSecond {
+        font-size: 8vw;
+        line-height: 8vw;
+    }
+
+    .headerTextLPRFirst {
+        font-size: 5vw;
+        line-height: 5vw;
+    }
+
+    .headerTextLPRSecond {
+        font-size: 8vw;
+        line-height: 8vw;
     }
 }
 /* TABLET */
@@ -502,6 +543,27 @@
     .reversedVerticalTextContainerBorderLPRBlue::before {
         background: linear-gradient(to bottom, #87CEFA, #00008B);
     }
+
+
+    .lowerHeaderTextLPRFirst {
+        font-size: 4.6rem;
+        line-height: 4.6rem;
+    }
+
+    .lowerHeaderTextLPRSecond {
+        font-size: 7.4rem;
+        line-height: 7.4rem;
+    }
+
+    .headerTextLPRFirst {
+        font-size: 4.6rem;
+        line-height: 4.6rem;
+    }
+
+    .headerTextLPRSecond {
+        font-size: 7.4rem;
+        line-height: 7.4rem;
+    }
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
@@ -577,5 +639,26 @@
 
     .secondSectionLPRWrap {
         width: 80%;
+    }
+
+
+    .lowerHeaderTextLPRFirst {
+        font-size: 3rem;
+        line-height: 3rem;
+    }
+
+    .lowerHeaderTextLPRSecond {
+        font-size: 5rem;
+        line-height: 5rem;
+    }
+
+    .headerTextLPRFirst {
+        font-size: 3rem;
+        line-height: 3rem;
+    }
+
+    .headerTextLPRSecond {
+        font-size: 5rem;
+        line-height: 5rem;
     }
 }
