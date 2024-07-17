@@ -309,7 +309,7 @@ body {
 .CompetitionCardInner {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-items: stretch;
     overflow: clip;
     border-radius: 0.6rem;

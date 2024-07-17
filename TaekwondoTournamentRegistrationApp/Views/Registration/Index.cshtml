@@ -40,13 +40,13 @@
 
                                         @if (DateTime.Compare(competition.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
                                         {
-                                            <button type="submit" class="RegisterToCompetitionButton w-100" style="color:#C8102F; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
+                                            <button type="submit" class="RegisterToCompetitionButton w-100 KhandParagraph" style="color:#C8102F; font-weight: 700">
                                                 ZAPISZ SIĘ
                                             </button>
                                         }
                                         else
                                         {
-                                            <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled style="background-color: #E0E0E0 ; color: #161616; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
+                                            <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100 KhandParagraph" disabled style="background-color: #E0E0E0 ; color: #161616; font-weight: 700">
                                                 TERMIN ZAPISÓW UPŁYNĄŁ
                                             </button>
                                         }
@@ -66,7 +66,7 @@
 
                                 @if (sanitizedDescription.Length > 200)
                                 {
-                                    <button type="button" class="read-more w-100" onclick="toggleDescription(this)" style="background-color:#E0E0E0; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">ZOBACZ PEŁEN OPIS</button>
+                                    <button type="button" class="read-more w-100 KhandParagraph" onclick="toggleDescription(this)" style="background-color:#E0E0E0;  font-weight: 700;">ZOBACZ PEŁEN OPIS</button>
                                 }
 
                             </div>
@@ -100,13 +100,13 @@
 
                                         @if (DateTime.Compare(exam.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
                                         {
-                                            <button type="submit" class="RegisterToCompetitionButton w-100" style="color:#C8102F; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
+                                            <button type="submit" class="RegisterToCompetitionButton w-100 KhandParagraph" style="color:#C8102F;  font-weight: 700;">
                                                 ZAPISZ SIĘ
                                             </button>
                                         }
                                         else
                                         {
-                                            <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100" disabled style="background-color: #E0E0E0 ; color: #161616; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">
+                                            <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100 KhandParagraph" disabled style="background-color: #E0E0E0 ; color: #161616;  font-weight: 700;">
                                                 TERMIN ZAPISÓW UPŁYNĄŁ
                                             </button>
                                         }
@@ -125,7 +125,7 @@
 
                                 @if (sanitizedDescription.Length > 200)
                                 {
-                                    <button type="button" class="read-more w-100" onclick="toggleDescription(this)" style="background-color: #E0E0E0; font-family: 'Khand', sans-serif; font-weight: 700; font-size: 26px;">ZOBACZ PEŁEN OPIS</button>
+                                    <button type="button" class="read-more w-100 KhandParagraph" onclick="toggleDescription(this)" style="background-color: #E0E0E0; font-weight: 700;">ZOBACZ PEŁEN OPIS</button>
                                 }
 
                             </div>

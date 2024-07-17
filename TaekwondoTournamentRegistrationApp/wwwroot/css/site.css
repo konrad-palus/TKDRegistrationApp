@@ -235,14 +235,7 @@ body {
     color: #161616 !important;
 }
 
-    .registration-container > * {
-        border-radius: 0 !important;
-        font-family: 'Khand', sans-serif !important;
-    }
-
-    input {
-        border-radius: 0 !important;
-    }
+  
     .registration-container h1 {
         text-align: center;
     }
@@ -533,7 +526,7 @@ body {
 .CompetitionCardInner {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     gap: 2rem;
     width: 100%;
@@ -1306,13 +1299,20 @@ html.lenis {
     text-align: left;
     flex-direction: row;
     max-width: 100%;
-    overflow-x:clip;
+    hyphens: auto;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
+    .CompetitionDescriptionRW > * > * > p {
+        hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
 
-.ShortDescription,
-.FullDescription {
-    display: flex;
-    max-width: 100%;
-    font-family: 'Khand', sans-serif;
-}
+    .ShortDescription,
+    .FullDescription {
+        display: flex;
+        max-width: 100%;
+        font-family: 'Khand', sans-serif;
+    }
