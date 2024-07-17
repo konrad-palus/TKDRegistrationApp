@@ -532,6 +532,10 @@ body {
     width: 100%;
 }
 
+.TitleCenterRW {
+    width: 100%;
+    text-align: center;
+}
 .EventKeyData {
     background-color: #161616;
     color: #F5F5F5;
@@ -539,7 +543,6 @@ body {
     padding: 2rem;
     text-align: left;
     width: 100%;
-
 }
 .CompetitionManageViewCard {
     padding-bottom: 1rem;
