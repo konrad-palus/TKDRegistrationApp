@@ -661,4 +661,8 @@
         font-size: 5rem;
         line-height: 5rem;
     }
+
+    .thirdLPRHeaderPart {
+        width: 60%;
+    }
 }
