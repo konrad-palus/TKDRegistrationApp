@@ -349,11 +349,11 @@
     }
 
     .trapezoidalContainer {
-        width: 85vw;
+        width: 75vw;
     }
 
     .redTrapezoid {
-        right: 6%;
+        right: 8%;
         height: 6rem;
         width: 20rem;
     }

@@ -168,6 +168,71 @@
 
 /*COACHES CARDS*/
 
+.trapezoidalContainerRSC {
+    width: 60vw;
+    height: 70%;
+    overflow: visible;
+    transform: skewX(20deg);
+    filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
+    overflow: hidden;
+    position: absolute;
+    right: -6rem;
+}
+
+    .trapezoidalContainerRSC::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/z7.png') no-repeat center 30%;
+        background-size: cover;
+        transform: skewX(-20deg);
+        transform-origin: top left;
+    }
+
+.trapezoidalsWrapRSC {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    position: relative;
+}
+
+.redTrapezoidRSC {
+    position: absolute;
+    top: -12%;
+    right: 44%;
+    width: 30rem;
+    height: 9rem;
+    background-color: #C8102F;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    transform: skewX(20deg);
+}
+
+    .redTrapezoidRSC > h2 {
+        max-width: 82%;
+        font-weight: 700;
+        font-size: 52px;
+        color: #F5F5F5;
+        transform: skewX(-20deg);
+        filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
+    }
+
+.sectionHeaderWrapRSC {
+    width: 100%;
+    height: 40rem;
+    display: flex;
+}
+
+
+
 .CoachBusinessCard{
     min-width:40rem;
     max-width:70%;
@@ -235,6 +300,14 @@
         max-width: 56rem;
         width: 100%;
     }
+
+    .trapezoidalContainerRSC {
+        width: 80vw;
+    }
+
+    .redTrapezoidRSC {
+        right: 55%;
+    }
 }
 /*TABLET LANDSCAPE*/
 @media screen and (max-width:1199px) and (min-width:990px) {
@@ -250,6 +323,13 @@
         max-width: 22rem;
     }
 
+    .trapezoidalContainerRSC {
+        width: 80vw;
+    }
+
+    .redTrapezoidRSC {
+        right: 45%;
+    }
 }
 /* TABLET */
 @media screen and (max-width:989px) and (min-width:576px) {
@@ -292,6 +372,17 @@
         max-width:max-content;
         padding:0.4rem 3rem;
     }
+
+    .trapezoidalContainerRSC {
+        width: 75vw;
+    }
+
+    .redTrapezoidRSC {
+        right: 45%;
+        height: 6rem;
+        width: 20rem;
+    }
+
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
@@ -347,4 +438,13 @@
         padding:1.6rem;
     }
 
+    .trapezoidalContainerRSC {
+        width: 75vw;
+    }
+
+    .redTrapezoidRSC {
+        right: 40%;
+        height: 6rem;
+        width: 15rem;
+    }
 }

@@ -1283,7 +1283,7 @@ html.lenis {
 }
 
 .CompetitionWraperRW {
-    width: 70%;
+    width: 50%;
     display: flex;
     flex-direction: column;
     gap: 2rem;

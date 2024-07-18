@@ -17,6 +17,11 @@ input[type=number] {
     flex-wrap: wrap;
 }
 
+.CompetitionWraperRW {
+    width: 60%;
+} 
+
+
 .preview-thumbnail {
     width: 100%;
     height: auto;
