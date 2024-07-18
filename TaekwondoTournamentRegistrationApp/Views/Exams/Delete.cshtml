@@ -11,7 +11,7 @@
             <h3 class="MistralBlack">Czy jesteś pewien, że chcesz całkowicie usunąć :</h3>
             <h3 class="MistralBlack">"@Model.ExamName"?</h3>
             <p class="KhandParagraph mt-4">Pamiętaj, że jeżeli opcja kopii zapasowej listy rejestracji podczas usuwania jest nieaktywna, obecna lista rejestracji przepadnie.</p>
-            <form class="w-100 mt-4" asp-action="Delete" method="post">
+            <form class="w-100 mt-4" asp-action="Delete" method="post" style="display:flex;flex-direction:column;gap:1rem">
                 <input type="hidden" asp-for="Id" />
                 <button type="submit" class="MistralButton MistralRedBG MistralWhite"><span>USUŃ</span></button>
                 <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralBlack"><span>POWRÓT</span></a>
