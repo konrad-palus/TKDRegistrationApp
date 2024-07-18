@@ -16,7 +16,7 @@ namespace TKDRegistrationApp.Models.Entities
         public string LastName { get; set; } = string.Empty;
         [DisplayName("Wiek")]
         public int Age { get; set; }
-        [DisplayName("Płec")]
+        [DisplayName("Płeć")]
         public string Gender { get; set; } = string.Empty;
         [DisplayName("Konkurencja")]
 
