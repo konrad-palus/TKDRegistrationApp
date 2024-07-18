@@ -13,7 +13,7 @@
     -webkit-justify-content: flex-start;
     justify-content: flex-start;
     background-image: url('https://e0.pxfuel.com/wallpapers/246/497/desktop-wallpaper-badass-martial-art-forms-all-women-should-learn-to-break-bones-taekwondo-fighter.jpg');
-    background-position-y: 350px;
+    background-position-y: 550px;
     background-position-x: -70px;
     background-repeat: no-repeat;
     background-color: black;
@@ -22,7 +22,6 @@
     border-radius: 0.4rem;
 }
 .LoginAdminForm {
-    margin-top:4rem;
     width:40vw;
     min-width:20rem;
     max-width:30rem;
@@ -40,8 +39,8 @@
     -webkit-justify-content: flex-start;
     justify-content: flex-start;
     background-image: url('https://e0.pxfuel.com/wallpapers/246/497/desktop-wallpaper-badass-martial-art-forms-all-women-should-learn-to-break-bones-taekwondo-fighter.jpg');
-    background-position-y: 350px;
-    background-position-x: -70px;
+    background-position-y: 500px;
+    background-position-x: -120px;
     background-repeat: no-repeat;
     background-color: black;
     -moz-border-radius: 0.4rem;
@@ -50,7 +49,7 @@
 }
 
 .MistralCmsCard{
-    max-width:60rem;
+    max-width:50rem;
     min-width:60%;
     margin-top:1rem;
     box-shadow:3px 4px 8px rgb(10,10,10, 0.4);
@@ -72,7 +71,6 @@
     width: 100%;
     padding: 0.6rem 2rem;
     box-shadow: 3px 4px 8px rgb(10,10,10, 0.4);
-    outline:none;
     border:none;
     transition:all 350ms ease;
     text-align:center;

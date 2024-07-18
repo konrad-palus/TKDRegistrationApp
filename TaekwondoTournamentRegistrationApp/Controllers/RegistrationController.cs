@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using System;
 using TaekwondoTournamentRegistrationApp.Models.Entities;
 using TaekwondoTournamentRegistrationApp.Models.RequestModels;
 using TaekwondoTournamentRegistrationApp.Models.ViewModels;
@@ -337,7 +336,15 @@ namespace TKDRegistrationApp.Controllers
                 var successfulRegistrationCategoryNames = competition.CompetitionType == CompetitionType.Taekwondo ? successfulRegistrationCategoryIds.ConvertAll(x => ((TaekwondoCategories)x).GetDisplayName()) : successfulRegistrationCategoryIds.ConvertAll(x => ((KickBoxingCategories)x).GetDisplayName());
                 var failedRegistrationCategoryNames = competition.CompetitionType == CompetitionType.Taekwondo ? failedRegistrationCategoryIds.ConvertAll(x => ((TaekwondoCategories)x).GetDisplayName()) : failedRegistrationCategoryIds.ConvertAll(x => ((KickBoxingCategories)x).GetDisplayName());
 
-                await _emailService.SendEmailAsync(requestModel.Email, $"Potwierdzenie rejestracji na {competition.CompetitionName}", $"<h3 class=\"mb-2\">Informujemy, że Twoje zgłoszenie zostało przyjęte</h3><br><p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie Twojej rejestracji na <strong>{competition.CompetitionName}</strong>.<br>Twoja rejestracja obejmuje Kategorie :<strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br> w Kategorii Wiekowej: <strong>{ageCategoryName}</strong>.<br>Termin zawodów to: <strong>{competition.CompetitionDate:dd.M.yyyy hh:mm}</strong>. <br>Adres zawodów to: <strong>{competition.CompetitionPlaceAddress}</strong>.<br></p><h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
+                await _emailService.SendEmailAsync(requestModel.Email, $"Potwierdzenie rejestracji na {competition.CompetitionName}",
+                    $"<h3 class=\"mb-2\">Potwierdzenie uczestnictwa</h3><br>" +
+                    $"<p style=\"font-size:0.9rem;\">Ta wiadomość stanowi potwierdzenie rejestracji na wydarzenie: <strong>{competition.CompetitionName}</strong>.<br>" +
+                    $"Dla :<strong><br>{requestModel.FirstName} {requestModel.LastName}</strong><br/>" +
+                    $"Twoja rejestracja obejmuje Kategorie :<strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong>" +
+                    $"<br> w Kategorii Wiekowej: <strong>{ageCategoryName}</strong>.<br>" +
+                    $"Termin zawodów to: <strong>{competition.CompetitionDate:dd.M.yyyy hh:mm}</strong>. <br>" +
+                    $"Adres zawodów to: <strong>{competition.CompetitionPlaceAddress}</strong>.<br></p>" +
+                    $"<h3 class=\"mt-2\">Do zobaczenia!</h3>{EmailContentProvider.ProvideEmailFooter()}", null);
 
                 ViewBag.CompetitionId = competition.Id;
 

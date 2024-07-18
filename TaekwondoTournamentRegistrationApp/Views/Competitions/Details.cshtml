@@ -7,7 +7,7 @@
 }
 
 <section class="Section">
-    <container class="Container">
+    <container class="Container" style="margin-top:4rem;">
         @if (TempData["Message"] != null)
         {
             <div class="w-100 mt-4 mb-3">
@@ -15,7 +15,7 @@
             </div>
         }
         <h1 class="KhandH2">SZCZEGÓŁY:</h1>
-        <div class="MistralCmsCard">
+        <div class="MistralCmsCard" >
             <div class="CompetitionTitleBlock">
                 <h4 class="KhandH4">@Model.Competition.CompetitionName - @Model.Competition.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
             </div>
