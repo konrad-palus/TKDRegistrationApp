@@ -23,10 +23,10 @@
     </script>
 </head>
 <section class="Section">
-    <h1 class="SectionTitleH1">
-        Edytuj Egzamin 
-    </h1>
-    <container class="Container" style="margin-top:4rem;">
+    <container class="Container" style="margin-top:2rem;">
+        <h1 class="SectionTitleH1">
+            Edytuj Egzamin
+        </h1>
         <div class="MistralCmsCard">
             <h3 class="text-center ">@Model.ExamName</h3>
             @if (Model.PosterUrl != string.Empty)
@@ -41,51 +41,47 @@
                     <img class="PosterImgContainerSmall" src="/CompetitionPosters/@Model.PosterLocalFile"/>
                 </div>
             }
-            <div class="row">
-                <div class="col-md-12">
-                    <form asp-action="Edit" method="post" enctype="multipart/form-data" style="display:flex;flex-direction:column; gap:1rem; max-width:40rem">
-                       <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="ExamName" class="control-label "></label>
-                            <input asp-for="ExamName" class="form-control" />
-                            <span asp-validation-for="ExamName" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="ExamPlaceAddress" class="control-label "></label>
-                            <input asp-for="ExamPlaceAddress" class="form-control" />
-                            <span asp-validation-for="ExamPlaceAddress" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="Description" class="control-label "></label>
-                            <textarea asp-for="Description" id="DescriptionTextarea" maxlength="2500" name="Description" class="textarea form-control-lg"></textarea>
-                            <span asp-validation-for="Description" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="ExamDate" class="control-label "></label>
-                            <input asp-for="ExamDate" class="form-control" type="datetime-local" typeof="date" />
-                            <span asp-validation-for="ExamDate" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="RegistrationDeadline" class="control-label "></label>
-                            <input asp-for="RegistrationDeadline" class="form-control" type="datetime-local" typeof="date" />
-                            <span asp-validation-for="RegistrationDeadline" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mt-2 mb-1">
-                            <label asp-for="PosterUrl" class="control-label "></label>
-                            <input asp-for="PosterUrl" class="form-control" />
-                            <span asp-validation-for="PosterUrl" class="text-danger"></span>
-                        </div>
-                          <div class="form-group mt-2 mb-1">
-                            <input type="hidden" name="PosterLocalFile" value="@Model.PosterLocalFile" />
-                            <label asp-for="PosterFile" class="control-label ">Lub dodaj plakat z dysku</label>
-                            <input type="file" asp-for="PosterFile" accept="image/*"  draggable="true" id="PosterFile" class="form-control" />
-                        </div>
-                        <div id="imagesContainer" class="preview-container"></div>
-                        <button type="submit" value="Zapisz zmiany" class="MistralButton MistralLightBlueBG MistralWhite"><span>ZAPISZ ZMIANY</span></button>
-                        <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralGrey"><span>POWRÓT</span></a>
-                    </form>
+            <form asp-action="Edit" method="post" enctype="multipart/form-data" style="display:flex;flex-direction:column; gap:1rem;">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="ExamName" class="control-label "></label>
+                    <input asp-for="ExamName" class="form-control" />
+                    <span asp-validation-for="ExamName" class="text-danger"></span>
                 </div>
-            </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="ExamPlaceAddress" class="control-label "></label>
+                    <input asp-for="ExamPlaceAddress" class="form-control" />
+                    <span asp-validation-for="ExamPlaceAddress" class="text-danger"></span>
+                </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="Description" class="control-label "></label>
+                    <textarea asp-for="Description" id="DescriptionTextarea" maxlength="2500" name="Description" class="textarea form-control-lg"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="ExamDate" class="control-label "></label>
+                    <input asp-for="ExamDate" class="form-control" type="datetime-local" typeof="date" />
+                    <span asp-validation-for="ExamDate" class="text-danger"></span>
+                </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="RegistrationDeadline" class="control-label "></label>
+                    <input asp-for="RegistrationDeadline" class="form-control" type="datetime-local" typeof="date" />
+                    <span asp-validation-for="RegistrationDeadline" class="text-danger"></span>
+                </div>
+                <div class="form-group mt-2 mb-1">
+                    <label asp-for="PosterUrl" class="control-label "></label>
+                    <input asp-for="PosterUrl" class="form-control" />
+                    <span asp-validation-for="PosterUrl" class="text-danger"></span>
+                </div>
+                    <div class="form-group mt-2 mb-1">
+                    <input type="hidden" name="PosterLocalFile" value="@Model.PosterLocalFile" />
+                    <label asp-for="PosterFile" class="control-label ">Lub dodaj plakat z dysku</label>
+                    <input type="file" asp-for="PosterFile" accept="image/*"  draggable="true" id="PosterFile" class="form-control" />
+                </div>
+                <div id="imagesContainer" class="preview-container"></div>
+                <button type="submit" value="Zapisz zmiany" class="MistralButton MistralLightBlueBG MistralWhite"><span>ZAPISZ ZMIANY</span></button>
+                <a asp-action="Index" class="MistralButton MistralLightGreyBG MistralGrey"><span>POWRÓT</span></a>
+            </form>
         </div>
      </container>
 </section>

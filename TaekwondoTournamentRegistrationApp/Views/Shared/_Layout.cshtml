@@ -51,30 +51,36 @@
                     <i class='bx bx-menu'></i>
                 </button>
                 <div class="navbar-collapse collapse">
-                    <div class="navbar-nav navbar-ul navbarContentButtonsList">
-                        <div class="nav-left">
-                            <div class="nav-item">
-                                <a class="@Html.IsSelected("Registration", "Index")" asp-area="" asp-controller="Registration" asp-action="Index">ZAPISY NA WYDARZENIA</a>
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <partial name="_LoginPartial" />
+                    }
+                    else
+                    {
+                        <div class="navbar-nav navbar-ul navbarContentButtonsList">
+                            <div class="nav-left">
+                                <div class="nav-item">
+                                    <a class="@Html.IsSelected("Registration", "Index")" asp-area="" asp-controller="Registration" asp-action="Index">ZAPISY NA WYDARZENIA</a>
+                                </div>
+                                <div class="nav-item">
+                                    <a class="@Html.IsSelected("About", "Index")" asp-area="" asp-controller="About" asp-action="Index">KLUB SPORTOWY MISTRAL</a>
+                                </div>
                             </div>
-                            <div class="nav-item">
-                                <a class="@Html.IsSelected("About", "Index")" asp-area="" asp-controller="About" asp-action="Index">KLUB SPORTOWY MISTRAL</a>
+                            <div class="nav-item nav_logo">
+                                <a class="nav_logo" asp-area="" asp-controller="Home" asp-action="Index">
+                                    <img class="LogoMain" src="/Logo_Main_Mistral.png" role="img" alt="Mistral Klub Sportowo - LOGO" />
+                                </a>
+                            </div>
+                            <div class="nav-right">
+                                <div class="nav-item">
+                                    <a class="@Html.IsSelected("About", "Camp")" asp-area="" asp-controller="About" asp-action="Camp">OBOZY SPORTOWE I KOLONIE</a>
+                                </div>
+                                <div class="nav-item">
+                                    <a class="@Html.IsSelected("About", "Contact")" asp-area="" asp-controller="About" asp-action="Contact">SKONTAKTUJ SIĘ</a>
+                                </div>
                             </div>
                         </div>
-                        <div class="nav-item nav_logo">
-                            <a class="nav_logo" asp-area="" asp-controller="Home" asp-action="Index">
-                                <img class="LogoMain" src="/Logo_Main_Mistral.png" role="img" alt="Mistral Klub Sportowo - LOGO" />
-                            </a>
-                        </div>
-                        <div class="nav-right">
-                            <div class="nav-item">
-                                <a class="@Html.IsSelected("About", "Camp")" asp-area="" asp-controller="About" asp-action="Camp">OBOZY SPORTOWE I KOLONIE</a>
-                            </div>
-                            <div class="nav-item">
-                                <a class="@Html.IsSelected("About", "Contact")" asp-area="" asp-controller="About" asp-action="Contact">SKONTAKTUJ SIĘ</a>
-                            </div>
-                        </div>
-                    </div>
-                    <partial name="_LoginPartial" />
+                    }
                 </div>
             </div>
         </nav>

@@ -4,23 +4,19 @@
 @inject UserManager<IdentityUser> UserManager
 
 
-@if (SignInManager.IsSignedIn(User))
-{
-    <div class="navbarContentButtonsList" style="width:max-content !important; gap:1rem; !important;">
-        <div class="nav-item">
-            <a class="@Html.IsSelected("Competitions", "Index")" asp-area="" asp-controller="Competitions" asp-action="Index">ZAWODY</a>
-        </div>
-        <div class="nav-item">
-            <a class="@Html.IsSelected("Exams", "Index")" asp-area="" asp-controller="Exams" asp-action="Index">EGZAMINY</a>
-        </div>
-        <div class="nav-item">
-            <a class="@Html.IsSelected("EmptyValue", "Unknown")" asp-area="Identity" asp-page="/Account/Logout">WYLOGUJ</a>
-        </div>
-        <div class="nav-item">
-            <a class="@Html.IsSelected("Settings", "Index")" asp-area="" asp-controller="Settings" asp-action="Index">
-                <i color="white" class='bx bxs-cog bx-spin-hover SettingsButton'></i>
-            </a>
-        </div>
+<div class="navbarContentButtonsList" style="width:max-content !important; gap:1rem !important; margin:0 0 0 auto;padding:0.6rem">
+    <div class="nav-item">
+        <a class="@Html.IsSelected("Competitions", "Index")" asp-area="" asp-controller="Competitions" asp-action="Index">ZAWODY</a>
     </div>
-}
-
+    <div class="nav-item">
+        <a class="@Html.IsSelected("Exams", "Index")" asp-area="" asp-controller="Exams" asp-action="Index">EGZAMINY</a>
+    </div>
+    <div class="nav-item">
+        <a class="@Html.IsSelected("EmptyValue", "Unknown")" asp-area="Identity" asp-page="/Account/Logout">WYLOGUJ</a>
+    </div>
+    <div class="nav-item">
+        <a class="@Html.IsSelected("Settings", "Index")" asp-area="" asp-controller="Settings" asp-action="Index" style="display:grid;place-content:center">
+            <i color="white" class='bx bxs-cog bx-spin-hover SettingsButton'></i>
+        </a>
+    </div>
+</div>

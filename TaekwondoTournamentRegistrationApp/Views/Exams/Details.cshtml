@@ -5,7 +5,7 @@
     ViewData["Title"] = "Details";
 }
 <section class="Section">
-    <container class="Container" style="margin-top:4rem;">
+    <container class="Container" style="margin-top:2rem;">
         @if (TempData["Message"] != null)
         {
             <div class="w-100 mt-4 mb-3">
@@ -51,7 +51,7 @@
                     <button type="submit" class="MistralButton MistralGoldBG MistralWhite"><span>EDYTUJ</span></button>
                 </form>
                 <form class="mt-2 w-100" asp-action="SendCurrentExamDataToEmail" asp-route-id="@Model.Exam.Id">
-                    <button type="submit" class="MistralButton MistralLightBlueBG MistralWhite"><span>POBIERZ ZGŁOSZENIA</span></button>
+                    <button type="submit" class="MistralButton MistralLightBlueBG MistralWhite"><span>ZGŁOSZENIA</span></button>
                 </form>
                 <form method="get" class="mt-2 w-100"  asp-action="SendGroupEmail" asp-route-id="@Model.Exam.Id">
                     <button type="submit" class="MistralButton MistralGreyBG MistralWhite"><span>GRUPOWY EMAIL</span></button>
