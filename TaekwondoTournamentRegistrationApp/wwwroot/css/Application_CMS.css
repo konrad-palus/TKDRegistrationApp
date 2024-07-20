@@ -79,3 +79,28 @@
     filter: drop-shadow(2px 2px 2px rgba(10,10,10, 0.4)) !important;
 }
 
+.ManageButtonsRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-direction: row;
+}
+
+/* TABLET */
+@media screen and (max-width:989px) and (min-width:576px) {
+    .ManageButtonsRow {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.8rem;
+        flex-direction: row;
+    }
+}
+/* MOBILE */
+@media screen and (max-width:575px) {
+    .ManageButtonsRow {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.6rem;
+        flex-direction: column;
+    }
+}

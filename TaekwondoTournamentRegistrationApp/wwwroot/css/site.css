@@ -471,7 +471,11 @@ body {
     padding-top: 1rem;
     padding-bottom: 1rem;
     gap: 1rem;
+    flex-wrap:wrap;
+    flex-direction:column !important;
 }
+
+
 
 .ManageGroupEmailFormContainer {
     background-color: rgb(35,35,35);
