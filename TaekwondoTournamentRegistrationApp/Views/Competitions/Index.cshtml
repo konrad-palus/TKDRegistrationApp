@@ -39,15 +39,17 @@
                         </div>
                     </div>
                     <div class="ManageButtonsContainer">
-                        <form asp-action="Edit" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
-                            <button type="submit" class="MistralButton MistralGoldBG MistralWhite"><span>EDYTUJ</span></button>
-                        </form>
-                        <form asp-action="Details" class="w-100"  method="get" class="mt-2" asp-route-id="@item.Id">
-                            <button type="submit" class="MistralButton MistralLightBlueBG MistralWhite"><span>SZCZEGÓŁY</span></button>
-                        </form>
-                        <form asp-action="Delete" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
-                            <button type="submit" class="MistralButton MistralRedBG MistralWhite"><span>USUŃ</span></button>
-                        </form>
+                        <div class="ManageButtonsRow">
+                            <form asp-action="Edit" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
+                                <button type="submit" class="MistralButton MistralGoldBG MistralWhite"><span>EDYTUJ</span></button>
+                            </form>
+                            <form asp-action="Details" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
+                                <button type="submit" class="MistralButton MistralLightBlueBG MistralWhite"><span>SZCZEGÓŁY</span></button>
+                            </form>
+                            <form asp-action="Delete" class="w-100" method="get" class="mt-2" asp-route-id="@item.Id">
+                                <button type="submit" class="MistralButton MistralRedBG MistralWhite"><span>USUŃ</span></button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             }
