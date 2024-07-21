@@ -1,42 +1,38 @@
 ﻿@using TKDRegistrationApp.Models.ViewModels;
 @model ResultMessageViewModel
 
-<section class="Section">
-    <container class="Container" style="display:flex;flex-direction:column;justify-content:center;justify-items:center;align-content:center;align-items:center">
+<section class="CompetitionSectionRW">
+    <container class="CompetitionContainerRW" style="display:flex;flex-direction:column;justify-content:center;justify-items:center;align-content:center;align-items:center">
         
         @if (Model.IsPositive)
         {
-            <h1 class="mb-3 text-center" style="color:lawngreen">Sukces</h1>
-            <h4 class="MistralBlack" style="text-align:justify">@Html.Raw(Model.Message)</h4>
+            <h1 class="KhandH2 MistralBlack" >SUKCES</h1>
+            <h4 class="KhandH4 MistralBlack" style="text-align:justify">@Html.Raw(Model.Message)</h4>
             <hr />
             if(ViewBag.CompetitionId != null)
             {
-                <form class="OpenRegistrationPageForm" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@ViewBag.CompetitionId" method="get">
+                <form class="OpenRegistrationPageFormRW" asp-action="Register" asp-controller="Registration" asp-route-competitionId="@ViewBag.CompetitionId" method="get">
                     <input type="hidden" name="CompetitionId" value="@ViewBag.CompetitionId" />
                     <div class="CompetitionCardInner">
-                        <div class="DescriptionAndRegisterBtnContainer">
-                            <button type="submit" class="RegisterToCompetitionButton w-100 mt-4">
-                                Zarejestruj kolejnego uczestnika
+                        <div class="DescriptionAndRegisterBtnContainerRW">
+                            <button type="submit" class="RegisterToCompetitionButton KhandFont">
+                                ZAREJESTRUJ KOLEJNEGO UZYTKOWNIKA
                             </button>
-                            <div class="mt-4">
-                                <a asp-action="Index" class="btn w-100 BackButton">Wróć do wszystkich wydarzeń</a>
-                            </div>
+                                <a asp-action="Index" class="RegisterToCompetitionButton KhandFont">WRÓĆ DO WSZYSTKICH WYDARZEŃ</a>
                         </div>
                     </div>
                 </form>
             }
             if (ViewBag.ExamId != null)
             {
-                <form class="OpenRegistrationPageForm" asp-action="ExamRegister" asp-controller="Registration" asp-route-Id="@ViewBag.ExamId" method="get">
+                <form class="OpenRegistrationPageFormRW" asp-action="ExamRegister" asp-controller="Registration" asp-route-Id="@ViewBag.ExamId" method="get">
                     <input type="hidden" name="Id" value="@ViewBag.ExamId" />
                     <div class="CompetitionCardInner">
-                        <div class="DescriptionAndRegisterBtnContainer">
-                            <button type="submit" class="RegisterToCompetitionButton w-100 mt-4">
-                                Zarejestruj kolejnego uczestnika
+                        <div class="DescriptionAndRegisterBtnContainerRW">
+                            <button type="submit" class="RegisterToCompetitionButton KhandFont">
+                                ZAREJESTRUJ KOLEJNEGO UZYTKOWNIKA
                             </button>
-                            <div class="mt-4">
-                                <a asp-action="Index" class="btn w-100 BackButton">Wróć do wszystkich wydarzeń</a>
-                            </div>
+                                <a asp-action="Index" class="RegisterToCompetitionButton KhandFont">WRÓĆ DO WSZYSTKICH WYDARZEŃ</a>
                         </div>
                     </div>
                 </form>
@@ -44,12 +40,10 @@
         }
         else
         {
-            <h1 class="mb-3 text-center" style="color:red">Błąd</h1>
-            <h4 class="MistralBlack" style="text-align:justify">@Html.Raw(Model.Message)</h4>
+            <h1 class="mb-3 text-center" style="color:red">BŁĄD</h1>
+            <h4 class="KhandH4 MistralBlack" style="text-align:justify">@Html.Raw(Model.Message)</h4>
             <hr />
-            <div class="mt-4">
-                <a asp-action="Index" class="btn w-100 BackButton">Wróć do wszystkich wydarzeń</a>
-            </div>
+                <a asp-action="Index" class="RegisterToCompetitionButton KhandFont">WRÓĆ DO WSZYSTKICH WYDARZEŃ</a>
         }
     </container>
 </section>

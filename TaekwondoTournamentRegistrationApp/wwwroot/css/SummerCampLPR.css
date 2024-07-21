@@ -5,71 +5,126 @@
     align-items: center;
     justify-content: flex-start;
     gap: 6rem;
-    margin-bottom: 12rem;
+    margin-bottom: 4rem;
+}
+
+.SectionCutout {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    margin-bottom: 12vh;
+    overflow: visible;
 }
 
 .headerLPR {
-    position: relative;
     width: 100%;
-    height: 55rem;
+    min-height: 60vh;
+    height: 50vw;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
 }
 
 .firstLPRHeaderPart {
-    background: url('../lib/SummerCampPhotos/sl1.png') no-repeat center center;
-    background-size: cover;
     width: 100%;
-    height: 45rem;
-    position: absolute;
-    z-index: 3;
+    min-height: 60vh;
+    height: 50vw;
+    max-height: 42vw;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    z-index: 1;
+    position: relative;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 5rem;
+    background: url('../lib/SummerCampPhotos/DzieciBawiaSieWWodzieTlo.png') no-repeat center center;
 }
 
 .secondLPRHeaderPart {
-    background: url('../lib/SummerCampPhotos/sl2.png') no-repeat center center;
-    background-size: contain;
-    height: 45rem;
+    background: url('../lib/SummerCampPhotos/DzieciBawiaSieWWodzie.png') no-repeat center center;
     width: 100%;
+    min-height: 60vh;
+    height: 50vw;
+    max-height: 42vw;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    z-index: 5;
+    top: 0;
     position: absolute;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 3rem 5rem;
 }
 
 .thirdLPRHeaderPart {
-    top: 5rem;
-    left: 32rem;
-    position: absolute;
+    width: 45%;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
     text-align: left;
-    color: #F5F5F5;
+    top: 5%;
+    position: absolute;
+}
+
+.secondSectionLPRWrap {
+    width: 70%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.thirdLPRHeaderPart > h1 {
+    text-align: left;
+}
+
+.firstSectionLPR {
+    display: flex;
+    justify-content: center;
 }
 
 .headerTextLPRFirst {
-    font-size: 94px;
-    line-height: 143.73px;
+    filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
+    font-size: 6.2vw;
+    line-height: 6.5vw;
     margin: 0;
-    padding: 0;
+    text-align: center;
+    width: 100%;
 }
 
 .headerTextLPRSecond {
-    font-size: 208px;
-    line-height: 180.03px;
+    filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
+    font-size: 11.5rem;
+    line-height: 11.5rem;
     margin: 0;
-    padding: 0;
+    text-align: center;
+    width: 100%;
 }
 
 .galleryLPR {
     width: 70%;
-    height: 30rem;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1rem;
+    gap: 3rem;
 }
 
 .galleryTextContainerLPR {
-    width: 50%;
-    height: 80%;
+    max-width: 26rem;
+    height: 70%;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -77,7 +132,7 @@
 }
 
 .sunIconLPR {
-    background: url('../lib/SummerCampPhotos/sun.svg') no-repeat center center;
+    background: url('../lib/SummerCampPhotos/slonce.svg') no-repeat center center;
     position: absolute;
     top: -4rem;
     left: -5rem;
@@ -86,21 +141,29 @@
     height: 117px;
     z-index: -1;
 }
+
+.lowerCutoutWraplowerCutoutWrap {
+    position: relative;
+    width: 100%;
+}
+
 .gallerySliderWrapLPR {
+    width: 100%;
     height: 100%;
-    width: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
+    aspect-ratio: 22 / 18;
 }
 
 .gallerySliderLPR {
-    width: 90%;
-    height: 90%;
-    outline: 3px dashed #4D4D4D;
+    width: 30vw;
+    min-width: 24rem;
+    max-width: 26rem;
+    aspect-ratio: 22 / 18;
+    outline: 3px dashed #E0E0E0;
     outline-offset: 10px;
-    overflow: hidden;
     position: relative;
     transform: rotate(-5deg);
 }
@@ -109,7 +172,7 @@
     display: flex;
     height: 100%;
     width: 100%;
-    position: relative;
+    overflow: hidden;
 }
 
 .sliderImageLPR {
@@ -122,81 +185,114 @@
     transform: translateX(0);
 }
 
-.sliderImageLPR.active {
-    opacity: 1;
-}
+    .sliderImageLPR.active {
+        opacity: 1;
+    }
 
 .treeSvgLRPFirst {
     position: absolute;
-    top: 27rem;
-    left: 40rem;
+    bottom: -2.6rem;
+    right: -1.15rem;
     background-size: contain;
     width: 60px;
     height: 60px;
     z-index: 5;
-    background: url('../lib/SummerCampPhotos/firstTree.svg') no-repeat center center;
+    background: url('../lib/SummerCampPhotos/pierwszaChoinga.svg') no-repeat center center;
+    transform: rotate(5deg);
 }
 
 .treeSvgLRPSecond {
     position: absolute;
-    top: 27rem;
-    left: 36rem;
+    bottom: -3rem;
+    right: 2rem;
     background-size: contain;
     width: 71px;
     height: 90px;
     z-index: 5;
     color: green;
-    background: url('../lib/SummerCampPhotos/secondTree.svg') no-repeat center center;
+    background: url('../lib/SummerCampPhotos/drugaChoinka.svg') no-repeat center center;
+    transform: rotate(5deg);
 }
 
-.lowerHeaderLPR {
-    position: relative;
-    width: 100%;
-    height: 55rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 
 .lowerFirstLPRHeaderPart {
-    background: url('../lib/SummerCampPhotos/sl3.png') no-repeat center center;
-    background-size: cover;
     width: 100%;
-    height: 45rem;
+    height: 60vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.marksmanWrapper {
     position: absolute;
-    z-index: 6;
+    z-index: 2;
+    width: 100%;
+    height: 49.5vw;
+}
+
+.marksmanImage {
+    width: 80%;
+    height: 50vw;
+    position: absolute;
 }
 
 .lowerSecondLPRHeaderPart {
-    background: url('../lib/SummerCampPhotos/sl4.png') no-repeat center center;
-    background-size: cover;
-    height: 45rem;
     width: 100%;
-    position: absolute;
-}
-
-.lowerThirdLPRHeaderPart {
-    top: 5rem;
-    left: 35rem;
-    position: absolute;
+    height: 40vw;
+    background: url('../lib/SummerCampPhotos/ChlopiecZLukiemTlo.png') no-repeat center center;
+    background-size: cover;
+    z-index: 0;
+    position: relative;
+    color: white;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+
+
+.lowerThirdLPRHeaderPart {
+    width: 52%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
     text-align: left;
-    color: #F5F5F5;
+    position: absolute;
+    right: 20%;
+    top: 10%;
+    z-index: 1;
+    color: #FFFFFF;
 }
 
 .lowerHeaderTextLPRFirst {
-    font-size: 94px;
-    line-height: 143.73px;
+    filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
+    font-size: 6.2vw;
+    line-height: 6.5vw;
     margin: 0;
-    padding: 0;
+    text-align: center;
+    width: 100%;
 }
 
 .lowerHeaderTextLPRSecond {
-    font-size: 208px;
-    line-height: 180.03px;
+    filter: drop-shadow(2px 3px 5px rgba(17, 17, 17, 0.5)) !important;
+    font-size: 11.5vw;
+    line-height: 11.5vw;
     margin: 0;
-    padding: 0;
+    text-align: center;
+    width: 100%;
+}
+
+.lowerThirdLPRHeaderPart > h1 {
+    text-align: left;
+}
+
+.lowerFirstSectionLPR {
+    display: flex;
+    justify-content: center;
 }
 
 .BottomLPRSectionPart {
@@ -209,13 +305,13 @@
 }
 
 .verticalOrientedCardLPR {
-    width: 100%;
-    height: 45vh;
+    width: 100% ;
+    min-width: 40rem ;
+    max-width: 60rem ;
+    min-height: 35vh;
     display: flex;
     flex-direction: row;
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
-    justify-content: center;
-    align-items: center;
 }
 
 .reverseLPR {
@@ -223,36 +319,36 @@
 }
 
 .BottomSectionVerticalPhotoLPR {
-    height: 100%;
-    width: 70%;
+    height: 100% !important;
+    width: 60%;
 }
 
 .bottomSectionFirstPhotoLPR {
-    background: url('../lib/ReworkLandingBottom/sliderPhotos/sliderJPG1.jpg') no-repeat center 30%;
+    background: url('../lib/SummerCampPhotos/DzieciSurfują.jpg') no-repeat center 30%;
     background-size: cover;
 }
 
 .bottomSectionSecondPhotoLPR {
-    background: url('../lib/ReworkLandingBottom/sliderPhotos/sliderJPG2.jpg') no-repeat center 30%;
+    background: url('../lib/ReworkLandingBottom/sliderPhotos/DzieciPuszczajaBanki.jpg') no-repeat center 30%;
     background-size: cover;
 }
 
 .bottomSectionThirdPhotoLPR {
-    background: url('../lib/ReworkLandingBottom/sliderPhotos/sliderJPG3.jpg') no-repeat center 30%;
+    background: url('../lib/ReworkLandingBottom/sliderPhotos/DzieciStrzelajaZLuku.jpg') no-repeat center 30%;
     background-size: cover;
 }
 
 .verticalTextContainerLPR {
-    width: 30%;
+    width: 36%;
     height: 100%;
     text-align: left;
     display: flex;
     justify-content: left;
-    align-items: center;
     background-color: #161616;
-    padding: 2rem;
-    gap: 2rem;
+    word-break: break-word;
+    gap: 1rem;
     flex-direction: column;
+    padding: 2rem 2rem 2rem 2rem;
 }
 
     .verticalTextContainerLPR > h3 {
@@ -266,37 +362,546 @@
     position: relative;
 }
 
-    .reversedVerticalTextContainerBorderLPRGreen::before,
-    .reversedVerticalTextContainerBorderLPRBlue::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 9px;
-    }
+.reversedVerticalTextContainerBorderLPRYellow {
+    padding: 2rem 2rem 2rem 2rem;
+}
 
-    .reversedVerticalTextContainerBorderLPRYellow::before {
-        content: '';
-        position: absolute;
-        right:0;
-        top: 0;
-        bottom: 0;
-        width: 9px;
-    }
-    .reversedVerticalTextContainerBorderLPRGreen::before {
-        background: linear-gradient(to bottom, #7CCD7C, #006400); 
-    }
+.reversedVerticalTextContainerBorderLPRGreen::before,
+.reversedVerticalTextContainerBorderLPRBlue::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+}
 
-    .reversedVerticalTextContainerBorderLPRYellow::before {
-        background: linear-gradient(to bottom, #FFFACD, #FF8C00); 
-    }
+.reversedVerticalTextContainerBorderLPRYellow::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+}
 
-    .reversedVerticalTextContainerBorderLPRBlue::before {
-        background: linear-gradient(to bottom, #87CEFA, #00008B); 
-    }
+.reversedVerticalTextContainerBorderLPRGreen::before {
+    background: linear-gradient(to bottom, #95E03B, #2E6153);
+}
+
+.reversedVerticalTextContainerBorderLPRYellow::before {
+    background: linear-gradient(to bottom, #F47320, #FFF101);
+}
+
+.reversedVerticalTextContainerBorderLPRBlue::before {
+    background: linear-gradient(to bottom, #1BDDFC, #5227AB);
+}
 
 .BottomLPRHeaderWrap {
-    width: 70%;
-    text-align:center;
+    width: 100%;
+    text-align: center;
+}
+
+
+.paddingWithBorderIncluded {
+    padding: 2.625rem 2rem 2rem 2rem !important;
+}
+
+.paddingWithBorderReversed {
+    padding: 2rem 2rem 2.625rem 2rem !important;
+}
+
+.KhandCardP {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 400;
+}
+/* NOTEBOOK */
+@media screen and (max-width:1640px) and (min-width:1200px) {
+    .marksmanWrapper {
+        position: absolute;
+        z-index: 2;
+        width: 100%;
+        height: 49.5rem;
+    }
+
+    .marksmanImage {
+        width: 80%;
+        height: 51.2rem;
+        position: absolute;
+    }
+
+    .lowerSecondLPRHeaderPart {
+        width: 100%;
+        height: 42rem;
+        background-size: cover;
+        z-index: 0;
+        position: relative;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .BottomLPRSectionPart {
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+        width: 70%;
+        justify-content: center;
+        align-items: center;
+    }
+
+
+    .lowerHeaderTextLPRFirst {
+        font-size: 7vw;
+        line-height: 7vw;
+    }
+
+    .lowerHeaderTextLPRSecond {
+        font-size: 10vw;
+        line-height: 10vw;
+    }
+
+    .headerTextLPRFirst {
+        font-size: 7vw;
+        line-height: 7vw;
+    }
+
+    .headerTextLPRSecond {
+        font-size: 10vw;
+        line-height: 10vw;
+    }
+
+
+    .galleryLPR {
+        width: 90%;
+    }
+
+    .thirdLPRHeaderPart {
+        width: 44%;
+    }
+}
+/*TABLET LANDSCAPE*/
+@media screen and (max-width:1199px) and (min-width:990px) {
+    .lowerFirstLPRHeaderPart {
+        width: 100%;
+        height: 60rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    .marksmanWrapper {
+        position: absolute;
+        z-index: 2;
+        width: 100%;
+        height: 38.8rem;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .marksmanImage {
+        width: 70%;
+        height: 45.1rem;
+        position: absolute;
+    }
+
+    .lowerSecondLPRHeaderPart {
+        width: 100%;
+        height: 42rem;
+        background-size: cover;
+        z-index: 0;
+        position: relative;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .BottomLPRSectionPart {
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+        width: 90%;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .galleryLPR {
+        width: 80%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+    }
+
+
+    .lowerHeaderTextLPRFirst {
+        font-size: 5rem;
+        line-height: 5rem;
+    }
+
+    .lowerHeaderTextLPRSecond {
+        font-size: 8rem;
+        line-height: 8rem;
+    }
+
+    .headerTextLPRFirst {
+        font-size: 5rem;
+        line-height: 5rem;
+    }
+
+    .headerTextLPRSecond {
+        font-size: 8rem;
+        line-height: 8rem;
+    }
+
+    .galleryLPR {
+        width: 100%;
+    }
+
+    .gallerySliderLPR {
+        width: 30vw;
+        min-width: 20rem;
+        max-width: 26rem;
+    }
+
+    .verticalOrientedCardLPR {
+        width: 70%;
+        min-width: 40rem;
+        max-width: 60rem
+    }
+}
+/* TABLET */
+@media screen and (max-width:989px) and (min-width:576px) {
+    .lowerFirstLPRHeaderPart {
+        width: 100%;
+        height: 60rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    .marksmanWrapper {
+        position: absolute;
+        z-index: 2;
+        width: 100%;
+        height: 38.7rem;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .marksmanImage {
+        width: 70%;
+        height: 45.1rem;
+        position: absolute;
+    }
+
+    .lowerSecondLPRHeaderPart {
+        width: 100%;
+        height: 42rem;
+        background-size: cover;
+        z-index: 0;
+        position: relative;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .galleryLPR {
+        width: 70%;
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: center;
+        align-items: center;
+        gap: 4rem;
+    }
+
+
+    .galleryTextContainerLPR {
+        width: 100%;
+    }
+
+    .verticalOrientedCardLPR {
+        width: 90%;
+        min-width: 18rem;
+        max-width: 54rem;
+        height: 45vh;
+        flex-direction: column;
+    }
+
+    .verticalTextContainerLPR {
+        width: 100%;
+        height: auto;
+        text-align: left;
+    }
+
+    .bottomSectionFirstPhotoLPR,
+    .bottomSectionSecondPhotoLPR,
+    .bottomSectionThirdPhotoLPR {
+        width: 100%;
+    }
+
+
+    .reverseLPR {
+        flex-direction: column-reverse;
+    }
+
+    h4 {
+        width: 100%;
+    }
+
+
+    .BottomLPRSectionPart {
+        width: 100%;
+    }
+
+    .secondSectionLPRWrap {
+        width: 80%;
+    }
+
+    .BottomLPRHeaderWrap {
+        width: 100%;
+    }
+
+    .reversedVerticalTextContainerBorderLPRGreen::before,
+    .reversedVerticalTextContainerBorderLPRYellow::before,
+    .reversedVerticalTextContainerBorderLPRBlue::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 10px;
+    }
+
+    .reversedVerticalTextContainerBorderLPRGreen::before {
+        background: linear-gradient(to right, #7CCD7C, #006400);
+    }
+
+    .reversedVerticalTextContainerBorderLPRYellow::before {
+        background: linear-gradient(to right, #FFFACD, #FF8C00);
+        top: 100%;
+    }
+
+    .reversedVerticalTextContainerBorderLPRBlue::before {
+        background: linear-gradient(to right, #87CEFA, #00008B);
+    }
+
+
+    .lowerHeaderTextLPRFirst {
+        font-size: 4.6rem;
+        line-height: 4.6rem;
+    }
+
+    .lowerHeaderTextLPRSecond {
+        font-size: 7.4rem;
+        line-height: 7.4rem;
+    }
+
+    .headerTextLPRFirst {
+        font-size: 4.6rem;
+        line-height: 4.6rem;
+    }
+
+    .headerTextLPRSecond {
+        font-size: 7.4rem;
+        line-height: 7.4rem;
+    }
+
+    .KhandCardP {
+        font-size: calc(18px * 0.9);
+        line-height: calc(26px * 0.9);
+    }
+
+    .thirdLPRHeaderPart {
+        min-width: 50%;
+        max-width: 60%;
+    }
+
+    .lowerThirdLPRHeaderPart {
+        width: 55%;
+    }
+}
+/* MOBILE */
+@media screen and (max-width:575px) {
+    .lowerFirstLPRHeaderPart {
+        width: 100%;
+        height: 60rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    .marksmanWrapper {
+        position: absolute;
+        z-index: 2;
+        width: 100%;
+        height: 38.6rem;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .marksmanImage {
+        width: 70%;
+        height: 45.1rem;
+        position: absolute;
+    }
+
+    .lowerSecondLPRHeaderPart {
+        width: 100%;
+        height: 42rem;
+        background-size: cover;
+        z-index: 0;
+        position: relative;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .lowerThirdLPRHeaderPart {
+        width: 90%;
+        top: 2rem;
+        left: 1.5rem;
+    }
+
+
+    .galleryLPR {
+        width: 100%;
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: center;
+        align-items: center;
+        gap: 4rem;
+    }
+
+
+    .galleryTextContainerLPR {
+        width: 100%;
+    }
+
+    .verticalOrientedCardLPR {
+        flex-direction: column;
+        height: 60vh;
+    }
+
+    .verticalTextContainerLPR {
+        width: 100%;
+        height: 40%;
+        text-align: left;
+    }
+
+    .bottomSectionFirstPhotoLPR,
+    .bottomSectionSecondPhotoLPR,
+    .bottomSectionThirdPhotoLPR {
+        width: 100%;
+    }
+
+    .reversedVerticalTextContainerBorderLPRGreen::before,
+    .reversedVerticalTextContainerBorderLPRYellow::before,
+    .reversedVerticalTextContainerBorderLPRBlue::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 9px;
+    }
+
+
+    .reversedVerticalTextContainerBorderLPRGreen::before {
+        background: linear-gradient(to right, #7CCD7C, #006400);
+    }
+
+    .reversedVerticalTextContainerBorderLPRYellow::before {
+        background: linear-gradient(to right, #FFFACD, #FF8C00);
+        top: 100%;
+    }
+
+    .reversedVerticalTextContainerBorderLPRBlue::before {
+        background: linear-gradient(to right, #87CEFA, #00008B);
+    }
+
+    .BottomLPRHeaderWrap {
+        width: 100%;
+    }
+
+    .reverseLPR {
+        flex-direction: column-reverse;
+    }
+
+    h4 {
+        width: 100%;
+    }
+
+
+    .BottomLPRSectionPart {
+        width: 100%;
+    }
+
+    .secondSectionLPRWrap {
+        width: 80%;
+    }
+
+
+    .lowerHeaderTextLPRFirst {
+        font-size: 3rem;
+        line-height: 3rem;
+    }
+
+    .lowerHeaderTextLPRSecond {
+        font-size: 5rem;
+        line-height: 5rem;
+    }
+
+    .headerTextLPRFirst {
+        font-size: 3rem;
+        line-height: 3rem;
+    }
+
+    .headerTextLPRSecond {
+        font-size: 5rem;
+        line-height: 5rem;
+    }
+
+    .thirdLPRHeaderPart {
+        width: 90%;
+    }
+
+    .KhandCardP {
+        font-size: calc(18px * 0.8);
+        line-height: calc(26px * 0.8);
+    }
+
+    .secondSectionLPRWrap {
+        width: 90%;
+    }
+
+    .verticalOrientedCardLPR {
+        width: 90%;
+        min-width: 16.2rem !important;
+        max-width: 36rem !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 50vh;
+    }
+
+    .gallerySliderLPR {
+        width: 30vw;
+        min-width: 18rem;
+        max-width: 26rem;
+    }
+
+   
 }

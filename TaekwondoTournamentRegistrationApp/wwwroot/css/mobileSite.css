@@ -174,6 +174,10 @@ body {
     height: 70vh;
 }
 
+.footerContainerRW {
+    width: 80%;
+}
+
 .footerContainer {
     width: 100%;
     display: flex;
@@ -301,7 +305,7 @@ body {
     padding: 0rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-items: center;
     overflow: clip;
     border-radius: 0.6rem;
@@ -367,45 +371,7 @@ body {
     width: 100%;
 }
 
-.CompetitionDescription {
-    margin-bottom: 1rem;
-    text-align: justify-all;
-    font-size: 0.9rem;
-}
 
-.RegisterToCompetitionButton {
-    border-style: none;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-    background-color: white;
-    color: red;
-    transition: 300ms;
-    text-align: center;
-    border: 4px solid red;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 26px;
-}
-
-.DisabledRegisterToCompetitionButtonButton {
-    border-style: none;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
-    background-color: rgb(77, 77, 77);
-    color: white;
-    font: 400;
-    font-size: large;
-    font-family: Calibri;
-    transition: 300ms;
-    text-align: center;
-}
-
-.RegisterToCompetitionButton:hover {
-    color: white;
-    background-color: rgb(31, 214, 32)
-}
 
 .DeleteButton {
     border-radius: 2rem;
@@ -1075,4 +1041,8 @@ html.lenis {
     text-align: center;
     align-content: center;
     margin-top: 2rem;
+}
+
+.CompetitionWraperRW {
+    width: 80%;
 }

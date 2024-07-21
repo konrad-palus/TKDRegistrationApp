@@ -89,9 +89,10 @@
     <main role="main" class="Section" style="margin-bottom:0">
          @RenderBody()
     </main>
-    <footer class="border-top footer footerMain mt-4 mb-0">
-        <section class="footerSection">
-            <container class="footerContainer">
+    <footer class="footer">
+        <section class="footerSectionRW">
+            <container class="footerContainerRW">
+                <div class="footerUpperPartRW">
                 <div style="display:flex;flex-direction:row; align-content:center;justify-content:center;">
                     <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index"><img class="LogoMainBig" src="/Logo_Main_Mistral.png" /></a>
                 </div>
@@ -106,8 +107,8 @@
                         </p>
                     </div>
                 </div>
-            </container>
-             <div style="text-align:center">
+                </div>
+             <div style="text-align:center; background-color: #161616; width:100%;">
                 <p><a style="color:rgb(200,200,200); text-decoration: none" href="https://codebluesolutions.pl/">Realizacja CodeBlue Solutions @DateTime.Now.Year</a></p>
 
                 <a href="https://codebluesolutions.pl/">
@@ -123,6 +124,7 @@
                     <a style="color:white;margin-top:3rem;text-decoration:none" asp-area="Identity" asp-page="/Account/Register">Załóż konto Administratora</a>
                 }
              </div>
+            </container>
         </section>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
