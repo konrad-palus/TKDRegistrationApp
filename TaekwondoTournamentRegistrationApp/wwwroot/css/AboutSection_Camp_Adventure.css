@@ -17,8 +17,6 @@
 
 
 
-
-
 /* NOTEBOOK */
 @media screen and (max-width:1640px) and (min-width:1200px) {
    
@@ -29,9 +27,20 @@
 }
 /* TABLET */
 @media screen and (max-width:989px) and (min-width:576px) {
-   
+    .PhotosWhiteCard {
+        padding: 2rem 1.6rem;
+        gap: 2rem;
+        width: 100%;
+        min-width: 20rem;
+        max-width: 60rem;
+    }
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
- 
+    .PhotosWhiteCard {
+        padding: 2rem 1.6rem;
+        gap: 2rem;
+        min-width: 100%;
+        max-width: 40rem;
+    }
 }
