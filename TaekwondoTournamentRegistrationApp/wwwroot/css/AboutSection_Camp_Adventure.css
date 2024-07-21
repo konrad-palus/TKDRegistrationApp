@@ -137,16 +137,19 @@
     background-size: cover;
     background-repeat: no-repeat;
     box-shadow: 0px 10px 10px rgba(10,10,10, 0.1);
+    object-fit: cover;
+    max-width: calc(50% - 0.5rem);
 }
 .AdventurePhotoLarge {
     position: relative;
     width: 100%;
-    max-height: 18rem;
-    aspect-ratio: 11/9;
+    max-height: 24rem;
+    aspect-ratio: 18/9;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     box-shadow: 0px 10px 10px rgba(10,10,10, 0.1);
+    object-fit: cover;
 }
 .WhiteOutBottom{
     position:relative;
@@ -249,5 +252,14 @@
     }
     .AboutCampAdventureBannerBg{
         background-position:left center;
+    }
+
+    .AdventurePhotoSmall {
+        max-width: 100%;
+    }
+    .AdventurePhotoLarge {
+        width: 100%;
+        max-height: 24rem;
+        aspect-ratio: 1/1;
     }
 }
