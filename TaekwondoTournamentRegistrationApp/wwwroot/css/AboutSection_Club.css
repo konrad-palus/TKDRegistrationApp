@@ -171,7 +171,6 @@
 .trapezoidalContainerRSC {
     width: 60vw;
     height: 70%;
-    overflow: visible;
     transform: skewX(20deg);
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
     overflow: hidden;
@@ -186,7 +185,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/z7.png') no-repeat center 30%;
+        background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/TrenerMotywujeZawodniczke.png') no-repeat center 30%;
         background-size: cover;
         transform: skewX(-20deg);
         transform-origin: top left;
@@ -199,14 +198,15 @@
     flex-direction: column;
     align-items: flex-end;
     position: relative;
+    justify-content: center;
 }
 
 .redTrapezoidRSC {
     position: absolute;
-    top: -12%;
-    right: 44%;
-    width: 30rem;
-    height: 9rem;
+    top: 10%;
+    right: 45%;
+    width: 25rem;
+    height: 6rem;
     background-color: #C8102F;
     z-index: 2;
     display: flex;
@@ -229,9 +229,8 @@
     width: 100%;
     height: 40rem;
     display: flex;
+    overflow: clip;
 }
-
-
 
 .CoachBusinessCard{
     min-width:40rem;
@@ -306,7 +305,7 @@
     }
 
     .redTrapezoidRSC {
-        right: 55%;
+        right: 60%;
     }
 }
 /*TABLET LANDSCAPE*/
@@ -328,7 +327,7 @@
     }
 
     .redTrapezoidRSC {
-        right: 45%;
+        right: 55%;
     }
 }
 /* TABLET */
@@ -378,9 +377,10 @@
     }
 
     .redTrapezoidRSC {
-        right: 45%;
+        right: 55%;
+        top: 10%;
         height: 6rem;
-        width: 20rem;
+        width: 15rem;
     }
 
 }
@@ -439,12 +439,15 @@
     }
 
     .trapezoidalContainerRSC {
-        width: 75vw;
+        width:80vw;
+        min-width: 28rem;
+        max-width: 32rem;
     }
 
     .redTrapezoidRSC {
-        right: 40%;
+        right: 54%;
+        top: 10%;
         height: 6rem;
-        width: 15rem;
+        width: 13rem;
     }
 }

@@ -1,7 +1,9 @@
 ﻿@using TaekwondoTournamentRegistrationApp.Models.RequestModels;
 @model RegistrationFirstPageRequestModel
-<div class="registration-container">
-    <h2 class="KhandH2 MistralBlack TitleCenterRW">ZAPISZ SIĘ NA ZAWODY</h2>
+<div class="RegistrationWraperRW">
+    <h2 class="KhandH2 MistralBlack TitleCenterRW" style="margin: 3rem 0rem;">
+        ZAPISZ SIĘ NA ZAWODY
+    </h2>
 
     @if (ViewBag.Message != null)
     {
@@ -12,15 +14,15 @@
     @if (Model.PosterUrl != null && Model.PosterUrl != string.Empty)
     {
         <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
-            <h5>@Model.CompetitionName @Model.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h5>
-            <img class="PosterImgContainerBig" src="@Model.PosterUrl" />
+            <h4 class="KhandH4 MistralBlack">@Model.ClubName @Model.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
+            <img class="PosterImgContainerBigRW" src="@Model.PosterUrl" />
         </div>
     }
     else
     {
         <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
-            <h5>@Model.CompetitionName @Model.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h5>
-            <img class="PosterImgContainerBig" src="/CompetitionPosters/@Model.PosterLocalFile" />
+            <h4 class="KhandH4 MistralBlack">@Model.CompetitionName @Model.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
+            <img class="PosterImgContainerBigRW" src="/CompetitionPosters/@Model.PosterLocalFile" />
         </div>
     }
     <hr />
@@ -103,7 +105,7 @@
             <label for="rodoCheckbox" class="control-label mt-3 mb-3">
                 <input type="checkbox" class="form-check-input" style="font-size:1.4rem;" asp-for="RodoAccepted" id="rodoCheckbox" />
                 &nbsp; Oświadczam, iż przeczytałem/am i akceptuję
-                <a style="color:white" asp-action="ViewRodoRegulations">zasady RODO</a>.
+                <a  asp-action="ViewRodoRegulations" class="MistralLightBlue KhandFont">zasady RODO</a>.
                 <br /><span asp-validation-for="RodoAccepted" class="text-danger"></span>
             </label>
         </div>
@@ -190,7 +192,7 @@
 
         if (distance < 0) {
             clearInterval(x);
-            document.querySelector(".registration-container p").innerHTML = "Zawody już się odbyły";
+            document.querySelector(".RegistrationWraperRW p").innerHTML = "ZAWODY JUŻ SIĘ ODBYŁY";
         }
     }, 1000);
 

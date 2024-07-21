@@ -341,13 +341,19 @@ namespace TKDRegistrationApp.Controllers
 
                 ViewBag.CompetitionId = competition.Id;
 
-                var genderSpecificSuccessMessageBeginning = int.Parse(requestModel.Gender) == (int)Gender.Kobieta ? $"Zawodniczka {requestModel.FirstName} {requestModel.LastName} została pomyślnie zarejestrowana " : $"Zawodnik {requestModel.FirstName} {requestModel.LastName} został pomyślnie zarejestrowany";
+                var genderSpecificSuccessMessageBeginning = int.Parse(requestModel.Gender) == (int)Gender.Kobieta ? $"Zawodniczka {requestModel.FirstName}" +
+                    $" {requestModel.LastName} została pomyślnie" +
+                    $" zarejestrowana " : $"Zawodnik {requestModel.FirstName} {requestModel.LastName} został pomyślnie zarejestrowany";
+
                 if (successfulRegistrationCategoryNames.Any() && !failedRegistrationCategoryIds.Any())
                 {
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = true,
-                        Message = $"<p>{genderSpecificSuccessMessageBeginning} na turniej : <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}.<br><hr /> </p><p style\"font-size:0.8rem;font-weight:400;\">Rejestracja w kategoriach:<br> <strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br> została przeprowadzona pomyślnie.<br> <br> Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
+                        Message = $"<p class=\"KhandFont\">{genderSpecificSuccessMessageBeginning} Na turniej: <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}" +
+                        $".<br><hr /> </p><p class=\"KhandFont\" style\"font-size:0.8rem;font-weight:400;\">rejestracja w kategoriach:<br>" +
+                        $" <strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br> została przeprowadzona pomyślnie.<br> <br>" +
+                        $" Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
                     });
                 }
                 if (successfulRegistrationCategoryNames.Any() && failedRegistrationCategoryNames.Any())
@@ -355,7 +361,13 @@ namespace TKDRegistrationApp.Controllers
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = true,
-                        Message = $"<p>{genderSpecificSuccessMessageBeginning}  na turniej : <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}.<br><hr /> </p><p style\"font-size:0.8rem;font-weight:400;\">Rejestracja w kategoriach:<br> <strong><br>{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br><br> została przeprowadzona pomyślnie. <br>Rejestracja została pominięta w kategoriach  :<br><strong><br>{string.Join("<br>", failedRegistrationCategoryNames)}</strong><br> <br> ponieważ {requestModel.FirstName} {requestModel.LastName} ma już zgłoszenia w tych kategoriach.<br> <br>Wysłaliśmy również powiadomienie email na adres podany podczas rejestracji.</p>"
+                        Message = $"<p class=\"KhandFont\">{genderSpecificSuccessMessageBeginning}  Na turniej: <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}." +
+                        $"<br><hr /> </p><p class=\"KhandFont\" style\"font-size:0.8rem;font-weight:400;\">rejestracja w kategoriach:<br> <strong><br>" +
+                        $"{string.Join("<br>", successfulRegistrationCategoryNames)}</strong><br><br> została przeprowadzona pomyślnie." +
+                        $" <br>rejestracja została pominięta w kategoriach:<br><strong>" +
+                        $"<br>{string.Join("<br>", failedRegistrationCategoryNames)}</strong><br> <br> ponieważ {requestModel.FirstName}" +
+                        $" {requestModel.LastName} ma już zgłoszenia w tych kategoriach.<br> <br>Wysłaliśmy również" +
+                        $" powiadomienie email na adres podany podczas rejestracji.</p>"
                     });
                 }
                 if (!successfulRegistrationCategoryNames.Any() && failedRegistrationCategoryNames.Any())
@@ -363,7 +375,9 @@ namespace TKDRegistrationApp.Controllers
                     return View("Result", new ResultMessageViewModel()
                     {
                         IsPositive = false,
-                        Message = $"<p>Błąd podczas zapisów na turniej : <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}.<br><hr /> </p><p style\"font-size:0.8rem;font-weight:400;\"><br>Rejestracja została pominięta w kategoriach :<br><strong><br>{string.Join("<br>", failedRegistrationCategoryNames)}</strong><br> <br> ponieważ {requestModel.FirstName} {requestModel.LastName} ma już zgłoszenia w tych kategoriach.<br>"
+                        Message = $"<p style\"margin: 3rem 0\" class\"KhandFont MistralBlack\">Błąd podczas zapisów na turniej: <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}." +
+                        $"<br><hr /> </p><p class=\"KhandFont MistralBlack\" style\"font-size:0.8rem;font-weight:400;\"><br>Rejestracja została pominięta w kategoriach :<br><strong><br>" +
+                        $"{string.Join("<br>", failedRegistrationCategoryNames)}</strong><br> <br> ponieważ {requestModel.FirstName} {requestModel.LastName} został już zgłoszony w tych kategoriach.<br>"
                     });
                 }
                 else

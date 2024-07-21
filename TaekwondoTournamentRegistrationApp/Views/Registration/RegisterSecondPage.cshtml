@@ -1,7 +1,9 @@
 ﻿@using TKDRegistrationApp.Models.RequestModels;
 @model RegistrationRequestModel
-<div class="registration-container">
-    <h2 class="KhandH2 MistralBlack TitleCenterRW">ZAPISZ SIĘ NA ZAWODY</h2>
+<div class="RegistrationWraperRW">
+    <h2 class="KhandH2 MistralBlack TitleCenterRW" style="margin: 3rem 0rem;">
+        ZAPISZ SIĘ NA ZAWODY
+    </h2>
     @if (ViewBag.Message != null)
     {
         <div class="w-100 mt-4">
@@ -11,15 +13,15 @@
     @if (Model.PosterUrl != null && Model.PosterUrl != string.Empty)
     {
         <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
-            <h5>@Model.CompetitionName @Model.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h5>
-            <img class="PosterImgContainerBig" src="@Model.PosterUrl" />
+            <h4 class="KhandH4 MistralBlack">@Model.CompetitionName @Model.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
+            <img class="PosterImgContainerBigRW" src="@Model.PosterUrl" />
         </div>
     }
     else
     {
         <div style="width:100%;display:flex;align-content:center;justify-content:center; text-align:justify;flex-direction:column;margin-bottom:2rem;">
-            <h5>@Model.CompetitionName @Model.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h5>
-            <img class="PosterImgContainerBig" src="/CompetitionPosters/@Model.PosterLocalFile" />
+            <h4 class="KhandH4 MistralBlack">@Model.CompetitionName @Model.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
+            <img class="PosterImgContainerBigRW" src="/CompetitionPosters/@Model.PosterLocalFile" />
         </div>
     }
     <hr />

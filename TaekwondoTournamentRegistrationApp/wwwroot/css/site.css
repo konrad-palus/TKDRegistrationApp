@@ -517,6 +517,7 @@ body {
     flex-direction: column;
     width: 100%;
     gap: 2rem;
+    align-items:center;
 }
 
 .HorizontallyDirectedPosterAndDataWraper {
@@ -537,6 +538,7 @@ body {
     text-align: center;
 }
 .EventKeyData {
+    filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
     background-color: #161616;
     color: #F5F5F5;
     font-family: 'Khand', sans-serif;
@@ -557,6 +559,13 @@ body {
     margin-top: 1rem;
 }
 
+/*jakby ktoś pytał czemu disabled ma inny kolor */
+
+.form-disabled {
+    background-color: #E0E0E0 !important;
+    color: #161616 !important;
+}
+
 .PosterImgContainer {
     min-width: 16rem;
     max-width: 24rem;
@@ -566,20 +575,22 @@ body {
     background-repeat: no-repeat;
     border-radius: 0.6rem;
     box-shadow: 2px, 20px, 20px;
-    align-items:center;
+    align-items: center;
     justify-content: center;
 }
 
-   
+.PosterImgContainerBigRW {
+    background-size: contain;
+}
+
 .PosterImgContainerBig {
-    min-width: 26rem;
-    max-width: 36rem;
-    width:contain;
-    height:fit-content;
+    width: contain;
+    height: fit-content;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     border-radius: 1rem;
+    margin: 0 auto !important;
 }
 
 .PosterImgContainerSmall {
@@ -601,12 +612,23 @@ body {
     color: white;
     text-align: justify;
 }
+.DescriptionAndRegisterBtnContainerRW {
+    display:flex;
+    flex-direction:column;
+    gap: 1rem;
+    width: 100%;
+}
 
-    .DescriptionAndRegisterBtnContainer hr {
+    .DescriptionAndRegisterBtnContainerRW hr {
         font-weight: bold;
         text-decoration: none;
-        color: white;
+        color: #161616;
     }
+    .DescriptionAndRegisterBtnContainer hr {
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
 
     .DescriptionAndRegisterBtnContainer a {
         font-weight: bold;
@@ -626,7 +648,6 @@ body {
     }
 
 
-
 .RegisterToCompetitionButton {
     border-style: none;
     background-color: white;
@@ -634,16 +655,21 @@ body {
     transition: 300ms;
     text-align: center;
     border: 4px solid #C8102F;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 26px;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 26px !important;
     width: 100%;
     height: 4rem;
-    font-family: 'Khand', sans-serif;
+    font-family: 'Khand', sans-serif !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
 }
 
 .read-more {
-    width: 20rem;
+    border: none;
+    width: 100%;
     height: 4rem;
 }
 
@@ -653,12 +679,14 @@ body {
     padding-right: 2rem;
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
-    color: white;
-    font: 400;
     transition: 300ms;
     text-align: center;
-    width: 20rem;
+    width: 100%;
     height: 4rem;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 26px !important;
+    font-family: 'Khand', sans-serif !important;
 }
 
 .RegisterToCompetitionButton:hover {
@@ -666,9 +694,11 @@ body {
     color: #F5F5F5 !important;
 }
 
-
+.OpenRegistrationPageFormRW {
+    width: 100%;
+}
 .OpenRegistrationPageForm {
-   /* width: 100%;
+    /* width: 100%;
     align-self: stretch;*/
 }
 
@@ -1280,18 +1310,70 @@ html.lenis {
     display:flex;
     align-items:center;
     justify-content: center;
+    padding: 3rem 0;
 }
 
-.CompetitionWraperRW {
-    width: 50%;
-    display: flex;
+.RegistrationWraperRW {
+    width: 35%;
+    display:flex;
     flex-direction: column;
-    gap: 2rem;
-    margin-bottom: 2rem;
+}
+
+
+    .CompetitionWraperRW {
+        width: 28%;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        min-width: 40rem;
+        align-items: center;
+    }
+
+
+@media screen and (max-width:1640px) and (min-width:1200px) {
+    .CompetitionContainerRW
+    .CompetitionWraperRW,
+    .RegistrationWraperRW {
+        width: 50%;
+    }
+
+
+
+}
+/*TABLET LANDSCAPE*/
+@media screen and (max-width:1199px) and (min-width:990px) {
+    .CompetitionContainerRW
+    .CompetitionWraperRW,
+    .RegistrationWraperRW {
+        width: 65%;
+    }
+
+}
+/* TABLET */
+@media screen and (max-width:989px) and (min-width:576px) {
+    .CompetitionContainerRW
+    .CompetitionWraperRW,
+    .RegistrationWraperRW {
+        width: 85%;
+    }
+   
+}
+/* MOBILE */
+@media screen and (max-width:575px) {
+    .CompetitionContainerRW
+    .CompetitionWraperRW,
+    .RegistrationWraperRW {
+        width: 75%;
+    }
+
 }
 
 .CompetitionContainerRW {
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
 }
 
 .CompetitionCardRW {
@@ -1314,9 +1396,11 @@ html.lenis {
         overflow-wrap: break-word;
     }
 
-    .ShortDescription,
-    .FullDescription {
-        display: flex;
-        max-width: 100%;
-        font-family: 'Khand', sans-serif;
-    }
+.ShortDescription,
+.FullDescription {
+    display: flex;
+    max-width: 100%;
+    font-family: ' Sofia Sans', sans-serif;
+    margin: 0;
+    padding: 0 1rem;
+}

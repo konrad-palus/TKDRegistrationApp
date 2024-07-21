@@ -6,7 +6,7 @@
 
 <section class="CompetitionSectionRW" style="width:100%">
     <div class="CompetitionWraperRW">
-        <h1 class="KhandH2" style="color:  #161616 !important; text-align:center;margin:3rem 0rem;">
+        <h1 class="KhandH2" style="color:  #161616 !important; text-align:center;">
             NADCHODZĄCE WYDARZENIA
         </h1>
         <div class="CompetitionContainerRW">
@@ -30,8 +30,8 @@
 
                                     <div class="DataWraper">
                                         <div class="EventKeyData">
-                                            <h1 class="KhandH2">@competition.CompetitionName</h1>
-                                            <h4 class="KhandH2">@Enum.GetName(typeof(CompetitionType), competition.CompetitionType)</h4>
+                                            <h3 class="KhandH3">@competition.CompetitionName</h3>
+                                            <h4 class="KhandH4">@Enum.GetName(typeof(CompetitionType), competition.CompetitionType)</h4>
                                             <h4 class="KhandH4">@competition.CompetitionDate.ToString("dd.MM.yyyy HH:mm")</h4>
                                             <p class="KhandParagraph">@competition.CompetitionAddress</p>
                                         </div>
@@ -40,13 +40,13 @@
 
                                         @if (DateTime.Compare(competition.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
                                         {
-                                            <button type="submit" class="RegisterToCompetitionButton w-100 KhandParagraph" style="color:#C8102F; font-weight: 700">
+                                            <button type="submit" class="RegisterToCompetitionButton KhandParagraph" style="color:#C8102F; font-weight: 700">
                                                 ZAPISZ SIĘ
                                             </button>
                                         }
                                         else
                                         {
-                                            <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100 KhandParagraph" disabled style="background-color: #E0E0E0 ; color: #161616; font-weight: 700">
+                                            <button type="submit" class="DisabledRegisterToCompetitionButtonButton  KhandParagraph" disabled style="background-color: #E0E0E0 ; color: #161616; font-weight: 700 !important">
                                                 TERMIN ZAPISÓW UPŁYNĄŁ
                                             </button>
                                         }
@@ -66,7 +66,7 @@
 
                                 @if (sanitizedDescription.Length > 200)
                                 {
-                                    <button type="button" class="read-more w-100 KhandParagraph" onclick="toggleDescription(this)" style="background-color:#E0E0E0;  font-weight: 700;">ZOBACZ PEŁEN OPIS</button>
+                                    <button type="button" class="read-more KhandParagraph" onclick="toggleDescription(this)" style="background-color:#E0E0E0;  font-weight: 700;">ZOBACZ PEŁNY OPIS WYDARZENIA</button>
                                 }
 
                             </div>
@@ -91,7 +91,7 @@
 
                                     <div class="DataWraper">
                                         <div class="EventKeyData">
-                                            <h1 class="KhandH2">@exam.ExamName</h1>
+                                            <h3 class="KhandH3">@exam.ExamName</h3>
                                             <h4 class="KhandH4">@exam.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
                                             <p class="KhandParagraph">@exam.ExamAddress</p>
                                         </div>
@@ -100,13 +100,13 @@
 
                                         @if (DateTime.Compare(exam.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
                                         {
-                                            <button type="submit" class="RegisterToCompetitionButton w-100 KhandParagraph" style="color:#C8102F;  font-weight: 700;">
+                                            <button type="submit" class="RegisterToCompetitionButton KhandParagraph" style="color:#C8102F;  font-weight: 700;">
                                                 ZAPISZ SIĘ
                                             </button>
                                         }
                                         else
                                         {
-                                            <button type="submit" class="DisabledRegisterToCompetitionButtonButton w-100 KhandParagraph" disabled style="background-color: #E0E0E0 ; color: #161616;  font-weight: 700;">
+                                            <button type="submit" class="DisabledRegisterToCompetitionButtonButton  KhandParagraph" disabled style="background-color: #E0E0E0 ; color: #161616;  font-weight: 700 !important;">
                                                 TERMIN ZAPISÓW UPŁYNĄŁ
                                             </button>
                                         }
@@ -125,7 +125,7 @@
 
                                 @if (sanitizedDescription.Length > 200)
                                 {
-                                    <button type="button" class="read-more w-100 KhandParagraph" onclick="toggleDescription(this)" style="background-color: #E0E0E0; font-weight: 700;">ZOBACZ PEŁEN OPIS</button>
+                                    <button type="button" class="read-more KhandParagraph" onclick="toggleDescription(this)" style="background-color:#E0E0E0;  font-weight: 700;">ZOBACZ PEŁNY OPIS WYDARZENIA</button>
                                 }
 
                             </div>
@@ -159,15 +159,15 @@
                 button.style.backgroundColor = '#E0E0E0';
                 button.style.fontFamily = 'Khand, sans-serif';
                 button.style.fontWeight = '700';
-                button.style.fontSize = '26px';
+                button.style.fontSize = '20px';
             } else {
                 shortDescription.style.display = 'block';
                 fullDescription.style.display = 'none';
-                button.textContent = 'ZOBACZ PEŁEN OPIS';
+                button.textContent = 'ZOBACZ PEŁNY OPIS WYDARZENIA';
                 button.style.backgroundColor = '#E0E0E0';
                 button.style.fontFamily = 'Khand, sans-serif';
                 button.style.fontWeight = '700';
-                button.style.fontSize = '26px';
+                button.style.fontSize = '20px';
             }
         }
 
@@ -179,6 +179,7 @@
 
                 if (wrapper) {
                     wrapper.style.flexDirection = 'row';
+                    wrapper.style.alignItems = 'flex-start';
                 }
             }
         }
