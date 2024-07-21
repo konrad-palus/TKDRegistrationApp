@@ -419,6 +419,12 @@ body {
     justify-content:space-between !important;
 }
 
+.upperButtonOSF a:hover,
+.lowerButtonOSF a:hover {
+    text-decoration: none; 
+    color: inherit; 
+}
+
 
 .footerContainerRW {
     width: 50%;
