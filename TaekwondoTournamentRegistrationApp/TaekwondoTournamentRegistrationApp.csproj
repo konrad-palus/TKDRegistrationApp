@@ -113,6 +113,12 @@
     <Content Update="wwwroot\MistralCamp_Windsurfing.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Update="wwwroot\MistralCutouts_ARCHER_BACK_GREEN.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\MistralCutouts_CAMP_ARCHER_FRONT.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="wwwroot\MistralCutouts_CAMP_BOAT_BACK.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

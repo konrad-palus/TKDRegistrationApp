@@ -238,6 +238,7 @@
     width:70%;
     display:flex;
     flex-direction:row;
+    background:#161616;
 }
 .CoachCardPhotoPart {
     background: linear-gradient(110deg, rgb(61, 61, 61) 0%, rgb(36, 36, 36)45%, #161616 45%, #161616 100%);
