@@ -1350,6 +1350,10 @@ html.lenis {
     flex-direction: column;
 }
 
+.RegistrationWraperRW p{
+   font-style: italic;
+   font-weight: bold;
+}
 
     .CompetitionWraperRW {
         width: 28%;
