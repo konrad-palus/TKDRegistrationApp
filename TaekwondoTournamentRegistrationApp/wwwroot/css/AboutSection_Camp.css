@@ -70,6 +70,7 @@
     max-width: 26rem;
     aspect-ratio: 22/18;
     transform: rotate(-4deg);
+    animation: swaySides 8s infinite ease-in-out alternate;
 }
 .PhotoSectionMainPhoto {
     width: 100%;

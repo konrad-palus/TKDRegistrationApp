@@ -166,6 +166,7 @@
     outline-offset: 10px;
     position: relative;
     transform: rotate(-5deg);
+    animation: swaySides 8s infinite ease-in-out alternate;
 }
 
 .sliderInnerLPR {
@@ -904,4 +905,13 @@
     }
 
    
+}
+
+@keyframes swaySides{
+    from{
+        transform:rotate(-5deg);
+    }
+    to {
+        transform: rotate(6deg);
+    }
 }

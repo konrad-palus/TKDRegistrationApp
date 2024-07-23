@@ -179,7 +179,6 @@ ArriveCenteredScalesSimple.forEach((object, i) => {
         pin: false,
         start: "top +50%",
         end: "bottom +80%",
-        markers:true,
       },
     });
 

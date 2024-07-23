@@ -16,6 +16,57 @@
   }
   requestAnimationFrame(raf)
 
+
+
+const BannerTitleFadeInLefts = document.querySelectorAll('.BannerTitleFadeInLeft')
+
+BannerTitleFadeInLefts.forEach((object, i) => {
+
+    gsap.from(object, {
+    scrollTrigger:
+    {
+        trigger: object,
+        start: 'top 80%',
+        end: 'top 20%',
+        scrub: false,
+        markers: false,
+    },
+       x: -500,
+        opacity: 0,
+        duration:2,
+        ease:'ease',
+        stagger: 1*i,
+        delay:1*i,
+    })
+});
+
+const BannerTitleFadeInRights = document.querySelectorAll('.BannerTitleFadeInRight')
+
+BannerTitleFadeInRights.forEach((object, i) => {
+
+    gsap.from(object, {
+         scrollTrigger:
+        {
+            trigger: object,
+            start: 'top 80%',
+            end: 'top 20%',
+            scrub: false,
+            markers: false,
+        },
+        x: 500,
+        opacity: 0,
+        duration:2,
+        ease:'ease',
+        stagger: 1*i,
+        delay:1*i,
+    })
+});
+
+
+
+
+
+
 const splitCharTypes = document.querySelectorAll('.SplitCharEntry');
 
 splitCharTypes.forEach((char, i) => {
@@ -79,8 +130,8 @@ const SplitWordEntryText = new SplitType(word, { types: 'words' })
                 markers: false,
             },
             opacity: 0,
-            stagger: 0.1,
-            duration:0.3,
+            stagger: 0.6,
+            duration:1,
             ease:'power1'
         })
 });
@@ -174,11 +225,11 @@ ArriveCenteredScalesSimple.forEach((object, i) => {
 
  var tl = gsap.timeline({
       scrollTrigger: {
-        trigger: ".ClubInfoShort",
+        trigger: ".PhotosList",
         scrub: true,
         pin: false,
-        start: "top +50%",
-        end: "bottom +20%",
+        start: "top 90%",
+        end: "bottom 50%",
       },
     });
 
@@ -190,8 +241,8 @@ ArriveCenteredScalesSimple.forEach((object, i) => {
         ease: 'power1.out',
         scale:0.5,
         duration: 5,
-        translateX:'-50px',
-        rotate:'-25deg',
+        translateX:'-300px',
+        rotate:'-45deg',
         stagger:{amount:5},
       }, 2*index);
     })
