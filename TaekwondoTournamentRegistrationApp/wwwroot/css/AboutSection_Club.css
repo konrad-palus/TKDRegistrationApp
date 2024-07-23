@@ -103,7 +103,17 @@
     gap: 3rem;
     text-align:center;
 }
+.ClubInfoIconsHolder {
+    position: relative;
+    min-height: 8rem;
+    min-width: 8rem;
+    max-width: 8rem;
+    max-height: 8rem;
+}
 .ClubInfoShortIcon {
+    position: absolute;
+    top: calc(50% - 4rem);
+    left: calc(50% - 4rem);
     min-height: 8rem;
     min-width: 8rem;
     max-width: 8rem;
@@ -351,12 +361,19 @@
     .ClubInfoShort {
         max-width: 100%;
     }
-
+    .ClubInfoIconsHolder {
+        min-height: 7rem;
+        min-width: 7rem;
+        max-width: 7rem;
+        max-height: 7rem;
+    }
     .ClubInfoShortIcon {
         min-height: 7rem;
         min-width: 7rem;
         max-width: 7rem;
         max-height: 7rem;
+        top: calc(50% - 3.5rem);
+        left: calc(50% - 3.5rem);
     }
 
     .CoachBusinessCard {
@@ -411,6 +428,21 @@
         max-width: 80%;
         flex-direction:column;
         gap:5rem;
+    }
+    .ClubInfoIconsHolder {
+        min-height: 6rem;
+        min-width: 6rem;
+        max-width: 6rem;
+        max-height: 6rem;
+    }
+
+    .ClubInfoShortIcon {
+        min-height: 6rem;
+        min-width: 6rem;
+        max-width: 6rem;
+        max-height: 6rem;
+        top: calc(50% - 3rem);
+        left: calc(50% - 3rem);
     }
     .OfferClassesGalleryRow {
         width: 100%;

@@ -74,6 +74,9 @@
     <Content Update="wwwroot\Grzegorz_Duka.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Update="wwwroot\js\About_Camp.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Update="wwwroot\Katarzyna.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

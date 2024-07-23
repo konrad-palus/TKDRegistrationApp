@@ -178,7 +178,8 @@ ArriveCenteredScalesSimple.forEach((object, i) => {
         scrub: true,
         pin: false,
         start: "top +50%",
-        end: "bottom +20%",
+        end: "bottom +80%",
+        markers:true,
       },
     });
 
@@ -192,8 +193,8 @@ ArriveCenteredScalesSimple.forEach((object, i) => {
         duration: 5,
         translateX:'-50px',
         rotate:'-25deg',
-        stagger:{amount:5},
-      }, 2*index);
+        stagger:{amount:6},
+      }, 1*index);
     })
 
 // Fix mobile version
