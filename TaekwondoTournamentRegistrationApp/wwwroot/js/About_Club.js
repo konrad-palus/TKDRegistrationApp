@@ -79,8 +79,8 @@ const SplitWordEntryText = new SplitType(word, { types: 'words' })
                 markers: false,
             },
             opacity: 0,
-            stagger: 0.12,
-            duration:0.6,
+            stagger: 0.1,
+            duration:0.3,
             ease:'power1'
         })
 });
@@ -172,5 +172,35 @@ ArriveCenteredScalesSimple.forEach((object, i) => {
 });
 
 
+ var tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".ClubInfoShort",
+        scrub: true,
+        pin: false,
+        start: "top +70%",
+        end: "bottom 90%",
+      },
+    });
+
+    let icons = [document.querySelectorAll(".ArriveLeftStagger")];
+    
+    icons.forEach((iconSelector, index) =>{
+      tl.from(iconSelector, {
+        opacity: 0,
+        ease: 'power1.out',
+        scale:0.5,
+        duration: 5,
+        translateX:'-50px',
+        rotate:'-25deg',
+        stagger:{amount:5},
+      }, 1.5*index);
+    })
+
+// Fix mobile version
+ScrollTrigger.observe({
+    trigger: 'body',
+    type: "touch,pointer", 
+    onUp: () => { ScrollTrigger.update(); },
+});
 
 

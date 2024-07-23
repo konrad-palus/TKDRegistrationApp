@@ -103,11 +103,11 @@
     gap: 3rem;
     text-align:center;
 }
-.ClubInfoShortIcon{
-    min-height:8rem;
-    min-width:8rem;
-    max-width:8rem;
-    max-height:8rem;
+.ClubInfoShortIcon {
+    min-height: 8rem;
+    min-width: 8rem;
+    max-width: 8rem;
+    max-height: 8rem;
 }
 .OfferClassesGallery {
     width: 100%;
