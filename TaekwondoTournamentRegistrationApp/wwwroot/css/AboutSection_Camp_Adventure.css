@@ -91,20 +91,23 @@
     background-size: cover;
     margin-bottom:2rem;
 }
-.SunIconAdventure{
-    position:absolute;
-    top:-2rem;
-    left:-2rem;
+.SunIconAdventure {
+    position: absolute;
+    top: -2rem;
+    left: -2rem;
+    animation: fullRotation 18s infinite ease-in-out alternate-reverse;
 }
 .SnowIconAdventure {
     position: absolute;
     bottom: -4rem;
     right: 0.2rem;
+    animation: upDownIdle 3s infinite ease-in-out alternate-reverse;
 }
 .SnowIconAdventureSmall {
     position: absolute;
     bottom: -1.4rem;
     right: -2.4rem;
+    animation: upDownIdle 2s infinite ease-in-out alternate-reverse;
 }
 .AdventureColumn {
     display: flex;
@@ -273,3 +276,37 @@
         max-width: 8rem;
     }
 }
+
+@keyframes fullRotation{
+    from{
+        transform:rotate(0deg)
+    }
+    to{
+        transform:rotate(360deg)
+    }
+}
+@keyframes upDownIdle {
+    from {
+        transform: translateY(10px) rotate(20deg);
+    }
+
+    to {
+        transform: translateY(-5px) rotate(-15deg);
+    }
+}
+@keyframes showIdle {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.ShowIdle {
+    animation: showIdle 3s infinite ease-in-out alternate;
+}
+

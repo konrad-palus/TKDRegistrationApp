@@ -247,20 +247,20 @@
     mask: linear-gradient(90deg, rgba(0,0,0,0.5), #fff 30%, #fff 80%, rgba(0,0,0,0.5));
 }
 
-    .carouselOSF > div {
-        width: max-content;
-        padding: 1em 0;
-        display: flex;
-        align-items: center;
-        flex-wrap: nowrap;
-        gap:2rem;
-        list-style: none;
-        animation: move 60s linear infinite;
-    }
+.carouselOSF > div {
+    width: max-content;
+    padding: 1em 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap:2rem;
+    list-style: none;
+    animation: move 60s linear infinite;
+}
 
-    .carouselOSF img {
-        width: 50em;
-    }
+.carouselOSF img {
+    width: 50em;
+}
 
 .sectionEndingOSF {
     width: 100%;
@@ -387,6 +387,16 @@
         font-size: calc(36 * 0.9px) !important;
         line-height: calc(50 * 0.9px);
     }
+
+    .carouselOSF {
+        height: 24rem;
+    }
+    .carouselOSF > div {
+        gap: 1rem;
+    }
+    .carouselOSF img {
+        width: 40em;
+    }
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
@@ -436,5 +446,16 @@
         width: 80vw;
         min-width: 28rem;
         max-width: 32rem;
+    }
+
+
+    .carouselOSF {
+        height: 20rem;
+    }
+    .carouselOSF > div {
+        gap: 1rem;
+    }
+    .carouselOSF img {
+        width: 30em;
     }
 }
