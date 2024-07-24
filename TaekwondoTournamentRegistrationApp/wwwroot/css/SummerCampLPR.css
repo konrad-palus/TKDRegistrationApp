@@ -140,6 +140,7 @@
     width: 117px;
     height: 117px;
     z-index: -1;
+    animation: fullRotation 18s infinite ease-in-out alternate-reverse;
 }
 
 .lowerCutoutWraplowerCutoutWrap {
@@ -200,6 +201,7 @@
     z-index: 5;
     background: url('../lib/SummerCampPhotos/pierwszaChoinga.svg') no-repeat center center;
     transform: rotate(5deg);
+    animation: upDownIdle 16s infinite ease-in-out alternate-reverse;
 }
 
 .treeSvgLRPSecond {
@@ -213,6 +215,7 @@
     color: green;
     background: url('../lib/SummerCampPhotos/drugaChoinka.svg') no-repeat center center;
     transform: rotate(5deg);
+    animation: upDownIdle 15s infinite ease-in-out alternate-reverse;
 }
 
 

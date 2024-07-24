@@ -36,7 +36,6 @@ BannerTitleFadeInLefts.forEach((object, i) => {
         duration:2,
         ease:'ease',
         stagger: 1*i,
-        delay:1*i,
     })
 });
 
@@ -58,7 +57,6 @@ BannerTitleFadeInRights.forEach((object, i) => {
         duration:2,
         ease:'ease',
         stagger: 1*i,
-        delay:1*i,
     })
 });
 
@@ -221,6 +219,27 @@ ArriveCenteredScalesSimple.forEach((object, i) => {
         ease:'elastic.In',
     })
 });
+
+const ArriveBottoms = document.querySelectorAll('.ArriveBottom')
+
+ArriveBottoms.forEach((object, i) => {
+
+    gsap.from(object, {
+    scrollTrigger:
+    {
+        trigger: object,
+        start: 'top 90%',
+        end: 'top 70%',
+        scrub: true,
+        markers: false,
+    },
+        opacity: 0,
+        duration:1,
+        ease:'power1',
+        y:60,
+    })
+});
+
 
 
  var tl = gsap.timeline({
