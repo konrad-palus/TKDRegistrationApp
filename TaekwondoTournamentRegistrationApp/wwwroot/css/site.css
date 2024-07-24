@@ -546,13 +546,14 @@ body {
     display: flex;
     flex-direction: column;
     width: 100%;
+    align-items:flex-start;
     gap: 2rem;
-    align-items:center;
 }
 
-.HorizontallyDirectedPosterAndDataWraper {
-    flex-direction: row !important;
-}
+
+    .HorizontallyDirectedPosterAndDataWraper {
+        flex-direction: row !important;
+    }
 
 .CompetitionCardInner {
     display: flex;
@@ -561,6 +562,7 @@ body {
     justify-content: center;
     gap: 2rem;
     width: 100%;
+    margin-bottom: 2rem;
 }
 
 .TitleCenterRW {
@@ -575,6 +577,7 @@ body {
     padding: 2rem;
     text-align: left;
     width: 100%;
+    word-break: break-word;
 }
 .CompetitionManageViewCard {
     padding-bottom: 1rem;
@@ -597,8 +600,8 @@ body {
 }
 
 .PosterImgContainer {
-    min-width: 16rem;
-    max-width: 24rem;
+    align-self: flex-start !important;
+    max-width: 100% !important;
     height: fit-content;
     background-position: center;
     background-size: cover;
@@ -607,6 +610,21 @@ body {
     box-shadow: 2px, 20px, 20px;
     align-items: center;
     justify-content: center;
+    align-self: center;
+}
+
+
+.PosterImgContainerRW {
+    align-self: flex-start !important;
+    max-width: 100% !important;
+    height: fit-content;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: 2px, 20px, 20px;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
 }
 
 .PosterImgContainerBigRW {
@@ -713,13 +731,14 @@ body {
     transition: 300ms;
     text-align: center;
     width: 100%;
-    height: 4rem;
+    min-height: 4rem;
     font-size: 20px !important;
     font-weight: 700 !important;
     line-height: 26px !important;
     font-family: 'Khand', sans-serif !important;
+    word-break: break-word;
+    white-space: normal; 
 }
-
 .RegisterToCompetitionButton:hover {
     background-color: #C8102F;
     color: #F5F5F5 !important;
@@ -1350,62 +1369,77 @@ html.lenis {
     flex-direction: column;
 }
 
+.RegistrationWraperRW p{
+   font-style: italic;
+   font-weight: bold;
+}
 
     .CompetitionWraperRW {
-        width: 28%;
+        width: 70%;
         display: flex;
         flex-direction: column;
         gap: 2rem;
-        margin-bottom: 2rem;
-        min-width: 40rem;
         align-items: center;
     }
 
-
+.CompetitionContainerRW {
+    width: 50%;
+}
 @media screen and (max-width:1640px) and (min-width:1200px) {
-    .CompetitionContainerRW
-    .CompetitionWraperRW,
-    .RegistrationWraperRW {
-        width: 50%;
+    .CompetitionContainerRW {
+        width: 60%;
     }
-
 
 
 }
 /*TABLET LANDSCAPE*/
 @media screen and (max-width:1199px) and (min-width:990px) {
-    .CompetitionContainerRW
     .CompetitionWraperRW,
     .RegistrationWraperRW {
         width: 65%;
     }
 
+    .CompetitionContainerRW {
+        width: 80%;
+    }
 }
 /* TABLET */
 @media screen and (max-width:989px) and (min-width:576px) {
-    .CompetitionContainerRW
     .CompetitionWraperRW,
     .RegistrationWraperRW {
         width: 85%;
     }
-   
+
+    .PosterImgContainerRW {
+        align-self: center !important;
+        min-width:100%;
+    }
+
+    .CompetitionContainerRW {
+        width: 80%;
+    }
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
-    .CompetitionContainerRW
     .CompetitionWraperRW,
     .RegistrationWraperRW {
-        width: 75%;
+        width: 75% !important;
     }
 
+    .PosterImgContainerRW {
+        align-self: center !important;
+        min-width: 100%;
+    }
+
+    .CompetitionContainerRW {
+        width: 90% !important;
+    }
+
+
+
 }
 
-.CompetitionContainerRW {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
+
 
 .CompetitionCardRW {
     display: flex;
@@ -1434,4 +1468,5 @@ html.lenis {
     font-family: ' Sofia Sans', sans-serif;
     margin: 0;
     padding: 0 1rem;
+    overflow:hidden;
 }

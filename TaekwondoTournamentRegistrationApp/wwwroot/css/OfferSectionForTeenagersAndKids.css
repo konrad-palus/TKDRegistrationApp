@@ -126,9 +126,9 @@
     flex-direction: column;
 }
 
+
 .verticalOrientedCard {
     width: 70%;
-    height: 45vh;
     display: flex;
     flex-direction: row;
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
@@ -136,9 +136,6 @@
     align-items: center;
 }
 
-    .verticalOrientedCard > * {
-        flex: 1;
-    }
 
 .verticalTextContainer {
     width: 50%;
@@ -148,6 +145,7 @@
     justify-content: center;
     align-items: center;
     background-color: #161616;
+    padding: 2rem;
 }
 
 .verticalTextContainerBorderOSF {
@@ -159,7 +157,6 @@
 }
 
 .verticalTextContainer > h4 {
-    width: 80%;
     color: #F5F5F5;
 }
 
@@ -216,16 +213,6 @@
     background-size: cover;
 }
 
-.bottomSectionThirdPhoto {
-    background: url('../lib/ReworkLandingBottom/ZacietaWalka.png') no-repeat center 30%;
-    background-size: cover;
-}
-
-.bottomSectionFourthPhoto {
-    background: url('../lib/ReworkLandingBottom/OdprawaZawodnikow.png') no-repeat center 30%;
-    background-size: cover;
-
-}
 
 .bottomSectionFifthPhoto {
     background: url('../lib/ReworkLandingBottom/ZwyciezcyKonkurencji.png') no-repeat center 30%;
@@ -303,14 +290,54 @@
     height: 4rem;
 }
 
+.ClubHorizontalCardPhoto {
+    object-fit: cover;
+    background-size: cover;
+}
+
+.ClubVerticalCard {
+    width: 70%;
+    display: flex;
+    flex-direction: row;
+    filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
+}
 
 
+.ClubVerticalCardPhoto {
+    width: 50%;
+    min-height: 25rem;
+    height: auto;
+    object-fit: cover;
+    background-size: cover;
+    aspect-ratio: 18 / 9;
+}
+
+.ClubVerticalCardText {
+    width: 30%;
+    height: auto;
+    text-align: left;
+    display: flex;
+    justify-content: left;
+    background-color: #161616;
+    color: #F5F5F5;
+    word-break: break-word;
+    gap: 1rem;
+    flex-direction: column;
+    padding: 2rem 2rem 2rem 2rem;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.CampVerticalCardReversed {
+    flex-direction: row-reverse;
+}
+
+.ClubVerticalReverse {
+    flex-direction: row-reverse;
+}
 /* NOTEBOOK */
 @media screen and (max-width:1640px) and (min-width:1200px) {
-    .horizontalOrientedCardOSF,
-    .verticalOrientedCard,
-    .bottomTextOSF,
-    .horizontalOrientedCard {
+    .horizontalOrientedCardOSF, .verticalOrientedCard, .bottomTextOSF, .horizontalOrientedCard {
         width: 100%;
     }
 
@@ -324,6 +351,21 @@
 
     .redTrapezoid {
         right: 10%;
+    }
+
+    .horizontalOrientedCardOSF {
+        width: 100%;
+        max-width: 56rem;
+    }
+
+    .ClubVerticalCard {
+        width: 100%;
+        max-width: 56rem;
+    }
+
+    .horizontalOrientedCard {
+        width: 100%;
+        max-width: 56rem;
     }
 }
 /*TABLET LANDSCAPE*/
@@ -346,22 +388,27 @@
     .redTrapezoid {
         right: 10%;
     }
+
+    .ClubVerticalCard {
+        width: 100%;
+    }
 }
 /* TABLET */
 @media screen and (max-width:989px) and (min-width:576px) {
     .horizontalOrientedCardOSF,
-    .verticalOrientedCard,
     .bottomTextOSF,
     .horizontalOrientedCard {
         width: 100%;
-        max-height: 80vh;
     }
 
+    .verticalOrientedCard {
+        width: 100%;
+    }
     .Activities {
         width: 90%;
     }
 
-    .trapezoidalContainer {
+   /* .trapezoidalContainer {
         width: 75vw;
     }
 
@@ -369,7 +416,7 @@
         right: 8%;
         height: 6rem;
         width: 20rem;
-    }
+    }*/
 
     .verticalOrientedCard {
         flex-direction: column;
@@ -388,6 +435,68 @@
         line-height: calc(50 * 0.9px);
     }
 
+
+    .ClubVerticalCardPhoto {
+        all: unset;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        background-size: contain;
+    }
+
+    .ClubVerticalCard {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ClubVerticalCardText {
+        width: 100%;
+    }
+
+    
+    .verticalTextContainerBorderOSF {
+        border-right: none;
+        border-top: solid #F8C614 10px;
+        text-align: center;
+        background-color: #161616;
+        color: #F5F5F5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .reversedVerticalTextContainerBorderOSF {
+        border-left: none;
+        border-bottom: solid #F8C614 10px;
+        text-align: center;
+        background-color: #161616;
+        color: #F5F5F5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ClubVerticalCard {
+        display: flex;
+        flex-direction: column;
+    }
+
+
+    .trapezoidalContainer {
+        width: 75vw;
+        height: 40vh;
+    }
+
+    .redTrapezoid {
+        right: 28%;
+        height: 6rem;
+        width: 18rem;
+    }
+
+    .sectionHeaderWrap {
+        height: 30rem;
+        }
     .carouselOSF {
         height: 24rem;
     }
@@ -401,18 +510,19 @@
 /* MOBILE */
 @media screen and (max-width:575px) {
     .horizontalOrientedCardOSF,
-    .verticalOrientedCard,
     .bottomTextOSF,
     .horizontalOrientedCard {
         width: 100%;
-        max-height: 80vh;
     }
 
+    .verticalOrientedCard {
+        width: 100%;
+    }
     .Activities {
         width: 100%;
     }
 
-    .trapezoidalContainer {
+   /* .trapezoidalContainer {
         width: 86vw;
     }
 
@@ -420,7 +530,7 @@
         right: 2%;
         height: 6rem;
         width: 15rem;
-    }
+    }*/
 
     .KhandH2 {
         font-size: calc(36 * 0.8px) !important;
@@ -442,10 +552,104 @@
         width: 90%;
     }
 
-    .trapezoidalContainerRSC {
-        width: 80vw;
-        min-width: 28rem;
-        max-width: 32rem;
+
+
+    .ClubVerticalCardPhoto {
+        all: unset;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        background-size: contain;
+    }
+
+    .ClubVerticalCard {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .ClubVerticalCardText {
+        width: 100%;
+    }
+
+    .verticalTextContainerBorderOSF {
+        border-right: none;
+        border-bottom: solid #F8C614 10px;
+    }
+
+    .reversedVerticalTextContainerBorderOSF {
+        border-left: none;
+        border-bottom: solid #F8C614 10px;
+    }
+
+    .ClubVerticalCardPhoto {
+        object-fit: cover;
+        background-size: contain;
+        width: 100%;
+    }
+
+    .ClubVerticalCard {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ClubVerticalCardText {
+        width: 100%;
+    }
+
+
+    .verticalTextContainerBorderOSF {
+        border-right: none;
+        border-top: solid #F8C614 10px;
+        text-align: center;
+        background-color: #161616;
+        color: #F5F5F5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .reversedVerticalTextContainerBorderOSF {
+        border-left: none;
+        border-bottom: solid #F8C614 10px;
+        text-align: center;
+        background-color: #161616;
+        color: #F5F5F5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ClubVerticalCard {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .verticalTextContainerBorderOSF {
+        border: none;
+    }
+
+    .ClubVerticalReverse {
+        border-top: solid #F8C614 10px;
+    }
+
+    .trapezoidalContainer {
+        width: 75vw;
+        height: 40vh;
+    }
+
+    .redTrapezoid {
+        right: 15%;
+        height: 6rem;
+        width: 15rem;
+    }
+
+    .sectionHeaderWrap {
+        height: 23rem;
+    }
+
+    .trapezoidalsWrap {
+        height: 23rem;
     }
 
     .carouselOSF {

@@ -392,13 +392,22 @@
 
     .trapezoidalContainerRSC {
         width: 75vw;
+        height: 40vh;
     }
 
     .redTrapezoidRSC {
         right: 55%;
-        top: 10%;
+        top: 5%;
         height: 6rem;
         width: 15rem;
+    }
+
+    .sectionHeaderWrapRSC {
+        height: 28rem;
+    }
+
+    .trapezoidalsWrapRSC {
+        height: 28rem;
     }
 
 }
@@ -472,15 +481,22 @@
     }
 
     .trapezoidalContainerRSC {
-        width:80vw;
-        min-width: 28rem;
-        max-width: 32rem;
+        width: 75vw;
+        height: 40vh;
     }
 
     .redTrapezoidRSC {
-        right: 54%;
-        top: 10%;
+        right: 35%;
+        top: 1%;
         height: 6rem;
         width: 13rem;
+    }
+
+    .sectionHeaderWrapRSC {
+        height: 28rem;
+    }
+
+    .trapezoidalsWrapRSC {
+        height: 28rem;
     }
 }
