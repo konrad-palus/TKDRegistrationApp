@@ -17,21 +17,17 @@ input[type=number] {
     flex-wrap: wrap;
 }
 
-.CompetitionContainerRW {
-    width: 80%;
-    min-width: 25rem;
-}
+
+
 
 @media screen and (max-width:575px) {
-    .CompetitionContainerRW {
-        width: 80%;
-        max-width: 20rem !important;
-    }
+
 
     .PosterImgContainer {
         max-height: 40vh;
     }
 }
+
 
     .preview-thumbnail {
         width: 100%;

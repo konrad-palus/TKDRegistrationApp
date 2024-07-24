@@ -4,6 +4,7 @@
 @using TaekwondoTournamentRegistrationApp.Services.Static;
 @model RegistrationIndexPageViewModel
 
+
 <section class="CompetitionSectionRW" style="width:100%">
     <div class="CompetitionWraperRW">
         <h1 class="KhandH2" style="color:  #161616 !important; text-align:center;">
@@ -21,11 +22,11 @@
 
                                     @if (!string.IsNullOrEmpty(competition.CompetitionPosterUrl))
                                     {
-                                        <img class="PosterImgContainer" src="@competition.CompetitionPosterUrl" onload="checkImageRatio(this.parentNode)" />
+                                        <img class="PosterImgContainerRW" src="@competition.CompetitionPosterUrl"  />
                                     }
                                     else
                                     {
-                                        <img class="PosterImgContainer" src="/CompetitionPosters/@competition.CompetitionLocalPosterFile" onload="checkImageRatio(this.parentNode)" />
+                                        <img class="PosterImgContainerRW" src="/CompetitionPosters/@competition.CompetitionLocalPosterFile" />
                                     }
 
                                     <div class="DataWraper">
@@ -38,7 +39,8 @@
 
                                         <input type="hidden" value="@competition.CompetitionId" name="competitionId" />
 
-                                        @if (DateTime.Compare(competition.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
+                                        @if (DateTime.Compare(competition.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0
+                                       && DateTime.Compare(competition.CompetitionDate.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
                                         {
                                             <button type="submit" class="RegisterToCompetitionButton KhandParagraph" style="color:#C8102F; font-weight: 700">
                                                 ZAPISZ SIĘ
@@ -82,11 +84,11 @@
 
                                     @if (!string.IsNullOrEmpty(exam.ExamPosterUrl))
                                     {
-                                        <img class="PosterImgContainer" src="@exam.ExamPosterUrl" onload="checkImageRatio(this.parentNode)" />
+                                        <img class="PosterImgContainerRW" src="@exam.ExamPosterUrl" />
                                     }
                                     else
                                     {
-                                        <img class="PosterImgContainer" src="/CompetitionPosters/@exam.ExamLocalPosterFile" onload="checkImageRatio(this.parentNode)" />
+                                        <img class="PosterImgContainerRW" src="/CompetitionPosters/@exam.ExamLocalPosterFile" />
                                     }
 
                                     <div class="DataWraper">
@@ -98,7 +100,8 @@
 
                                         <input type="hidden" value="@exam.ExamId" name="examId" />
 
-                                        @if (DateTime.Compare(exam.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
+                                        @if (DateTime.Compare(exam.RegistrationDeadline.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0
+                                       && DateTime.Compare(exam.ExamDate.ToUniversalTime(), DateTime.Now.AddHours(1).ToUniversalTime()) > 0)
                                         {
                                             <button type="submit" class="RegisterToCompetitionButton KhandParagraph" style="color:#C8102F;  font-weight: 700;">
                                                 ZAPISZ SIĘ
@@ -172,7 +175,7 @@
         }
 
         function checkImageRatio(container) {
-            var img = container.querySelector('.PosterImgContainer');
+            var img = container.querySelector('.PosterImgContainerRW');
             if (img && img.naturalHeight > img.naturalWidth) {
                 container.style.alignItems = 'flex-start';
                 var wrapper = container.querySelector('.PosterAndDataWraper');
@@ -181,13 +184,16 @@
                     wrapper.style.flexDirection = 'row';
                     wrapper.style.alignItems = 'flex-start';
                 }
+
+                img.style.width = '48%';
+
             }
         }
 
         document.addEventListener('DOMContentLoaded', function () {
             var containers = document.querySelectorAll('.CompetitionCardInner');
             containers.forEach(function (container) {
-                var img = container.querySelector('.PosterImgContainer');
+                var img = container.querySelector('.PosterImgContainerRW');
                 if (img.complete) {
                     checkImageRatio(container);
                 } else {

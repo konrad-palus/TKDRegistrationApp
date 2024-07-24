@@ -115,11 +115,12 @@
 }
 
 .galleryLPR {
-    width: 70%;
+    width: 65%;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 3rem;
+    position: relative;
 }
 
 .galleryTextContainerLPR {
@@ -131,16 +132,6 @@
     gap: 1rem;
 }
 
-.sunIconLPR {
-    background: url('../lib/SummerCampPhotos/slonce.svg') no-repeat center center;
-    position: absolute;
-    top: -4rem;
-    left: -5rem;
-    background-size: contain;
-    width: 117px;
-    height: 117px;
-    z-index: -1;
-}
 
 .lowerCutoutWraplowerCutoutWrap {
     position: relative;
@@ -189,83 +180,65 @@
         opacity: 1;
     }
 
-.treeSvgLRPFirst {
+
+.sunIconLPR {
+    background: url('../lib/SummerCampPhotos/slonce.svg') no-repeat center center;
     position: absolute;
-    bottom: -2.6rem;
-    right: -1.15rem;
+    top: -4rem;
+    left: -5rem;
     background-size: contain;
-    width: 60px;
-    height: 60px;
-    z-index: 5;
-    background: url('../lib/SummerCampPhotos/pierwszaChoinga.svg') no-repeat center center;
+    width: 117px;
+    height: 117px;
+    z-index: -1;
+}
+
+.treeWraper {
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    width: 135px;
+    bottom: -20%;
+    left: 80%;
+    justify-content: center;
     transform: rotate(5deg);
 }
 
-.treeSvgLRPSecond {
-    position: absolute;
-    bottom: -3rem;
-    right: 2rem;
+.leftTreeWrap {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.rightTreeWrap {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.treeSvgLRPFirst {
     background-size: contain;
     width: 71px;
     height: 90px;
     z-index: 5;
     color: green;
     background: url('../lib/SummerCampPhotos/drugaChoinka.svg') no-repeat center center;
-    transform: rotate(5deg);
 }
 
-
-.lowerFirstLPRHeaderPart {
-    width: 100%;
-    height: 60vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+.treeSvgLRPSecond {
+    background-size: contain;
+    width: 60px;
+    height: 60px;
+    z-index: 5;
+    background: url('../lib/SummerCampPhotos/pierwszaChoinga.svg') no-repeat center center;
 }
-
-.marksmanWrapper {
-    position: absolute;
-    z-index: 2;
-    width: 100%;
-    height: 49.5vw;
-}
-
-.marksmanImage {
-    width: 80%;
-    height: 50vw;
-    position: absolute;
-}
-
-.lowerSecondLPRHeaderPart {
-    width: 100%;
-    height: 40vw;
-    background: url('../lib/SummerCampPhotos/ChlopiecZLukiemTlo.png') no-repeat center center;
-    background-size: cover;
-    z-index: 0;
-    position: relative;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-}
-
-
 
 .lowerThirdLPRHeaderPart {
-    width: 52%;
+    width: 44%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     text-align: left;
+    top: 15%;
     position: absolute;
-    right: 20%;
-    top: 10%;
-    z-index: 1;
-    color: #FFFFFF;
 }
 
 .lowerHeaderTextLPRFirst {
@@ -305,13 +278,77 @@
 }
 
 .verticalOrientedCardLPR {
-    width: 100% ;
-    min-width: 40rem ;
-    max-width: 60rem ;
+    width: 100%;
+    min-width: 40rem;
+    max-width: 60rem;
     min-height: 35vh;
     display: flex;
     flex-direction: row;
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
+}
+
+/* tt*/
+.CampVerticalCard {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
+}
+
+.CampVerticalCardPhoto {
+    width: 70%;
+    height: auto;
+    object-fit: cover;
+    background-size: cover;
+    aspect-ratio: 18 / 9;
+}
+
+.CampVerticalCardText {
+    width: 30%;
+    height: auto;
+    text-align: left;
+    display: flex;
+    justify-content: left;
+    background-color: #161616;
+    word-break: break-word;
+    gap: 1rem;
+    flex-direction: column;
+    padding: 2rem 2rem 2rem 2rem;
+    flex-grow: 1;
+}
+
+.CampVerticalCardReversed {
+    flex-direction: row-reverse;
+}
+
+.CampVerticalCardBorderGreen::before {
+    background: linear-gradient(to bottom, #95E03B, #2E6153);
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+}
+
+.CampVerticalCardBorderYellow::before {
+    background: linear-gradient(to bottom, #F47320, #FFF101);
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+}
+
+.CampVerticalCardBorderBlue::before {
+    background: linear-gradient(to bottom, #1BDDFC, #5227AB);
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 10px;
 }
 
 .reverseLPR {
@@ -416,34 +453,44 @@
     line-height: 26px;
     font-weight: 400;
 }
+
+
+.lowerFirstLPRHeaderPart {
+    width: 100%;
+    min-height: 60vh;
+    height: 65vw;
+    max-height: 55vw;
+    background: url('../lib/ReworkLandingBottom/MistralCutouts_ARCHER_BACK_GREEN.png') no-repeat center center;
+    background-size: cover;
+    position: relative;
+    z-index: 1;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.lowerSecondLPRHeaderPart {
+    background: url('../lib/ReworkLandingBottom/MistralCutouts_CAMP_ARCHER_FRONT.png') no-repeat center center;
+    background-size: cover;
+    width: 100%;
+    min-height: 60vh;
+    max-height: 55vw;
+    height: 100%;
+    position: absolute;
+    z-index: 10;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
 /* NOTEBOOK */
 @media screen and (max-width:1640px) and (min-width:1200px) {
-    .marksmanWrapper {
-        position: absolute;
-        z-index: 2;
-        width: 100%;
-        height: 49.5rem;
-    }
-
-    .marksmanImage {
-        width: 80%;
-        height: 51.2rem;
-        position: absolute;
-    }
-
-    .lowerSecondLPRHeaderPart {
-        width: 100%;
-        height: 42rem;
-        background-size: cover;
-        z-index: 0;
-        position: relative;
-        color: white;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-    }
-
     .BottomLPRSectionPart {
         display: flex;
         flex-direction: column;
@@ -476,53 +523,19 @@
 
 
     .galleryLPR {
-        width: 90%;
+        width: 80%;
     }
 
     .thirdLPRHeaderPart {
         width: 44%;
     }
+
+    .CampVerticalCardPhoto {
+        width: 60%;
+    }
 }
 /*TABLET LANDSCAPE*/
 @media screen and (max-width:1199px) and (min-width:990px) {
-    .lowerFirstLPRHeaderPart {
-        width: 100%;
-        height: 60rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-    }
-
-    .marksmanWrapper {
-        position: absolute;
-        z-index: 2;
-        width: 100%;
-        height: 38.8rem;
-        left: 50%;
-        transform: translateX(-50%);
-    }
-
-    .marksmanImage {
-        width: 70%;
-        height: 45.1rem;
-        position: absolute;
-    }
-
-    .lowerSecondLPRHeaderPart {
-        width: 100%;
-        height: 42rem;
-        background-size: cover;
-        z-index: 0;
-        position: relative;
-        color: white;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-    }
-
     .BottomLPRSectionPart {
         display: flex;
         flex-direction: column;
@@ -532,13 +545,6 @@
         align-items: center;
     }
 
-    .galleryLPR {
-        width: 80%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 2rem;
-    }
 
 
     .lowerHeaderTextLPRFirst {
@@ -576,53 +582,28 @@
         min-width: 40rem;
         max-width: 60rem
     }
+
+    .CampVerticalCard {
+        width: 70%;
+        min-width: 40rem;
+        max-width: 60rem
+    }
+
+    .BottomLPRSectionPart {
+        width: 100%;
+    }
+
+    .CampVerticalCardPhoto {
+        width: 60%;
+    }
+
+   
 }
 /* TABLET */
 @media screen and (max-width:989px) and (min-width:576px) {
-    .lowerFirstLPRHeaderPart {
-        width: 100%;
-        height: 60rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-    }
-
-    .marksmanWrapper {
-        position: absolute;
-        z-index: 2;
-        width: 100%;
-        height: 38.7rem;
-        left: 50%;
-        transform: translateX(-50%);
-    }
-
-    .marksmanImage {
-        width: 70%;
-        height: 45.1rem;
-        position: absolute;
-    }
-
-    .lowerSecondLPRHeaderPart {
-        width: 100%;
-        height: 42rem;
-        background-size: cover;
-        z-index: 0;
-        position: relative;
-        color: white;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
-    }
-
     .galleryLPR {
-        width: 70%;
-        display: flex;
+        width: 60%;
         flex-direction: column-reverse;
-        justify-content: center;
-        align-items: center;
         gap: 4rem;
     }
 
@@ -727,62 +708,102 @@
     }
 
     .lowerThirdLPRHeaderPart {
-        width: 55%;
+        min-width: 50%;
+        max-width: 60%;
+    }
+
+    .CampVerticalCard {
+        flex-direction: column;
+        align-content: center;
+        justify-content: center;
+
+    }
+
+    .sunIconLPR {
+        background: url('../lib/SummerCampPhotos/slonce.svg') no-repeat center center;
+        position: absolute;
+        bottom: -20% ;
+        right: -15% ;
+        background-size: contain;
+        width: 117px;
+        height: 117px;
+        z-index: -1;
+        top: unset;
+        left: unset;
+    }
+
+    .CampVerticalCardBorderGreen::before,
+    .CampVerticalCardBorderYellow::before,
+    .CampVerticalCardBorderBlue::before {
+        background: linear-gradient(to right, #95E03B, #2E6153);
+        content: '';
+        height: 0;
+        width: 0;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+
+    .CampVerticalCardBorderGreen::after,
+    .CampVerticalCardBorderYellow::after,
+    .CampVerticalCardBorderBlue::after {
+        background: linear-gradient(to right, #95E03B, #2E6153);
+        content: '';
+        height: 10px;
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+
+    .CampVerticalCardBorderYellow::after {
+        background: linear-gradient(to right, #F47320, #FFF101);
+    }
+
+    .CampVerticalCardBorderBlue::after {
+        background: linear-gradient(to right, #1BDDFC, #5227AB);
+    }
+
+    .CampVerticalCardPhoto {
+        width: 100% ;
+    }
+
+    .CampVerticalCardText {
+        width: 100%;
+    }
+
+    .treeWraper {
+        position: absolute;
+        display: flex;
+        flex-direction: row;
+        width: 135px;
+        height: 120px;
+        justify-content: center;
+        top: -20%;
+        left: -25%;
     }
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
-    .lowerFirstLPRHeaderPart {
-        width: 100%;
-        height: 60rem;
+    .treeWraper {
+        position: absolute;
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
+        width: 135px;
         justify-content: center;
-        align-items: center;
-        position: relative;
-    }
-
-    .marksmanWrapper {
-        position: absolute;
-        z-index: 2;
-        width: 100%;
-        height: 38.6rem;
-        left: 50%;
-        transform: translateX(-50%);
-    }
-
-    .marksmanImage {
-        width: 70%;
-        height: 45.1rem;
-        position: absolute;
-    }
-
-    .lowerSecondLPRHeaderPart {
-        width: 100%;
-        height: 42rem;
-        background-size: cover;
-        z-index: 0;
-        position: relative;
-        color: white;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: flex-start;
+        right: 0;
+        bottom:-12%;
     }
 
     .lowerThirdLPRHeaderPart {
         width: 90%;
-        top: 2rem;
-        left: 1.5rem;
     }
 
 
     .galleryLPR {
-        width: 100%;
+        width: 90%;
         display: flex;
         flex-direction: column-reverse;
-        justify-content: center;
-        align-items: center;
         gap: 4rem;
     }
 
@@ -903,5 +924,74 @@
         max-width: 26rem;
     }
 
-   
+    .CampVerticalCard {
+        flex-direction: column;
+        align-content: center;
+        justify-content: center;
+    }
+
+
+    .CampVerticalCardBorderGreen::before,
+    .CampVerticalCardBorderYellow::before,
+    .CampVerticalCardBorderBlue::before {
+        background: linear-gradient(to right, #95E03B, #2E6153);
+        content: '';
+        height: 0;
+        width: 0;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+
+    .CampVerticalCardBorderGreen::after,
+    .CampVerticalCardBorderYellow::after,
+    .CampVerticalCardBorderBlue::after {
+        background: linear-gradient(to right, #95E03B, #2E6153);
+        content: '';
+        height: 10px;
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+
+    .CampVerticalCardBorderYellow::after {
+        background: linear-gradient(to right, #F47320, #FFF101);
+    }
+
+    .CampVerticalCardBorderBlue::after {
+        background: linear-gradient(to right, #1BDDFC, #5227AB);
+    }
+
+    .CampVerticalCardPhoto {
+        width: 100%;
+    }
+
+    .CampVerticalCardText {
+        width: 100%;
+    }
+
+      .treeWraper {
+        position: absolute;
+        display: flex;
+        flex-direction: row;
+        width: 135px;
+        height: 120px;
+        justify-content: center;
+        top: -20%;
+        left: -25%;
+    }
+
+    .sunIconLPR {
+        background: url('../lib/SummerCampPhotos/slonce.svg') no-repeat center center;
+        position: absolute;
+        bottom: -20%;
+        right: -15%;
+        background-size: contain;
+        width: 117px;
+        height: 117px;
+        z-index: -1;
+        top: unset;
+        left: unset;
+    }
 }
