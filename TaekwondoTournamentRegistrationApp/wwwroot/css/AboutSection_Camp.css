@@ -106,6 +106,7 @@
     min-height: max-content;
     box-shadow: 0px 4px 6px rgba(10,10,10, 0.3);
     background-color: white;
+    overflow-x:clip;
 }
 .PhotoCameraIcon {
     position: absolute;
