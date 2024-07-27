@@ -72,7 +72,7 @@
             {
                 foreach (var eventItem in eventModelList)
                 {
-                    <div class="CompetitionCardRW">
+                    <div class="CompetitionCardRW MistralCmsCard">
                         <form class="OpenRegistrationPageForm" asp-action="@(eventItem.CompetitionId.HasValue ? registerActionName : examRegisterActionName)" asp-controller="Registration" asp-route-id="@(eventItem.CompetitionId.HasValue ? eventItem.CompetitionId : eventItem.ExamId)" method="get">
                             <div class="CompetitionCardInner">
                                 <div class="PosterAndDataWraper">
