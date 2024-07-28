@@ -1,7 +1,6 @@
 ﻿.trapezoidalContainer {
-    width: 60vw;
+    width: 85vw;
     height: 100%;
-    overflow: visible;
     transform: skewX(-20deg);
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
     overflow: hidden;
@@ -14,8 +13,8 @@
         position: absolute;
         top: 0;
         left: 0;
-        width: 100%;
-        height: 100%;
+        width: 85vw;
+        height: 50vh;
         background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/ZawodniczkiNaOdprawie.png') no-repeat center 30%;
         background-size: cover;
         transform: skewX(20deg);
@@ -40,7 +39,7 @@
 .redTrapezoid {
     position: absolute;
     top: -5%;
-    right: 38%;
+    right: 15vw;
     width: 30rem;
     height: 9rem;
     background-color: #C8102F;
@@ -345,14 +344,43 @@
         width: 55%;
     }
 
-    .trapezoidalContainer {
-        width: 80vw;
-    }
-
     .redTrapezoid {
-        right: 10%;
+        position: absolute;
+        top: -5%;
+        right: 15vw;
+        width: 30rem;
+        height: 9rem;
+        background-color: #C8102F;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+        transform: skewX(-20deg);
     }
 
+    .trapezoidalContainer {
+        width: 85vw;
+        height: 100%;
+        transform: skewX(-20deg);
+        filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
+        overflow: hidden;
+        position: absolute;
+        left: -8rem;
+    }
+
+        .trapezoidalContainer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 85vw;
+            height: 50vh;
+            background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/ZawodniczkiNaOdprawie.png') no-repeat center 30%;
+            background-size: cover;
+            transform: skewX(20deg);
+            transform-origin: top left;
+        }
     .horizontalOrientedCardOSF {
         width: 100%;
         max-width: 56rem;
@@ -381,13 +409,43 @@
         width: 60%;
     }
 
-    .trapezoidalContainer {
-        width: 80vw;
+    .redTrapezoid {
+        position: absolute;
+        top: -5%;
+        right: 15vw;
+        width: 30rem;
+        height: 9rem;
+        background-color: #C8102F;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+        transform: skewX(-20deg);
     }
 
-    .redTrapezoid {
-        right: 10%;
+    .trapezoidalContainer {
+        width: 85vw;
+        height: 100%;
+        transform: skewX(-20deg);
+        filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
+        overflow: hidden;
+        position: absolute;
+        left: -8rem;
     }
+
+        .trapezoidalContainer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 85vw;
+            height: 50vh;
+            background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/ZawodniczkiNaOdprawie.png') no-repeat center 30%;
+            background-size: cover;
+            transform: skewX(20deg);
+            transform-origin: top left;
+        }
 
     .ClubVerticalCard {
         width: 100%;
@@ -408,16 +466,6 @@
         width: 90%;
     }
 
-   /* .trapezoidalContainer {
-        width: 75vw;
-    }
-
-    .redTrapezoid {
-        right: 8%;
-        height: 6rem;
-        width: 20rem;
-    }*/
-
     .verticalOrientedCard {
         flex-direction: column;
     }
@@ -434,7 +482,6 @@
         font-size: calc(36 * 0.9px) !important;
         line-height: calc(50 * 0.9px);
     }
-
 
     .ClubVerticalCardPhoto {
         all: unset;
@@ -453,7 +500,6 @@
     .ClubVerticalCardText {
         width: 100%;
     }
-
     
     .verticalTextContainerBorderOSF {
         border-right: none;
@@ -482,18 +528,6 @@
         flex-direction: column;
     }
 
-
-    .trapezoidalContainer {
-        width: 75vw;
-        height: 40vh;
-    }
-
-    .redTrapezoid {
-        right: 28%;
-        height: 6rem;
-        width: 18rem;
-    }
-
     .sectionHeaderWrap {
         height: 30rem;
         }
@@ -506,6 +540,44 @@
     .carouselOSF img {
         width: 40em;
     }
+
+    .redTrapezoid {
+        position: absolute;
+        top: -5%;
+        right: 10vw;
+        width: 18rem;
+        height: 8rem;
+        background-color: #C8102F;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+        transform: skewX(-20deg);
+    }
+
+    .trapezoidalContainer {
+        width: 95vw;
+        height: 80%;
+        transform: skewX(-20deg);
+        filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
+        overflow: hidden;
+        position: absolute;
+        left: -8rem;
+    }
+
+        .trapezoidalContainer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 95vw;
+            height: 38vh ;
+            background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/ZawodniczkiNaOdprawie.png') no-repeat center 30%;
+            background-size: cover;
+            transform: skewX(20deg);
+            transform-origin: top left;
+        }
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
@@ -518,19 +590,10 @@
     .verticalOrientedCard {
         width: 100%;
     }
+
     .Activities {
         width: 100%;
     }
-
-   /* .trapezoidalContainer {
-        width: 86vw;
-    }
-
-    .redTrapezoid {
-        right: 2%;
-        height: 6rem;
-        width: 15rem;
-    }*/
 
     .KhandH2 {
         font-size: calc(36 * 0.8px) !important;
@@ -551,8 +614,6 @@
     .contentColumn {
         width: 90%;
     }
-
-
 
     .ClubVerticalCardPhoto {
         all: unset;
@@ -633,25 +694,6 @@
         border-top: solid #F8C614 10px;
     }
 
-    .trapezoidalContainer {
-        width: 75vw;
-        height: 40vh;
-    }
-
-    .redTrapezoid {
-        right: 15%;
-        height: 6rem;
-        width: 15rem;
-    }
-
-    .sectionHeaderWrap {
-        height: 23rem;
-    }
-
-    .trapezoidalsWrap {
-        height: 23rem;
-    }
-
     .carouselOSF {
         height: 20rem;
     }
@@ -661,4 +703,42 @@
     .carouselOSF img {
         width: 30em;
     }
+
+    .redTrapezoid {
+        position: absolute;
+        top: -5%;
+        right: 4vw;
+        width: 16rem;
+        height: 8rem;
+        background-color: #C8102F;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+        transform: skewX(-20deg);
+    }
+
+    .trapezoidalContainer {
+        width: 100vw;
+        height: 80%;
+        transform: skewX(-20deg);
+        filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
+        overflow: hidden;
+        position: absolute;
+        left: -8rem;
+    }
+
+        .trapezoidalContainer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 50vh;
+            background: linear-gradient(to left, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/ZawodniczkiNaOdprawie.png') no-repeat center 30%;
+            background-size: cover;
+            transform: skewX(20deg);
+            transform-origin: top left;
+        }
 }

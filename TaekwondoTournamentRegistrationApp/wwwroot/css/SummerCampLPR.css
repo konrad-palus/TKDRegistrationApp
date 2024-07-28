@@ -842,11 +842,11 @@
 /* MOBILE */
 @media screen and (max-width:575px) {
     .lowerSecondLPRHeaderPart {
-        background: url('../lib/ReworkLandingBottom/MistralCutouts_CAMP_ARCHER_FRONT.png') no-repeat -10rem 2.2vh;
+        background: url('../lib/ReworkLandingBottom/MistralCutouts_CAMP_ARCHER_FRONT.png') no-repeat -10rem 3vh;
         background-size: cover;
         width: 100%;
-        min-height: 54vh;
-        height: 45vw;
+        min-height: 52vh;
+        height: 40vw;
         max-height: 38vw;
     }
 
