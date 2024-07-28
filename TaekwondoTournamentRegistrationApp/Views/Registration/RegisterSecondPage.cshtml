@@ -70,11 +70,6 @@
             <span asp-validation-for="ClubName" class="text-danger"></span>
         </div>
         <div class="form-group mt-2">
-            <label asp-for="Age" class="control-label"></label>
-            <input disabled asp-for="Age" onkeydown="return event.keyCode !== 69" class="form-disabled" type="number">
-            <span asp-validation-for="Age" class="text-danger"></span>
-        </div>
-        <div class="form-group mt-2">
             <label asp-for="Weight" class="control-label"></label>
             <input disabled asp-for="Weight" onkeydown="return event.keyCode !== 69" class="form-disabled" type="number">
             <span asp-validation-for="Weight" class="text-danger"></span>
@@ -143,6 +138,7 @@
             </div>
         }
 
+        <label asp-for="Age" class="control-label"></label>
         <input type="hidden" asp-for="CompetitionId" class="form-control" value="@Model.CompetitionId" />
         <input type="hidden" asp-for="CompetitionType" class="form-control" value="@Model.CompetitionType" />
         <input type="hidden" asp-for="CompetitionName" class="form-control" value="@Model.CompetitionName" />
