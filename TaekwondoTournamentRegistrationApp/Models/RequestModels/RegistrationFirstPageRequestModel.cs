@@ -35,10 +35,6 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
         [Range(50, 250, ErrorMessage = "Wzrost musi mieścić się w zakresie między 50cm a 250cm")]
         [DisplayName("Wzrost(cm)")]
         public int Height { get; set; }
-
-        [Required(ErrorMessage = "Pole Wiek musi być wypełnione.")]
-        [DisplayName("Wiek")]
-        [Range(1, 100, ErrorMessage = "Wiek musi mieścić się w zakresie między 1 a 100")]
         public int Age { get; set; }
         [DisplayName("Nazwa Klubu")]
         public string ClubName { get; set; } = string.Empty;

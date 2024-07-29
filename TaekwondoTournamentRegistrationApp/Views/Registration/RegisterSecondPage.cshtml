@@ -1,6 +1,6 @@
 ﻿@using TKDRegistrationApp.Models.RequestModels;
 @model RegistrationRequestModel
-<div class="RegistrationWraperRW">
+<div class="RegistrationWraperRW MistralCmsCard">
     <h2 class="KhandH2 MistralBlack TitleCenterRW" style="margin: 3rem 0rem;">
         ZAPISZ SIĘ NA ZAWODY
     </h2>
@@ -68,11 +68,6 @@
             <label asp-for="ClubName" class="control-label"></label>
             <input disabled asp-for="ClubName" class="form-disabled" />
             <span asp-validation-for="ClubName" class="text-danger"></span>
-        </div>
-        <div class="form-group mt-2">
-            <label asp-for="Age" class="control-label"></label>
-            <input disabled asp-for="Age" onkeydown="return event.keyCode !== 69" class="form-disabled" type="number">
-            <span asp-validation-for="Age" class="text-danger"></span>
         </div>
         <div class="form-group mt-2">
             <label asp-for="Weight" class="control-label"></label>
@@ -143,6 +138,7 @@
             </div>
         }
 
+        <label asp-for="Age" class="control-label"></label>
         <input type="hidden" asp-for="CompetitionId" class="form-control" value="@Model.CompetitionId" />
         <input type="hidden" asp-for="CompetitionType" class="form-control" value="@Model.CompetitionType" />
         <input type="hidden" asp-for="CompetitionName" class="form-control" value="@Model.CompetitionName" />
