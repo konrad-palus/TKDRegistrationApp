@@ -843,7 +843,7 @@
 /* MOBILE */
 @media screen and (max-width:575px) {
     .lowerSecondLPRHeaderPart {
-        background: url('../lib/ReworkLandingBottom/MistralCutouts_CAMP_ARCHER_FRONT.png') no-repeat -10rem 3vh;
+        background: url('../lib/ReworkLandingBottom/MistralCutouts_CAMP_ARCHER_FRONT.png') no-repeat -2rem 3vh;
         background-size: cover;
         width: 100%;
         min-height: 52vh;
