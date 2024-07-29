@@ -562,7 +562,6 @@ body {
     justify-content: center;
     gap: 2rem;
     width: 100%;
-    margin-bottom: 2rem;
 }
 
 .TitleCenterRW {
@@ -1423,7 +1422,7 @@ html.lenis {
 @media screen and (max-width:575px) {
     .CompetitionWraperRW,
     .RegistrationWraperRW {
-        width: 75% !important;
+        width: 90% !important;
     }
 
     .PosterImgContainerRW {
@@ -1432,11 +1431,8 @@ html.lenis {
     }
 
     .CompetitionContainerRW {
-        width: 90% !important;
+        width: 100% !important;
     }
-
-
-
 }
 
 
