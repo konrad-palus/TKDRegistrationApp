@@ -308,7 +308,6 @@ body {
     align-items: flex-start;
     justify-items: center;
     overflow: clip;
-    border-radius: 0.6rem;
 }
 
 .CompetitionManageViewCard {

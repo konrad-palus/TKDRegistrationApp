@@ -6,9 +6,6 @@
     smooth: true,
     mouseMultiplier: 1,
     smoothWheel:true,
-    smoothTouch: true,
-    touchMultiplier: 1.5,
-    infinite: false,
   })
   function raf(time) {
       lenis.raf(time)
@@ -266,11 +263,16 @@ ArriveBottoms.forEach((object, i) => {
       }, 2*index);
     })
 
-// Fix mobile version
+
+        // Fix mobile version
 ScrollTrigger.observe({
-    trigger: 'body',
-    type: "touch,pointer", 
+trigger: 'body',
+    type: "touch,pointer", // comma-delimited list of what to listen for ("wheel,touch,scroll,pointer")
     onUp: () => { ScrollTrigger.update(); },
 });
-
+function raf(time) {
+    lenis.raf(time)
+    requestAnimationFrame(raf)
+}
+  requestAnimationFrame(raf)
 
