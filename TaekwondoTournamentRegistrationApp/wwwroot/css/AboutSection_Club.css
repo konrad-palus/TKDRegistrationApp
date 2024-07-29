@@ -1,13 +1,14 @@
 ﻿/*UTILITY - GLOBAL*/
 
-.Section{
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
-    margin-bottom:12vh;
+.Section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 12vh;
 }
+
 .Container {
     width: 70%;
     margin: 0 auto;
@@ -21,7 +22,7 @@
 @media screen and (max-width:989px) and (min-width:576px) {
     .Container {
         width: 80%;
-    }   
+    }
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
@@ -51,29 +52,33 @@
 }
 
 .AboutClubTitle {
-    font-size:6vh;
+    font-size: 6vh;
     font-kerning: none;
 }
+
 .AboutClubTitleSuperLarge {
-    font-weight:500;
+    font-weight: 500;
     font-size: 18vh;
-    line-height:18vh;
+    line-height: 18vh;
 }
+
 .AboutClubHeroCutoutContainer {
     width: 100%;
     min-height: 65vh;
     /*max-height: 80vh;*/
     text-align: center;
-    margin-top:-7vw;
+    margin-top: -7vw;
     color: white;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     justify-content: flex-end;
 }
+
 .AboutClubHeroCutoutImage {
-    width:100%;
+    width: 100%;
 }
+
 .AboutClubHeroCutoutTextBox {
     padding: 1.6rem;
     display: grid;
@@ -94,15 +99,17 @@
     justify-content: center;
     gap: 1rem;
 }
+
 .ClubInfoColumn {
     width: 100%;
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
     align-items: center;
     justify-content: flex-start;
     gap: 3rem;
-    text-align:center;
+    text-align: center;
 }
+
 .ClubInfoIconsHolder {
     position: relative;
     min-height: 8rem;
@@ -110,6 +117,7 @@
     max-width: 8rem;
     max-height: 8rem;
 }
+
 .ClubInfoShortIcon {
     position: absolute;
     top: calc(50% - 4rem);
@@ -119,15 +127,17 @@
     max-width: 8rem;
     max-height: 8rem;
 }
+
 .OfferClassesGallery {
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-items:center;
-    justify-content:flex-start;
+    align-items: center;
+    justify-content: flex-start;
     gap: 2rem;
-    margin:8rem 0rem;
+    margin: 8rem 0rem;
 }
+
 .OfferClassesGalleryRow {
     width: 100%;
     display: flex;
@@ -136,6 +146,7 @@
     justify-content: space-between;
     gap: 2rem;
 }
+
 .OfferExampleLabel {
     transform: skew(-20deg);
     padding: 0.4rem 1.2rem;
@@ -150,25 +161,27 @@
     left: -0.6rem;
     box-shadow: 0px 6px 6px rgba(10,10,10, 0.1);
 }
-.OfferExampleLabel p {
-    transform: skew(20deg);
-    margin:0;
-    font-weight:600;
-}
+
+    .OfferExampleLabel p {
+        transform: skew(20deg);
+        margin: 0;
+        font-weight: 600;
+    }
+
 .OfferedClassesExampleSmall {
-    position:relative;
-    width:100%;
-    aspect-ratio:16/9;
-    background-position:center;
-    background-size:cover;
-    background-repeat:no-repeat;
-    box-shadow:0px 10px 10px rgba(10,10,10, 0.1);
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: 0px 10px 10px rgba(10,10,10, 0.1);
 }
 
 .OfferedClassesExampleLarge {
     position: relative;
     width: 100%;
-    max-height:18rem;
+    max-height: 18rem;
     aspect-ratio: 16/9;
     background-position: center;
     background-size: cover;
@@ -179,8 +192,8 @@
 /*COACHES CARDS*/
 
 .trapezoidalContainerRSC {
-    width: 85vw;
-    height: 100%;
+    width: 78vw;
+    height: 50vh;
     transform: skewX(20deg);
     filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.5));
     overflow: hidden;
@@ -193,7 +206,7 @@
         position: absolute;
         top: 0;
         left: 0;
-        width: 85vw;
+        width: 78vw;
         height: 50vh;
         background: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .1) 40%), url('../lib/ReworkLandingBottom/TrenerMotywujeZawodniczke.png') no-repeat center 15%;
         background-size: cover;
@@ -203,7 +216,6 @@
 
 .trapezoidalsWrapRSC {
     width: 100%;
-    height: 85%;
     display: flex;
     position: relative;
     align-items: center;
@@ -211,8 +223,8 @@
 
 .redTrapezoidRSC {
     position: absolute;
-    top: -5%;
-    left: 15vw;
+    top: -28vh;
+    left: 22vw;
     width: 30rem;
     height: 9rem;
     background-color: #C8102F;
@@ -243,14 +255,15 @@
     align-items: center;
 }
 
-.CoachBusinessCard{
-    min-width:40rem;
-    max-width:70%;
-    width:70%;
-    display:flex;
-    flex-direction:row;
-    background:#161616;
+.CoachBusinessCard {
+    min-width: 40rem;
+    max-width: 70%;
+    width: 70%;
+    display: flex;
+    flex-direction: row;
+    background: #161616;
 }
+
 .CoachCardPhotoPart {
     background: linear-gradient(110deg, rgb(61, 61, 61) 0%, rgb(36, 36, 36)45%, #161616 45%, #161616 100%);
     padding: 1.8rem 0rem;
@@ -259,11 +272,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    width:100%;
+    width: 100%;
 }
+
 .CoachCardPhotoPartReversedBG {
     background: linear-gradient(250deg, rgb(61, 61, 61) 0%, rgb(36, 36, 36)45%, #161616 45%, #161616 100%);
 }
+
 .CoachCardCoachPhoto {
     width: 20vw;
     min-width: 12rem;
@@ -278,38 +293,57 @@
     transform: skew(-20deg);
     padding: 0.6rem 1.6rem;
     text-align: center;
-    width:100%;
-    max-width:80%;
+    width: 100%;
+    max-width: 80%;
 }
-.CoachCardNameLabel h4 {
-    transform: skew(20deg);
-    line-height: 30px;
-    color: white;
-    filter: drop-shadow(1px 1px 2px rgba(10, 10, 10, 0.95));
-}
-.CoachCardNameLabel p {
-    transform: skew(20deg);
-}
+
+    .CoachCardNameLabel h4 {
+        transform: skew(20deg);
+        line-height: 30px;
+        color: white;
+        filter: drop-shadow(1px 1px 2px rgba(10, 10, 10, 0.95));
+    }
+
+    .CoachCardNameLabel p {
+        transform: skew(20deg);
+    }
+
 .CoachCardInfoPart {
     width: 100%;
     padding: 3rem;
     color: rgb(235, 235, 235) !important;
     width: 100%;
 }
-.CoachCardInfoPart h4 {
-    font-weight: 600;
-    font-size:26px;
-    line-height:32px;
-}
+
+    .CoachCardInfoPart h4 {
+        font-weight: 600;
+        font-size: 26px;
+        line-height: 32px;
+    }
 
 /* NOTEBOOK */
 @media screen and (max-width:1640px) and (min-width:1200px) {
     .ClubInfoShort {
         max-width: 80%;
     }
+
     .CoachBusinessCard {
         max-width: 56rem;
         width: 100%;
+    }
+
+
+    .trapezoidalContainerRSC {
+        width: 82vw;
+    }
+
+        .trapezoidalContainerRSC::before {
+            width: 82vw;
+        }
+
+    .redTrapezoidRSC {
+        left: 19vw;
+        width: 24rem;
     }
 }
 /*TABLET LANDSCAPE*/
@@ -317,17 +351,37 @@
     .ClubInfoShort {
         max-width: 100%;
     }
+
     .CoachBusinessCard {
         max-width: 100%;
         width: 100%;
     }
+
     .CoachCardCoachPhoto {
         min-width: 16rem;
         max-width: 22rem;
     }
+
+
+
+    .trapezoidalContainerRSC {
+        width: 85vw;
+    }
+
+        .trapezoidalContainerRSC::before {
+            width: 85vw;
+        }
+
+    .redTrapezoidRSC {
+        left: 16vw;
+        width: 24rem;
+    }
 }
+
+
 /* TABLET */
 @media screen and (max-width:989px) and (min-width:576px) {
+
 
     .AboutClubTitle {
         font-size: 3rem;
@@ -346,12 +400,14 @@
     .ClubInfoShort {
         max-width: 100%;
     }
+
     .ClubInfoIconsHolder {
         min-height: 7rem;
         min-width: 7rem;
         max-width: 7rem;
         max-height: 7rem;
     }
+
     .ClubInfoShortIcon {
         min-height: 7rem;
         min-width: 7rem;
@@ -366,28 +422,35 @@
         flex-direction: column !important;
         min-width: 70vw;
     }
+
     .CoachCardCoachPhoto {
         min-width: 16rem;
         max-width: 22rem;
     }
-    .CoachCardNameLabel{
-        max-width:max-content;
-        padding:0.4rem 3rem;
-    }
-
-    .redTrapezoidRSC {
-        left: 4vw;
-        width: 16rem;
-        height: 5rem;
-    }
 
     .trapezoidalContainerRSC {
-        width: 95vw;
+        width: 85vw;
+        height: 40vh;
     }
-    .trapezoidalContainerRSC::before {
-        height: 50vh;
-        width: 95vw;
+
+        .trapezoidalContainerRSC::before {
+            width: 85vw;
+            height: 40vh;
+        }
+
+    .redTrapezoidRSC {
+        top: -22vh;
+        left: 18vw;
+        width: 16rem;
+        height: 6rem;
     }
+
+    .CoachCardNameLabel {
+        max-width: max-content;
+        padding: 0.4rem 3rem;
+    }
+
+  
 }
 /* MOBILE */
 @media screen and (max-width:575px) {
@@ -396,26 +459,30 @@
         height: 30vw;
         min-height: 40vh;
         max-height: 70vh;
-       
     }
+
     .AboutClubTitle {
         font-size: 1.6rem;
-        line-height:2rem;
+        line-height: 2rem;
     }
+
     .AboutClubTitleSuperLarge {
         font-weight: 500;
         font-size: 5rem;
-        line-height:5rem;
+        line-height: 5rem;
     }
+
     .AboutClubHeroCutoutContainer {
         min-height: 35vh;
         margin-top: -18vw;
     }
+
     .ClubInfoShort {
         max-width: 80%;
-        flex-direction:column;
-        gap:5rem;
+        flex-direction: column;
+        gap: 5rem;
     }
+
     .ClubInfoIconsHolder {
         min-height: 6rem;
         min-width: 6rem;
@@ -431,6 +498,7 @@
         top: calc(50% - 3rem);
         left: calc(50% - 3rem);
     }
+
     .OfferClassesGalleryRow {
         width: 100%;
         display: flex;
@@ -442,34 +510,39 @@
 
     .CoachBusinessCard {
         max-width: 100%;
-        width:100%;
+        width: 100%;
         flex-direction: column !important;
         min-width: 70vw;
     }
+
     .CoachCardCoachPhoto {
         min-width: 14rem;
         max-width: 18rem;
     }
+
     .CoachCardNameLabel {
         max-width: max-content;
         padding: 2vw 10vw;
     }
+
     .CoachCardInfoPart {
-        padding:1.6rem;
+        padding: 1.6rem;
     }
 
     .trapezoidalContainerRSC {
-        height: 80%;
-        width: 90vw;
-    }
-    .redTrapezoidRSC {
-        left: 12vw;
-        width: 16rem;
-        height: 5rem;
-        top: 5%;
+        width: 105vw;
+        height: 40vh;
     }
 
-    .trapezoidalContainerRSC::before {
-        height: 50vh;
+        .trapezoidalContainerRSC::before {
+            width: 105vw;
+            height: 40vh;
+        }
+
+    .redTrapezoidRSC {
+        top: -22vh;
+        left: 3vw;
+        width: 14rem;
+        height: 6rem;
     }
 }
