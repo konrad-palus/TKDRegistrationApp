@@ -61,7 +61,7 @@
                 });
     }
 
-    eventModelList = eventModelList.OrderBy(e => e.RegistrationDeadline).ThenBy(e => e.Date).ToList();
+    eventModelList = eventModelList.OrderByDescending(e => e.RegistrationDeadline).ThenByDescending(e => e.Date).ToList();
 }
 
 <section class="CompetitionSectionRW" style="width:100%">
