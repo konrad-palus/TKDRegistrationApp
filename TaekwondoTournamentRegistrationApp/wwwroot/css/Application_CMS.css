@@ -27,7 +27,6 @@
     max-width:30rem;
     min-height: 60vh;
     max-height: 80vh;
-    height: 40vw;
     padding: 2rem;
     display: flex;
     -ms-flex-direction: column;
@@ -102,5 +101,10 @@
         justify-content: space-between;
         gap: 0.6rem;
         flex-direction: column;
+    }
+    .LoginAdminForm {
+        min-width:12rem !important;
+        width:100% !important;
+        max-height:fit-content !important;
     }
 }
