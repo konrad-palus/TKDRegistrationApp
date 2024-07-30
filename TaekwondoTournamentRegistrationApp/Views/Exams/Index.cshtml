@@ -20,7 +20,7 @@
             <h1 class="KhandH2 text-center">
                 DODANE EGZAMINY
             </h1>
-            @foreach(var item in Model)
+            @foreach (var item in Model.OrderByDescending(x => x.Id))
             {
                 <div class="MistralCmsCard">
                     <div class="CompetitionTitleBlock">
