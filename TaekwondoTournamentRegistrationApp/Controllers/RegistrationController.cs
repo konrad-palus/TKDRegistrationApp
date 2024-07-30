@@ -102,6 +102,8 @@ namespace TKDRegistrationApp.Controllers
         [HttpPost]
         public IActionResult ExamRegister(ExamRegistrationRequestModel model)
         {
+            ValidateExamBeltChoice(model);
+
             if (ModelState.IsValid && model.RegistrationDeadline > DateTime.Now.AddHours(1))
             {
                 ViewBag.ExamId = model.ExamId;
@@ -144,8 +146,22 @@ namespace TKDRegistrationApp.Controllers
                     });
                 }
             }
-            ViewBag.Message = "Upewnij się, że wszystkie pola formularza są wypełnione poprawnie.";
-            return View("ExamRegisterSecondPage", model);
+            else
+            {
+                if (model.Age >= 13)
+                {
+                    var selectListValues = Enum.GetValues<UczniowskieSeniorskieOd13RokuŻycia>().ToList().ConvertAll(x => x.GetDisplayName());
+                    model.BeltLevelsSelectList = new SelectList(selectListValues, null);
+                }
+                else
+                {
+                    var selectListValues = Enum.GetValues<UczniowskieMłodzieżowe>().ToList().ConvertAll(x => x.GetDisplayName());
+                    model.BeltLevelsSelectList = new SelectList(selectListValues, null);
+                }
+                ViewBag.Message = "Upewnij się, że wszystkie pola formularza są wypełnione poprawnie.";
+                return View("ExamRegisterSecondPage", model);
+            }
+           
         }
 
         // COMPETITIONS
@@ -403,6 +419,20 @@ namespace TKDRegistrationApp.Controllers
         public IActionResult ViewRodoRegulations()
         {
             return View("RODO", new RODOViewModel());
+        }
+
+        private void ValidateExamBeltChoice(ExamRegistrationRequestModel model)
+        {
+            const string noLevel = "Brak stopnia";
+
+            if(model.TargetedBeltLevel == noLevel)
+            {
+                ModelState.AddModelError(nameof(model.TargetedBeltLevel), "Stopień egzaminu musi być wybrany.");
+            }
+            else if(model.CurrentBeltLevel == noLevel)
+            {
+                ModelState.AddModelError(nameof(model.CurrentBeltLevel), "Obecny stopień musi być wybrany.");
+            }
         }
     }
 }
