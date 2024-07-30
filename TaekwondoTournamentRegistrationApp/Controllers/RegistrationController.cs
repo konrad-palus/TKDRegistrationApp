@@ -305,9 +305,7 @@ namespace TKDRegistrationApp.Controllers
 
                 foreach (var category in requestModel.Categories)
                 {
-                    int categoryId;
-
-                    if (int.TryParse(category, out categoryId))
+                    if (int.TryParse(category, out int categoryId))
                     {
                         bool isAlreadyRegistered = _context.Registrations
                             .Where(x => x.CompetitionId == requestModel.CompetitionId)
@@ -400,7 +398,7 @@ namespace TKDRegistrationApp.Controllers
                         IsPositive = false,
                         Message = $"<p style\"margin: 3rem 0\" class\"KhandFont MistralBlack\">Błąd podczas zapisów na turniej: <br><br> {_context.Competitions.Find(requestModel.CompetitionId)!.CompetitionName}." +
                         $"<br><hr /> </p><p class=\"KhandFont MistralBlack\" style\"font-size:0.8rem;font-weight:400;\"><br>Rejestracja została pominięta w kategoriach :<br><strong><br>" +
-                        $"{string.Join("<br>", failedRegistrationCategoryNames)}</strong><br> <br> ponieważ {requestModel.FirstName} {requestModel.LastName} został już zgłoszony w tych kategoriach.<br>"
+                        $"{string.Join("<br>", failedRegistrationCategoryNames)}</strong><br> <br> ponieważ {requestModel.FirstName} {requestModel.LastName} posiada już zgłoszenia w tych kategoriach.<br>"
                     });
                 }
                 else
@@ -425,11 +423,7 @@ namespace TKDRegistrationApp.Controllers
         {
             const string noLevel = "Brak stopnia";
 
-            if(model.TargetedBeltLevel == noLevel)
-            {
-                ModelState.AddModelError(nameof(model.TargetedBeltLevel), "Stopień egzaminu musi być wybrany.");
-            }
-            else if(model.CurrentBeltLevel == noLevel)
+            if(model.CurrentBeltLevel == noLevel)
             {
                 ModelState.AddModelError(nameof(model.CurrentBeltLevel), "Obecny stopień musi być wybrany.");
             }
