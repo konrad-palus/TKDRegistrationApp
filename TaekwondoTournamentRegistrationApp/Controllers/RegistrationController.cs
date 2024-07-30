@@ -423,9 +423,9 @@ namespace TKDRegistrationApp.Controllers
         {
             const string noLevel = "Brak stopnia";
 
-            if(model.CurrentBeltLevel == noLevel)
+            if(model.TargetedBeltLevel == noLevel)
             {
-                ModelState.AddModelError(nameof(model.CurrentBeltLevel), "Obecny stopień musi być wybrany.");
+                ModelState.AddModelError(nameof(model.TargetedBeltLevel), "Stopień egzaminu musi być wybrany.");
             }
         }
     }

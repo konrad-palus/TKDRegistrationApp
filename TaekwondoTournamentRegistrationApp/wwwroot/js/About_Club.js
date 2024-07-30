@@ -170,8 +170,9 @@ ArriveCenteredScalesSimple.forEach((object, i) => {
         trigger: ".ClubInfoShort",
         scrub: true,
         pin: false,
-        start: "top +50%",
-        end: "bottom +80%",
+        start: "top +70%",
+        end: "top +40%",
+        markers:true
       },
     });
 
@@ -182,11 +183,11 @@ ArriveCenteredScalesSimple.forEach((object, i) => {
         opacity: 0,
         ease: 'power1.out',
         scale:0.5,
-        duration: 5,
+        duration: 8,
         translateX:'-50px',
         rotate:'-25deg',
-        stagger:{amount:6},
-      }, 1*index);
+        stagger:{amount:10},
+      }, 4*index);
     })
 
     // Fix mobile version
