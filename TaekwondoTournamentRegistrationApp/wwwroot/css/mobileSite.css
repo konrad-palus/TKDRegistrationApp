@@ -127,6 +127,7 @@ body {
 .nav_logo_mobile {
     display: block !important;
     margin-right: auto;
+    aspect-ratio: 1/1 !important;
 }
 
 .navbarContentButtonsList {
