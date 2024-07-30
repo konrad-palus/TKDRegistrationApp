@@ -196,6 +196,15 @@ trigger: 'body',
     type: "touch,pointer", // comma-delimited list of what to listen for ("wheel,touch,scroll,pointer")
     onUp: () => { ScrollTrigger.update(); },
 });
+
+lenis.on('scroll', ScrollTrigger.update)
+
+gsap.ticker.add((time)=>{
+  lenis.raf(time * 1000)
+})
+
+gsap.ticker.lagSmoothing(0)
+
 function raf(time) {
     lenis.raf(time)
     requestAnimationFrame(raf)
