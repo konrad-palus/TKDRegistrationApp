@@ -76,6 +76,7 @@ namespace TKDRegistrationApp.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult ExamRegisterFirstPage(ExamRegistrationFirstPageRequestModel model)
         {
             if (ModelState.IsValid)
@@ -100,6 +101,7 @@ namespace TKDRegistrationApp.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult ExamRegister(ExamRegistrationRequestModel model)
         {
             ValidateExamBeltChoice(model);
@@ -191,6 +193,7 @@ namespace TKDRegistrationApp.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult RegisterFirstPage(RegistrationFirstPageRequestModel firstPageRequest)
         {
             if (!ModelState.IsValid || DateTime.Now > firstPageRequest.RegistrationDeadline)
@@ -279,6 +282,7 @@ namespace TKDRegistrationApp.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> RegisterSecondPage(RegistrationRequestModel requestModel)
         {
             if (ModelState.IsValid && DateTime.Now < requestModel.RegistrationDeadline)
