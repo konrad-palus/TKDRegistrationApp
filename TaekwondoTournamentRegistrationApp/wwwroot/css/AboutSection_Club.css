@@ -200,7 +200,9 @@
 }
 
 .TrainingMainOfferedClassesExampleSmall {
-    background-size: contain;
+    background: url('../lib/P_str.jpg');
+    background-size: cover;
+    background-position: center center;
 }
 
 .SelfDefClassesExampleSmall {
