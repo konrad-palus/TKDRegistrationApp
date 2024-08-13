@@ -1,9 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Processing;
 using TaekwondoTournamentRegistrationApp.Models.Entities;
 using TaekwondoTournamentRegistrationApp.Models.RequestModels;
 using TaekwondoTournamentRegistrationApp.Models.ViewModels;
+using TaekwondoTournamentRegistrationApp.Services.Implementations;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TaekwondoTournamentRegistrationApp.Services.Static;
 using TKDRegistrationApp.Data;
@@ -76,10 +79,15 @@ namespace TKDRegistrationApp.Controllers
                 {
                     var filename = Path.GetFileName(competition.PosterFile.FileName);
                     var filePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", filename);
-                    using var stream = new FileStream(filePath,FileMode.Create);
-                    await competition.PosterFile.CopyToAsync(stream);
+
+                    using (var stream = competition.PosterFile.OpenReadStream())
+                    {
+                        ImageCompressor.CompressAndSaveImage(stream, filePath, Path.GetExtension(filename));
+                    }
+
                     competition.PosterLocalFile = filename;
                 }
+
                 _context.Add(new Competition()
                 {
                     CompetitionPlaceAddress = competition.CompetitionPlaceAddress,
@@ -87,10 +95,11 @@ namespace TKDRegistrationApp.Controllers
                     RegistrationDeadline = competition.RegistrationDeadline,
                     CompetitionName = competition.CompetitionName,
                     Description = competition.Description,
-                    PosterUrl = competition.PosterUrl ??  string.Empty,
+                    PosterUrl = competition.PosterUrl ?? string.Empty,
                     PosterLocalFile = competition.PosterLocalFile ?? string.Empty,
                     CompetitionType = competition.CompetitionType,
                 });
+
                 await _context.SaveChangesAsync();
                 TempData["Message"] = "Zawody zostały dodane pomyślnie.";
                 return RedirectToAction(nameof(Index));

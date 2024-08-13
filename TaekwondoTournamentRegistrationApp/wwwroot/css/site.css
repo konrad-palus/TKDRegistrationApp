@@ -375,6 +375,7 @@ body {
 }
 
 
+
 .footerSection {
     border-top: 6px solid #C8102F !important;
     display: flex;
@@ -515,7 +516,11 @@ body {
     flex-direction:column !important;
 }
 
-
+.emptyEventListWrap {
+    min-height: 20rem;
+    display:flex;
+    align-items: flex-start;
+}
 
 .ManageGroupEmailFormContainer {
     background-color: rgb(35,35,35);

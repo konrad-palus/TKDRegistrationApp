@@ -7,6 +7,12 @@ using TaekwondoTournamentRegistrationApp.Models.ViewModels;
 using TaekwondoTournamentRegistrationApp.Services.Interfaces;
 using TaekwondoTournamentRegistrationApp.Services.Static;
 using TKDRegistrationApp.Data;
+using System.IO;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats;
+using SixLabors.ImageSharp.Processing;
+using SixLabors.ImageSharp.PixelFormats;
+using TaekwondoTournamentRegistrationApp.Services.Implementations;
 
 namespace TaekwondoTournamentRegistrationApp.Controllers
 {
@@ -63,7 +69,6 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
             return View();
         }
 
-        // POST: Competitions/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("ExamName,ExamPlaceAddress,Description,PosterUrl,PosterFile,ExamDate,RegistrationDeadline")] CreateExamRequestModel examRequestModel)
@@ -74,10 +79,15 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
                 {
                     var filename = Path.GetFileName(examRequestModel.PosterFile.FileName);
                     var filePath = Path.Combine(_webHostEnvironment.WebRootPath, "CompetitionPosters", filename);
-                    using var stream = new FileStream(filePath, FileMode.Create);
-                    await examRequestModel.PosterFile.CopyToAsync(stream);
+
+                    using (var inputStream = examRequestModel.PosterFile.OpenReadStream())
+                    {
+                        ImageCompressor.CompressAndSaveImage(inputStream, filePath, Path.GetExtension(filename));
+                    }
+
                     examRequestModel.PosterLocalFile = filename;
                 }
+
                 _context.Add(new Exam()
                 {
                     ExamPlaceAddress = examRequestModel.ExamPlaceAddress,
@@ -88,6 +98,7 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
                     PosterUrl = examRequestModel.PosterUrl ?? string.Empty,
                     PosterLocalFile = examRequestModel.PosterLocalFile ?? string.Empty,
                 });
+
                 TempData["Message"] = "Egzamin został dodany pomyślnie.";
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));

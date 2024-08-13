@@ -189,8 +189,30 @@
     box-shadow: 0px 10px 10px rgba(10,10,10, 0.1);
 }
 
-/*COACHES CARDS*/
+.TaekwondoOfferedClassesExampleSmall {
+    background: url('../lib/P_tkd.jpg');
+    background-size: cover;
+}
 
+.KickBoxingOfferedClassesExampleSmall {
+    background: url('../lib/P_kick.jpg');
+    background-size: cover;
+}
+
+.TrainingMainOfferedClassesExampleSmall {
+    background-size: contain;
+}
+
+.SelfDefClassesExampleSmall {
+    background: url('../lib/P_self.jpg');
+    background-size: cover;
+}
+
+.BoxClassesExampleSmall {
+    background: url('../lib/P_box.jpg');
+    background-size: cover;
+}
+/*COACHES CARDS*/
 .trapezoidalContainerRSC {
     width: 78vw;
     height: 50vh;
