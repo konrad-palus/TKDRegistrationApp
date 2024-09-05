@@ -107,16 +107,29 @@
                                     <div class="KhandParagraph">
                                         @{
                                             var sanitizedDescription = HtmlSanitiser.SanitiseHtml(eventItem.Description).ToString();
-                                            var shortDescription = sanitizedDescription.Length > 200 ? sanitizedDescription.Substring(0, 200) + "..." : sanitizedDescription;
+
+                                            string ShortenHtml(string input, int maxLength)
+                                            {
+                                                if (input.Length <= maxLength)
+                                                {
+                                                    return input;
+                                                }
+
+                                                int lastSpaceIndex = input.LastIndexOf(" ", maxLength);
+                                                return input.Substring(0, lastSpaceIndex > 0 ? lastSpaceIndex : maxLength) + "...";
+                                            }
+
+                                            var shortDescription = ShortenHtml(sanitizedDescription, 200);
                                         }
-                                        <div class="ShortDescription">@Html.Raw(shortDescription)</div>
-                                        <div class="FullDescription" style="display:none">@Html.Raw(sanitizedDescription)</div>
+
+                                        <div class="ShortDescription"> @Html.Raw(shortDescription) </div>
+                                        <div class="FullDescription" style="display:none"> @Html.Raw(sanitizedDescription)  </div>
                                     </div>
+                                    @if (sanitizedDescription.Length > 200)
+                                    {
+                                        <button type="button" role="button" class="read-more KhandParagraph" onclick="toggleDescription(this)" style="background-color:#E0E0E0; font-weight: 700 !important;">ZOBACZ PEŁNY OPIS WYDARZENIA</button>
+                                    }
                                 </div>
-                                @if (sanitizedDescription.Length > 200)
-                                {
-                                    <button type="button" role="button" class="read-more KhandParagraph" onclick="toggleDescription(this)" style="background-color:#E0E0E0; font-weight: 700 !important;">ZOBACZ PEŁNY OPIS WYDARZENIA</button>
-                                }
                             </div>
                         </form>
                     </div>
@@ -136,8 +149,20 @@
 @section Scripts {
     <script>
         function toggleDescription(button) {
-            var fullDescription = button.parentNode.querySelector('.FullDescription');
-            var shortDescription = button.parentNode.querySelector('.ShortDescription');
+            function removeTagsAndMoveButton(button) {
+                let parent = button.parentNode;
+
+                if (parent.tagName === 'STRONG' || parent.tagName === 'EM') {
+                    parent.after(button);
+                    parent.remove();
+                }
+            }
+
+            removeTagsAndMoveButton(button);
+
+            var card = button.closest('.CompetitionDescriptionRW');
+            var fullDescription = card.querySelector('.FullDescription');
+            var shortDescription = card.querySelector('.ShortDescription');
 
             fullDescription.style.transition = '0.5s ease-in-out, opacity 0.5s ease-in-out';
             shortDescription.style.transition = '0.5s ease-in-out, opacity 0.5s ease-in-out';
@@ -178,9 +203,9 @@
         }
 
         document.addEventListener('DOMContentLoaded', function () {
-            var containers = document.querySelectorAll('.CompetitionCardInner');
-            containers.forEach(function (container) {
+            document.querySelectorAll('.CompetitionCardInner').forEach(function (container) {
                 var img = container.querySelector('.PosterImgContainerRW');
+
                 if (img.complete) {
                     checkImageRatio(container);
                 } else {
@@ -189,6 +214,18 @@
                     };
                 }
             });
+
+            function cleanUpTagsAroundDescriptions() {
+                document.querySelectorAll('.ShortDescription, .FullDescription').forEach(function (description) {
+                    let parent = description.parentNode;
+
+                    if (parent.tagName === 'STRONG' || parent.tagName === 'EM') {
+                        parent.replaceWith(...parent.childNodes);
+                    }
+                });
+            }
+
+            cleanUpTagsAroundDescriptions();
         });
     </script>
 }
