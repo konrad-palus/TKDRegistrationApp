@@ -552,7 +552,7 @@ body {
     flex-direction: column;
     width: 100%;
     align-items:flex-start;
-    gap: 2rem;
+    gap: 1rem;
 }
 
 
@@ -1440,6 +1440,7 @@ html.lenis {
         width: 100%; 
         height: auto; 
         display: block; 
+        min-width:100%;
     }
 
     .CompetitionContainerRW {

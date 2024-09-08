@@ -361,7 +361,7 @@ body {
     display: flex;
     flex-direction: column !important;
     width: 100%;
-    gap: 2rem;
+    gap: 1rem !important;
 }
 
 .DescriptionAndRegisterBtnContainer {
