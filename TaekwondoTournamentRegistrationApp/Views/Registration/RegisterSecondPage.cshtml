@@ -159,6 +159,17 @@
         <input type="hidden" asp-for="WeightCategoriesSelectList" class="form-control" value="@Model.WeightCategoriesSelectList" />
         <input type="hidden" asp-for="ClubName" class="form-control" value="@Model.ClubName" />
 
+        <script src="https://www.google.com/recaptcha/api.js?render=6Lea8UsqAAAAAHycDEqtpzepHdMysNWqSEPAhDRB"></script>
+        <script>
+            grecaptcha.ready(function () {
+                grecaptcha.execute('6LcL_00qAAAAANTruYOSKNLUjZWXNImrpVT9Kuxn', { action: 'submit' }).then(function (token) {
+                    document.getElementById('Recaptcha').value = token;
+                });
+            });
+        </script>
+
+        <input type="hidden" id="Recaptcha" name="Recaptcha" />
+
         <div class="form-group mt-3 mb-4">
             <button type="submit" class="RegisterToCompetitionButton w-100">ZAPISZ SIĘ</button>
         </div>

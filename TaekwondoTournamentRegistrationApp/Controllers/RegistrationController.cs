@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using TaekwondoTournamentRegistrationApp.Models.Captcha;
 using TaekwondoTournamentRegistrationApp.Models.Entities;
 using TaekwondoTournamentRegistrationApp.Models.RequestModels;
 using TaekwondoTournamentRegistrationApp.Models.ViewModels;
@@ -104,6 +105,17 @@ namespace TKDRegistrationApp.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult ExamRegister(ExamRegistrationRequestModel model)
         {
+
+            var recaptchaResponse = Request.Form["Recaptcha"];
+
+            bool isCaptchaValid = VerifyRecaptchaAsync(recaptchaResponse).GetAwaiter().GetResult();
+
+            if (!isCaptchaValid)
+            {
+                ModelState.AddModelError("", "Wykryto podejrzaną aktywność, proszę spróbuj ponownie później");
+                return View("ExamRegisterSecondPage", model);
+            }
+
             ValidateExamBeltChoice(model);
 
             if (ModelState.IsValid && model.RegistrationDeadline > DateTime.Now.AddHours(1))
@@ -281,10 +293,35 @@ namespace TKDRegistrationApp.Controllers
             }
         }
 
+        private async Task<bool> VerifyRecaptchaAsync(string recaptchaResponse)
+        {
+            using var httpClient = new HttpClient();
+
+            var httpResponse = await httpClient.GetAsync($"https://www.google.com/recaptcha/api/siteverify?secret=6LcL_00qAAAAAI5VBm-A5b2MFHn0J7eMSiL0VJUE&response={recaptchaResponse}");
+
+            if (httpResponse.IsSuccessStatusCode)
+            {
+                return Newtonsoft.Json.JsonConvert.DeserializeObject<GoogleReCaptchaResponse>(await httpResponse.Content.ReadAsStringAsync()).Success;
+            }
+
+            return false;
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RegisterSecondPage(RegistrationRequestModel requestModel)
         {
+            var recaptchaResponse = Request.Form["Recaptcha"];
+
+            bool isCaptchaValid = await VerifyRecaptchaAsync(recaptchaResponse);
+
+            if (!isCaptchaValid)
+            {
+                ModelState.AddModelError("", "Wykryto podejrzaną aktywność, proszę spróbuj ponownie później");
+                FillHeightWeightSelectLists(requestModel, requestModel);
+                return View(requestModel);
+            }
+
             if (ModelState.IsValid && DateTime.Now < requestModel.RegistrationDeadline)
             {
                 return await RegisterAsync(requestModel);
