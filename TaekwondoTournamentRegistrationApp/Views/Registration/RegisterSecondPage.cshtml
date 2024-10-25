@@ -69,11 +69,14 @@
             <input disabled asp-for="ClubName" class="form-disabled" />
             <span asp-validation-for="ClubName" class="text-danger"></span>
         </div>
-        <div class="form-group mt-2">
-            <label asp-for="Weight" class="control-label"></label>
-            <input disabled asp-for="Weight" onkeydown="return event.keyCode !== 69" class="form-disabled" type="number">
-            <span asp-validation-for="Weight" class="text-danger"></span>
-        </div>
+        @if (Model.CompetitionType == CompetitionType.Kickboxing)
+        {
+            <div class="form-group mt-2">
+                <label asp-for="Weight" class="control-label"></label>
+                <input disabled asp-for="Weight" onkeydown="return event.keyCode !== 69" class="form-disabled" type="number">
+                <span asp-validation-for="Weight" class="text-danger"></span>
+            </div>
+        }
         <div class="form-group mt-2">
             <label asp-for="Height" class="control-label"></label>
             <input disabled asp-for="Height" onkeydown="return event.keyCode !== 69" class="form-disabled" type="number">
@@ -101,7 +104,7 @@
             {
                 @if (Convert.ToInt32(Model.AgeCategory) == (int)TaekwondoAgeCategories.DzieckoMłodsze)
                 {
-                    <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>().SkipLast(1)" class="selectpicker w-100"></select>
+                    <select asp-for="Categories" asp-items="Html.GetEnumSelectList<TaekwondoCategories>().SkipLast(2)" class="selectpicker w-100"></select>
                 }
                 else if (Convert.ToInt32(Model.AgeCategory) == (int)TaekwondoAgeCategories.DzieckoStarsze)
                 {

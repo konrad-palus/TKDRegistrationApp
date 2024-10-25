@@ -234,6 +234,7 @@ namespace TKDRegistrationApp.Controllers
                         requestModel.HeightCategoriesSelectList = new SelectList(Enum.GetValues<TaekwondoHeightSmallChildrensAndRegularChildrensCategories>().ToList().ConvertAll(x => x.GetDisplayName()));
                         break;
                     case (int)TaekwondoAgeCategories.KadetMłodszy:
+                    case (int)TaekwondoAgeCategories.KadetStarszy:
                         if (Convert.ToInt32(firstPageRequest.Gender) == (int)Gender.Mężczyzna)
                         {
                             requestModel.HeightCategoriesSelectList = new SelectList(Enum.GetValues<TaekwondoHeightYoungerCadetsMenCategories>().ToList().ConvertAll(x => x.GetDisplayName()));

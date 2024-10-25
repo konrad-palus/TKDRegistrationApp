@@ -129,7 +129,9 @@ public enum TaekwondoAgeCategories
     [Display(Name = "Dziecko Starsze 7-9 lat")]
     DzieckoStarsze,
     [Display(Name = "Kadet Młodszy 10-12 lat")]
-    KadetMłodszy
+    KadetMłodszy,
+    [Display(Name = "Kadet Starszy 13 lat")]
+    KadetStarszy
 }
 
 public enum TaekwondoCategories
@@ -140,7 +142,9 @@ public enum TaekwondoCategories
     TechnikiSpecjalne,
     [Display(Name = "Techniki Szybkościowe")]
     TechnikiSzybkosciowe,
-    [Display(Name = "Pointfighting")]
+    [Display(Name = "Pointfighting - TURNIEJ PIERWSZEGO KROKU")]
+    PointfightingEntryLevel,
+    [Display(Name = "Pointfighting - TURNIEJ DLA DOŚWIADCZONYCH")]
     Pointfighting
 }
 
