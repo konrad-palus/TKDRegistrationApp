@@ -188,18 +188,25 @@
 
         function checkImageRatio(container) {
             var img = container.querySelector('.PosterImgContainerRW');
-            if (img && img.naturalHeight > img.naturalWidth) {
-                container.style.alignItems = 'flex-start';
-                var wrapper = container.querySelector('.PosterAndDataWraper');
-
+            var wrapper = container.querySelector('.PosterAndDataWraper');
+            if (img.naturalHeight > img.naturalWidth) {
+                img.classList.add('verticalImage');
+                img.classList.remove('horizontalImage');
                 if (wrapper) {
                     wrapper.style.flexDirection = 'row';
                     wrapper.style.alignItems = 'flex-start';
                 }
-
-                img.style.width = '48%';
-
+            } else {
+                img.classList.add('horizontalImage');
+                img.classList.remove('verticalImage');
+                if (wrapper) {
+                    wrapper.style.flexDirection = 'column';
+                    wrapper.style.alignItems = 'stretch';
+                    wrapper.style.justifyContent = 'flex-start';
+                }
             }
+            img.style.width = '100%';
+            img.style.height = 'auto';
         }
 
         document.addEventListener('DOMContentLoaded', function () {

@@ -657,6 +657,16 @@ body {
     object-fit:contain !important;
     box-shadow: 2px,20px, 20px;
 }
+.horizontalImage {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+}
+.verticalImage{
+    width:100% !important;
+    max-width: 50% !important;
+    height:auto !important;
+}
 
 .DescriptionAndRegisterBtnContainer {
     padding-left: 1rem;
