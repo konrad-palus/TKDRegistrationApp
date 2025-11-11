@@ -142,7 +142,7 @@ namespace TKDRegistrationApp.Controllers
                     Selected = x == next
                 }).ToList();
 
-                thirdPageModel.TargetedBeltLevel = next.ToString();
+                thirdPageModel.TargetedBeltLevel = next.GetDisplayName();
             }
             else
             {
@@ -160,7 +160,7 @@ namespace TKDRegistrationApp.Controllers
                     Selected = x == next
                 }).ToList();
 
-                thirdPageModel.TargetedBeltLevel = next.ToString();
+                thirdPageModel.TargetedBeltLevel = next.GetDisplayName();
             }
 
             return View("ExamRegisterThirdPage", thirdPageModel);
@@ -175,11 +175,11 @@ namespace TKDRegistrationApp.Controllers
 
             bool isCaptchaValid = VerifyRecaptchaAsync(recaptchaResponse).GetAwaiter().GetResult();
 
-            //if (!isCaptchaValid)
-            //{
-            //    ModelState.AddModelError("", "Wykryto podejrzaną aktywność, proszę spróbuj ponownie później");
-            //    return View("ExamRegisterThirdPage", model);
-            //}
+            if (!isCaptchaValid)
+            {
+                ViewBag.Message = "Wykryto podejrzaną aktywność, proszę spróbuj ponownie później.";
+                return View("ExamRegisterThirdPage", model);
+            }
 
             ValidateExamBeltChoice(model);
 
@@ -229,18 +229,24 @@ namespace TKDRegistrationApp.Controllers
             {
                 if (model.Age >= 13)
                 {
-                    var selectListValues = Enum.GetValues<UczniowskieSeniorskieOd13RokuŻycia>().ToList().ConvertAll(x => x.GetDisplayName());
-                    model.BeltLevelsSelectList = new SelectList(selectListValues, null);
+                    var match = Enum.GetValues(typeof(UczniowskieSeniorskieOd13RokuŻycia))
+                        .Cast<UczniowskieSeniorskieOd13RokuŻycia>()
+                        .FirstOrDefault(x => x.GetDisplayName() == model.TargetedBeltLevel);
+
+                    model.TargetedBeltLevel = match.GetDisplayName();
                 }
                 else
                 {
-                    var selectListValues = Enum.GetValues<UczniowskieMłodzieżowe>().ToList().ConvertAll(x => x.GetDisplayName());
-                    model.BeltLevelsSelectList = new SelectList(selectListValues, null);
+                    var match = Enum.GetValues(typeof(UczniowskieMłodzieżowe))
+                        .Cast<UczniowskieMłodzieżowe>()
+                        .FirstOrDefault(x => x.GetDisplayName() == model.TargetedBeltLevel);
+
+                    model.TargetedBeltLevel = match.GetDisplayName();
                 }
+
                 ViewBag.Message = "Upewnij się, że wszystkie pola formularza są wypełnione poprawnie.";
                 return View("ExamRegisterSecondPage", model);
             }
-           
         }
 
         // COMPETITIONS

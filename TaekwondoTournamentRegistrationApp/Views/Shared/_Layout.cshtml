@@ -109,12 +109,8 @@
                 </div>
                 </div>
              <div style="text-align:center; background-color: #161616; width:100%;">
-                <p><a style="color:rgb(200,200,200); text-decoration: none" href="https://codebluesolutions.pl/">Realizacja CodeBlue Solutions @DateTime.Now.Year</a></p>
-
-                <a href="https://codebluesolutions.pl/">
-                    <img src="https://codebluesolutions.pl/assets/CBLogoMain.png" alt="Logo Code Blue Solutions strony internetowe" style="display: block; margin: auto; height: 3rem; margin-bottom: 1rem;">
-                </a>
-
+                <p>Realizacja CodeBlue Solutions @DateTime.Now.Year</p>
+                
                 @if(UserManager.Users.Any())
                 {
                     <a style="color:grey;margin-top:3rem;text-decoration:none"  asp-area="Identity" asp-page="/Account/Login">Administracja</a>
@@ -123,6 +119,7 @@
                 {
                     <a style="color:white;margin-top:3rem;text-decoration:none" asp-area="Identity" asp-page="/Account/Register">Załóż konto Administratora</a>
                 }
+
              </div>
             </container>
         </section>
