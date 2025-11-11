@@ -110,13 +110,15 @@ namespace TKDRegistrationApp.Controllers
                 if (model.Age >= 13)
                 {
                     var selectListValues = Enum.GetValues<UczniowskieSeniorskieOd13RokuŻycia>()
-                        .ToList().ConvertAll(x => x.GetDisplayName());
+                        .ToList()
+                        .ConvertAll(x => x.GetDisplayName());
                     model.BeltLevelsSelectList = new SelectList(selectListValues);
                 }
                 else
                 {
                     var selectListValues = Enum.GetValues<UczniowskieMłodzieżowe>()
-                        .ToList().ConvertAll(x => x.GetDisplayName());
+                        .ToList()
+                        .ConvertAll(x => x.GetDisplayName());
                     model.BeltLevelsSelectList = new SelectList(selectListValues);
                 }
 
@@ -128,9 +130,11 @@ namespace TKDRegistrationApp.Controllers
 
             if (model.Age >= 13)
             {
-                var allValues = Enum.GetValues(typeof(UczniowskieSeniorskieOd13RokuŻycia)).Cast<UczniowskieSeniorskieOd13RokuŻycia>().ToList();
-                var current = allValues.FirstOrDefault(x => x.GetDisplayName() == model.CurrentBeltLevel);
+                var allValues = Enum.GetValues(typeof(UczniowskieSeniorskieOd13RokuŻycia))
+                    .Cast<UczniowskieSeniorskieOd13RokuŻycia>()
+                    .ToList();
 
+                var current = allValues.FirstOrDefault(x => x.GetDisplayName() == model.CurrentBeltLevel);
                 int currentIndex = allValues.IndexOf(current);
                 var next = (currentIndex + 1 < allValues.Count) ? allValues[currentIndex + 1] : current;
 
@@ -146,9 +150,11 @@ namespace TKDRegistrationApp.Controllers
             }
             else
             {
-                var allValues = Enum.GetValues(typeof(UczniowskieMłodzieżowe)).Cast<UczniowskieMłodzieżowe>().ToList();
-                var current = allValues.FirstOrDefault(x => x.GetDisplayName() == model.CurrentBeltLevel);
+                var allValues = Enum.GetValues(typeof(UczniowskieMłodzieżowe))
+                    .Cast<UczniowskieMłodzieżowe>()
+                    .ToList();
 
+                var current = allValues.FirstOrDefault(x => x.GetDisplayName() == model.CurrentBeltLevel);
                 int currentIndex = allValues.IndexOf(current);
                 var next = (currentIndex + 1 < allValues.Count) ? allValues[currentIndex + 1] : current;
 
@@ -182,6 +188,15 @@ namespace TKDRegistrationApp.Controllers
             }
 
             ValidateExamBeltChoice(model);
+
+            if (model.Age >= 13)
+            {
+                model.TargetedBeltLevel = Enum.Parse<UczniowskieSeniorskieOd13RokuŻycia>(model.TargetedBeltLevel).GetDisplayName();
+            }
+            else
+            {
+                model.TargetedBeltLevel = Enum.Parse<UczniowskieMłodzieżowe>(model.TargetedBeltLevel).GetDisplayName();
+            }
 
             if (ModelState.IsValid && model.RegistrationDeadline > DateTime.Now.AddHours(1))
             {
@@ -227,23 +242,6 @@ namespace TKDRegistrationApp.Controllers
             }
             else
             {
-                if (model.Age >= 13)
-                {
-                    var match = Enum.GetValues(typeof(UczniowskieSeniorskieOd13RokuŻycia))
-                        .Cast<UczniowskieSeniorskieOd13RokuŻycia>()
-                        .FirstOrDefault(x => x.GetDisplayName() == model.TargetedBeltLevel);
-
-                    model.TargetedBeltLevel = match.GetDisplayName();
-                }
-                else
-                {
-                    var match = Enum.GetValues(typeof(UczniowskieMłodzieżowe))
-                        .Cast<UczniowskieMłodzieżowe>()
-                        .FirstOrDefault(x => x.GetDisplayName() == model.TargetedBeltLevel);
-
-                    model.TargetedBeltLevel = match.GetDisplayName();
-                }
-
                 ViewBag.Message = "Upewnij się, że wszystkie pola formularza są wypełnione poprawnie.";
                 return View("ExamRegisterSecondPage", model);
             }
