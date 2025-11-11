@@ -1,16 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Configuration;
 
 namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
 {
-    public class ExamRegistrationRequestModel : ExamRegistrationFirstPageRequestModel
+    public class ExamRegistrationSecondPageRequestModel : ExamRegistrationFirstPageRequestModel
     {
-        public ExamRegistrationRequestModel()
-        {
-        }
-        public ExamRegistrationRequestModel(ExamRegistrationFirstPageRequestModel model)
+        public ExamRegistrationSecondPageRequestModel() { }
+
+        public ExamRegistrationSecondPageRequestModel(ExamRegistrationFirstPageRequestModel model)
         {
             FirstName = model.FirstName;
             LastName = model.LastName;
@@ -25,16 +23,12 @@ namespace TaekwondoTournamentRegistrationApp.Models.RequestModels
             RodoAccepted = model.RodoAccepted;
             PosterUrl = model.PosterUrl;
             PosterLocalFile = model.PosterLocalFile;
-            RodoAccepted = model.RodoAccepted;
         }
+
         public SelectList BeltLevelsSelectList { get; set; } = new SelectList(Array.Empty<string>());
 
         [Required(ErrorMessage = "Pole Obecny Stopień musi być wypełnione.")]
         [DisplayName("Obecny Stopień")]
-        public string CurrentBeltLevel { get; set; }
-
-        [Required(ErrorMessage = "Pole Stopień Egzaminu musi być wypełnione.")]
-        [DisplayName("Stopień egzaminu")]
-        public string TargetedBeltLevel { get; set; }
+        public string CurrentBeltLevel { get; set; } = string.Empty;
     }
 }

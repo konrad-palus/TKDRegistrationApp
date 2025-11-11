@@ -82,7 +82,7 @@ namespace TKDRegistrationApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                var secondPageViewModel = new ExamRegistrationRequestModel(model);
+                var secondPageViewModel = new ExamRegistrationSecondPageRequestModel(model);
 
                 if (model.Age >= 13)
                 {
@@ -103,18 +103,83 @@ namespace TKDRegistrationApp.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult ExamRegister(ExamRegistrationRequestModel model)
+        public IActionResult ExamRegisterSecondPage(ExamRegistrationSecondPageRequestModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                if (model.Age >= 13)
+                {
+                    var selectListValues = Enum.GetValues<UczniowskieSeniorskieOd13RokuŻycia>()
+                        .ToList().ConvertAll(x => x.GetDisplayName());
+                    model.BeltLevelsSelectList = new SelectList(selectListValues);
+                }
+                else
+                {
+                    var selectListValues = Enum.GetValues<UczniowskieMłodzieżowe>()
+                        .ToList().ConvertAll(x => x.GetDisplayName());
+                    model.BeltLevelsSelectList = new SelectList(selectListValues);
+                }
+
+                ViewBag.Message = "Upewnij się, że wszystkie pola formularza są wypełnione poprawnie.";
+                return View("ExamRegisterSecondPage", model);
+            }
+
+            var thirdPageModel = new ExamRegistrationPageRequestModel(model);
+
+            if (model.Age >= 13)
+            {
+                var allValues = Enum.GetValues(typeof(UczniowskieSeniorskieOd13RokuŻycia)).Cast<UczniowskieSeniorskieOd13RokuŻycia>().ToList();
+                var current = allValues.FirstOrDefault(x => x.GetDisplayName() == model.CurrentBeltLevel);
+
+                int currentIndex = allValues.IndexOf(current);
+                var next = (currentIndex + 1 < allValues.Count) ? allValues[currentIndex + 1] : current;
+
+                thirdPageModel.TargetedBeltLevelSelectList = allValues.Select(x => new SelectListItem
+                {
+                    Text = x.GetDisplayName(),
+                    Value = x.ToString(),
+                    Disabled = x != next,
+                    Selected = x == next
+                }).ToList();
+
+                thirdPageModel.TargetedBeltLevel = next.ToString();
+            }
+            else
+            {
+                var allValues = Enum.GetValues(typeof(UczniowskieMłodzieżowe)).Cast<UczniowskieMłodzieżowe>().ToList();
+                var current = allValues.FirstOrDefault(x => x.GetDisplayName() == model.CurrentBeltLevel);
+
+                int currentIndex = allValues.IndexOf(current);
+                var next = (currentIndex + 1 < allValues.Count) ? allValues[currentIndex + 1] : current;
+
+                thirdPageModel.TargetedBeltLevelSelectList = allValues.Select(x => new SelectListItem
+                {
+                    Text = x.GetDisplayName(),
+                    Value = x.ToString(),
+                    Disabled = x != next,
+                    Selected = x == next
+                }).ToList();
+
+                thirdPageModel.TargetedBeltLevel = next.ToString();
+            }
+
+            return View("ExamRegisterThirdPage", thirdPageModel);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult ExamRegister(ExamRegistrationPageRequestModel model)
         {
 
             var recaptchaResponse = Request.Form["Recaptcha"];
 
             bool isCaptchaValid = VerifyRecaptchaAsync(recaptchaResponse).GetAwaiter().GetResult();
 
-            if (!isCaptchaValid)
-            {
-                ModelState.AddModelError("", "Wykryto podejrzaną aktywność, proszę spróbuj ponownie później");
-                return View("ExamRegisterSecondPage", model);
-            }
+            //if (!isCaptchaValid)
+            //{
+            //    ModelState.AddModelError("", "Wykryto podejrzaną aktywność, proszę spróbuj ponownie później");
+            //    return View("ExamRegisterThirdPage", model);
+            //}
 
             ValidateExamBeltChoice(model);
 
@@ -461,7 +526,7 @@ namespace TKDRegistrationApp.Controllers
             return View("RODO", new RODOViewModel());
         }
 
-        private void ValidateExamBeltChoice(ExamRegistrationRequestModel model)
+        private void ValidateExamBeltChoice(ExamRegistrationPageRequestModel model)
         {
             const string noLevel = "Brak stopnia";
 

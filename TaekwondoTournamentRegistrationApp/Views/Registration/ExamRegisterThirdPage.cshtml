@@ -1,0 +1,204 @@
+﻿@using TaekwondoTournamentRegistrationApp.Models.RequestModels;
+@model ExamRegistrationPageRequestModel
+
+<div class="RegistrationWraperRW">
+    <h2 class="KhandH2 MistralBlack TitleCenterRW" style="margin: 3rem 0rem;">
+        POTWIERDŹ ZGŁOSZENIE NA EGZAMIN
+    </h2>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="w-100">
+            <h5 class="text-center" style="color:red; margin-left:auto;">@ViewBag.Message</h5>
+        </div>
+    }
+
+    @if (Model.PosterUrl != null && Model.PosterUrl != string.Empty)
+    {
+        <div style="width:100%;display:flex;align-content:center;justify-content:center;flex-direction:column;margin-bottom:2rem;">
+            <h4 class="KhandH4 MistralBlack">@Model.ExamName @Model.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
+            <img class="PosterImgContainerBigRW" src="@Model.PosterUrl" />
+        </div>
+    }
+    else
+    {
+        <div style="width:100%;display:flex;align-content:center;justify-content:center;flex-direction:column;margin-bottom:2rem;">
+            <h4 class="KhandH4 MistralBlack">@Model.ExamName @Model.ExamDate.ToString("dd.MM.yyyy HH:mm")</h4>
+            <img class="PosterImgContainerBigRW" src="/CompetitionPosters/@Model.PosterLocalFile" />
+        </div>
+    }
+
+    <hr />
+
+    <h4 class="KhandH4 MistralBlack text-center mt-4 mb-4">WYBIERZ STOPIEŃ DOCELOWY</h4>
+
+    <div class="form-group mt-2">
+        <label class="control-label">Imię</label>
+        <input disabled class="form-disabled" value="@Model.FirstName" />
+    </div>
+    <div class="form-group mt-2">
+        <label class="control-label">Nazwisko</label>
+        <input disabled class="form-disabled" value="@Model.LastName" />
+    </div>
+    <div class="form-group mt-2">
+        <label class="control-label">Email</label>
+        <input disabled class="form-disabled" value="@Model.Email" />
+    </div>
+    <div class="form-group mt-2">
+        <label class="control-label">Klub</label>
+        <input disabled class="form-disabled" value="@Model.ClubName" />
+    </div>
+    <div class="form-group mt-2">
+        <label class="control-label">Wiek</label>
+        <input disabled class="form-disabled" value="@Model.Age" />
+    </div>
+    <div class="form-group mt-2">
+        <label class="control-label">Obecny stopień</label>
+        <input disabled class="form-disabled" value="@Model.CurrentBeltLevel" />
+    </div>
+
+    <form asp-action="ExamRegister" method="post" id="RegisterForm">
+        <div class="form-group mt-2 mb-4">
+            <label asp-for="TargetedBeltLevel" class="control-label"></label>
+            <select asp-for="TargetedBeltLevel" asp-items="@Model.TargetedBeltLevelSelectList" class="selectpicker w-100"></select>
+            <span asp-validation-for="TargetedBeltLevel" class="text-danger"></span>
+        </div>
+
+        <input type="hidden" asp-for="FirstName" />
+        <input type="hidden" asp-for="LastName" />
+        <input type="hidden" asp-for="Email" />
+        <input type="hidden" asp-for="ClubName" />
+        <input type="hidden" asp-for="Age" />
+        <input type="hidden" asp-for="ExamId" />
+        <input type="hidden" asp-for="ExamName" />
+        <input type="hidden" asp-for="ExamDate" />
+        <input type="hidden" asp-for="ExamPlaceAddress" />
+        <input type="hidden" asp-for="RegistrationDeadline" />
+        <input type="hidden" asp-for="PosterUrl" />
+        <input type="hidden" asp-for="PosterLocalFile" />
+        <input type="hidden" asp-for="RodoAccepted" />
+        <input type="hidden" asp-for="CurrentBeltLevel" />
+
+        <script src="https://www.google.com/recaptcha/api.js?render=6LcL_00qAAAAANTruYOSKNLUjZWXNImrpVT9Kuxn"></script>
+        <script>
+            grecaptcha.ready(function () {
+                grecaptcha.execute('6LcL_00qAAAAANTruYOSKNLUjZWXNImrpVT9Kuxn', { action: 'submit' }).then(function (token) {
+                    document.getElementById('Recaptcha').value = token;
+                });
+            });
+        </script>
+
+        <input type="hidden" id="Recaptcha" name="Recaptcha" />
+
+        <div class="form-group mt-4 mb-5 text-center">
+            <p class="KhandParagraph MistralBlack">Jeśli wszystkie dane są poprawne, kliknij poniżej, aby potwierdzić swoje zgłoszenie.</p>
+            <button type="submit" class="RegisterToCompetitionButton w-100 mt-3">POTWIERDŹ ZGŁOSZENIE</button>
+        </div>
+    </form>
+
+    <p class="text-center mb-4 mt-4 KhandParagraph MistralBlack">DO KOŃCA ZAPISÓW POZOSTAŁO</p>
+    <div class="countdown-wrapper mb-4">
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlinedays"></span>
+            </div>
+            <div class="countdown-text">Dni</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlinehours"></span>
+            </div>
+            <div class="countdown-text">Godzin</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlineminutes"></span>
+            </div>
+            <div class="countdown-text">Minut</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box-deadline">
+                <span id="Deadlineseconds"></span>
+            </div>
+            <div class="countdown-text">Sekund</div>
+        </div>
+    </div>
+
+    <p class="text-center mb-4 mt-4 KhandParagraph MistralBlack">DO WYDARZENIA POZOSTAŁO</p>
+    <div class="countdown-wrapper mb-4">
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="days"></span>
+            </div>
+            <div class="countdown-text">Dni</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="hours"></span>
+            </div>
+            <div class="countdown-text">Godzin</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="minutes"></span>
+            </div>
+            <div class="countdown-text">Minut</div>
+        </div>
+        <div class="SingleCountdownItemContainer">
+            <div class="countdown-box">
+                <span id="seconds"></span>
+            </div>
+            <div class="countdown-text">Sekund</div>
+        </div>
+    </div>
+
+    <p class="event-status"></p>
+</div>
+
+<script>
+    var countDownDate = new Date("@Model.ExamDate.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
+    var x = setInterval(function () {
+        var now = new Date().getTime();
+        var distance = countDownDate - now;
+
+        if (distance < 0) {
+            document.querySelector(".countdown-wrapper").style.display = "none";
+        }
+
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+        document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+
+        if (distance < 0) {
+            clearInterval(x);
+            document.querySelector(".RegistrationWraperRW p").innerHTML = "EGZAMIN JUŻ SIĘ ODBYŁ";
+        }
+    }, 1000);
+
+    var countDownDateToDeadline = new Date("@Model.RegistrationDeadline.ToString("yyyy-MM-ddTHH:mm:ss")").getTime();
+    var y = setInterval(function () {
+        var now = new Date().getTime();
+        var distance = countDownDateToDeadline - now;
+
+        if (distance < 0) {
+            document.querySelector(".countdown-wrapper").style.display = "none";
+        }
+
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("Deadlinedays").innerHTML = days.toString().padStart(2, '0');
+        document.getElementById("Deadlinehours").innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById("Deadlineminutes").innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById("Deadlineseconds").innerHTML = seconds.toString().padStart(2, '0');
+
+    }, 1000);
+</script>
