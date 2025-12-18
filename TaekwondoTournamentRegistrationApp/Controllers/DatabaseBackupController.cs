@@ -37,7 +37,7 @@ namespace TaekwondoTournamentRegistrationApp.Controllers
                     _currentEvent = competition.CompetitionName;
                     var allRegistrationsForCompetition = competition.Registrations;
                     var filePath = _csvService.SaveCompetitionRegistrationsToCsvFile(allRegistrationsForCompetition, _webHostEnvironment.WebRootPath, competition.CompetitionName);
-                    await _emailService.SendEmailAsync("kontakt@codebluesolutions.pl", $"--BACKUP--Zapisy na turniej {competition.CompetitionName}", "--URUCHIOMIŁEŚ PRODECURĘ BACKUP-- Plik zawierający zapisy jest w załączniku", filePath);
+                    await _emailService.SendEmailAsync("konradpalus@gmail.com", $"--BACKUP--Zapisy na turniej {competition.CompetitionName}", "--URUCHIOMIŁEŚ PRODECURĘ BACKUP-- Plik zawierający zapisy jest w załączniku", filePath);
                     System.IO.File.Delete(filePath);
                 }
 
